@@ -72,18 +72,38 @@ export function Navbar() {
         </Magnet>
       </div>
 
-      {/* Center brand mark */}
-      <div className="pointer-events-none fixed top-7 left-1/2 z-30 -translate-x-1/2 md:top-9">
+      {/* Center minimalist signature squiggle mark */}
+      <div className="pointer-events-none fixed top-5 left-1/2 z-30 -translate-x-1/2 md:top-7">
         <Link
           href="/"
-          className={`pointer-events-auto inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.28em] uppercase transition-all duration-300 ${
+          aria-label={siteConfig.name}
+          className={`pointer-events-auto inline-flex items-center justify-center rounded-full border px-3.5 py-1.5 transition-all duration-300 ${
             scrolled
-              ? "border-white/15 bg-black/75 text-white/80 backdrop-blur-md"
-              : "border-transparent bg-transparent text-white/60 hover:text-white"
+              ? "border-white/15 bg-black/75 text-white backdrop-blur-md"
+              : "border-transparent bg-transparent text-white/85 hover:text-white"
           }`}
         >
-          <span>{siteConfig.name}</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+          <svg
+            width="54"
+            height="34"
+            viewBox="0 0 100 60"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 44 Q 28 12, 48 30 T 84 20"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M42 26 Q 54 38, 66 26"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </svg>
         </Link>
       </div>
 

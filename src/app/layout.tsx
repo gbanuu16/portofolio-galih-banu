@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
+import {
+  Big_Shoulders,
+  Cedarville_Cursive,
+  Geist,
+  Geist_Mono,
+} from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -21,6 +26,12 @@ const geistMono = Geist_Mono({
 const bigShoulders = Big_Shoulders({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
+});
+
+const cedarville = Cedarville_Cursive({
+  variable: "--font-cedarville",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const SITE_URL = "https://portofolio-galih-banu.vercel.app";
@@ -91,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bigShoulders.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${bigShoulders.variable} ${cedarville.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
         <script
