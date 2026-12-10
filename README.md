@@ -29,3 +29,5 @@ Buka `http://localhost:3000` (tekan `⌘K` / `Ctrl+K` untuk Command Palette).
 - [x] **Tahap 5 — Command Palette (`⌘K`)**: Navigasi cepat berbasis `cmdk` + Radix Dialog.
 - [x] **Tahap 6 — Halaman Tambahan**: Home showcase + `/about`, `/links`, `/tools`, `/resume`, serta `/legal/privacy` & `/legal/terms`.
 - [x] **Tahap 7 — SEO, PWA Manifest & Security Headers**: Metadata OpenGraph, Schema.org JSON-LD, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, dan security headers.
+- [x] **Tahap 8 — Project Detail Case Study (`/projects/[slug]`) & Marquee**: Halaman detail studi kasus per project (metrics, challenge, solution, deliverables, prev/next nav) + editorial marquee strip di Home.
+- [ ] **Tahap 9 — Showreel Video/Motion Showcase Modal & Scroll Progress Bar**: Modal pemutar showreel interaktif + reading/scroll progress indicator + polish interaksi.

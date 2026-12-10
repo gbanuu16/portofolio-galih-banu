@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
+
+const MotionLink = motion.create(Link);
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -19,14 +22,11 @@ export function ProjectCard({
   priority = false,
 }: ProjectCardProps) {
   const isFeatured = layout === "featured";
-  const isExternal = project.link.startsWith("http");
 
   return (
-    <motion.a
-      href={project.link}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      aria-label={`Open ${project.title}`}
+    <MotionLink
+      href={`/projects/${project.slug}`}
+      aria-label={`View ${project.title} case study`}
       initial={{ opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -135,6 +135,6 @@ export function ProjectCard({
           </div>
         </div>
       </div>
-    </motion.a>
+    </MotionLink>
   );
 }

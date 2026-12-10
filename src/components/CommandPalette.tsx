@@ -156,9 +156,7 @@ export function CommandPalette() {
                     key={project.id}
                     value={`${project.title} ${project.category}`}
                     keywords={[project.category, ...project.technologies]}
-                    onSelect={() =>
-                      navigate(project.link, project.link.startsWith("http"))
-                    }
+                    onSelect={() => navigate(`/projects/${project.slug}`)}
                     className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/75 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
                   >
                     <div className="flex items-center gap-2.5">

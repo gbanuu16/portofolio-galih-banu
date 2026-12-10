@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ProjectCard } from "@/components/ProjectCard";
+import { DisciplineMarquee } from "@/components/DisciplineMarquee";
 
 const disciplineDetails = [
   {
@@ -94,7 +95,11 @@ export default function HomePage() {
         </MotionReveal>
 
         {/* Four core pillars */}
-        <section className="border-t border-white/[0.08] py-14">
+        <div className="-mx-4 mb-12 sm:-mx-6 md:-mx-8 lg:-mx-12">
+          <DisciplineMarquee />
+        </div>
+
+        <section className="py-10">
           <div className="mb-8 flex items-end justify-between">
             <p className="font-mono text-xs tracking-[0.32em] text-white/40 uppercase">
               Core Disciplines
