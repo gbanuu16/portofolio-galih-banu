@@ -19,6 +19,6 @@ Buka `http://localhost:3000`.
 - [x] **Tahap 2 — Halaman Projects (Editorial Grid)**: Model data project (`src/data/projects.ts`), komponen `ProjectCard` bergaya featured & 2-kolom, serta halaman `/projects` dengan filter kategori (Software, Design, Motion, AI Video).
 - [x] **Tahap 3 — Navigasi, Slide-out Drawer & Footer**: Header sticky minimalis, menu drawer interaktif, dan footer lengkap.
 - [x] **Tahap 4 — Animasi & Interaksi**: Framer Motion scroll reveal, hover states, tombol magnetik, dan Lenis smooth scrolling.
-- [ ] **Tahap 5 — Command Palette (`⌘K`)**: Navigasi cepat berbasis `cmdk` + Radix Dialog.
+- [x] **Tahap 5 — Command Palette (`⌘K`)**: Navigasi cepat berbasis `cmdk` + Radix Dialog.
 - [ ] **Tahap 6 — Halaman Tambahan**: `/about`, `/links`, `/tools`, `/resume`.
 - [ ] **Tahap 7 — SEO, PWA Manifest & Deploy Vercel**: Metadata OpenGraph, JSON-LD, `manifest.webmanifest`, dan deploy produksi.
