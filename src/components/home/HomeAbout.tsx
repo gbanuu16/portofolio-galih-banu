@@ -13,17 +13,26 @@ export function HomeAbout() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-12">
         {/* Left bio column */}
         <MotionReveal className="space-y-6 lg:col-span-7">
-          <p className="font-mono text-xs tracking-[0.35em] text-black/45 uppercase">
+          <p
+            style={{ letterSpacing: "var(--tracking-eyebrow)" }}
+            className="font-mono text-xs text-black/45 uppercase"
+          >
             Creative Technologist
           </p>
 
-          <h2 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.9] font-extrabold tracking-tight text-black uppercase sm:text-6xl md:text-7xl">
+          <h2
+            style={{
+              letterSpacing: "var(--tracking-heading)",
+              lineHeight: "0.92",
+            }}
+            className="font-[family-name:var(--font-big-shoulders)] text-5xl font-extrabold text-black uppercase sm:text-6xl md:text-7xl"
+          >
             Engineer. Designer.
             <br />
             Motion Creator<span className="text-[var(--color-accent)]">.</span>
           </h2>
 
-          <div className="max-w-2xl space-y-5 text-base leading-relaxed font-normal text-black/70 sm:text-lg">
+          <div className="max-w-2xl space-y-5 text-base leading-[1.618] font-normal text-black/70 sm:text-lg">
             <p>
               Hey! I&apos;m <strong className="font-semibold text-black">{siteConfig.name}</strong>, a
               Creative Technologist focused on building thoughtful software,

@@ -15,11 +15,14 @@ export function HomeWorks() {
         <MotionReveal>
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <h2 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+              <h2
+                style={{ letterSpacing: "var(--tracking-heading)" }}
+                className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
+              >
                 Selected Works
                 <span className="text-[var(--color-accent)]">.</span>
               </h2>
-              <p className="mt-4 max-w-xl text-base font-light text-white/55 sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-[1.618] font-light text-white/55 sm:text-lg">
                 Featured builds by {siteConfig.name} across software
                 engineering, visual identity, motion graphics, and AI-native
                 video.
@@ -41,7 +44,11 @@ export function HomeWorks() {
           {selected.map((project, idx) => (
             <MotionReveal key={project.id} delay={idx * 0.08}>
               <article className="group">
-                <Link href={`/projects/${project.slug}`} className="block">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  data-cursor="VIEW"
+                  className="block"
+                >
                   {/* Visual frame */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
                     {project.image ? (

@@ -12,6 +12,15 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
+
+  /* Golden Ratio (phi = 1.618) typographic rhythm & letter-spacing tokens */
+  --phi: 1.618;
+  --tracking-display: 0.034em;   /* ~ 1 / phi^7 — optical breathing room for condensed display */
+  --tracking-heading: 0.021em;   /* ~ 1 / phi^8 — refined section headings */
+  --tracking-eyebrow: 0.236em;   /* 1 / phi^3 — architectural uppercase eyebrows */
+  --tracking-mono: 0.09em;       /* 1 / phi^5 — technical labels */
+  --leading-display: 0.854;      /* 1 - 1 / phi^4 — stacked display cadence */
+  --leading-body: 1.618;         /* phi — classical golden ratio reading rhythm */
 }
 
 @layer base {
@@ -26,6 +35,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;

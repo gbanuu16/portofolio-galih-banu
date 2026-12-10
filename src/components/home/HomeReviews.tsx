@@ -92,7 +92,10 @@ export function HomeReviews() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <MotionReveal>
           <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+            <h2
+              style={{ letterSpacing: "var(--tracking-heading)" }}
+              className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
+            >
               Client reviews
               <span className="text-[var(--color-accent)]">.</span>
             </h2>

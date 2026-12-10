@@ -67,7 +67,10 @@ export function HomeExperience() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <MotionReveal>
-          <h2 className="mb-12 font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-black uppercase sm:text-7xl md:text-8xl">
+          <h2
+            style={{ letterSpacing: "var(--tracking-heading)" }}
+            className="mb-12 font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.88] font-extrabold text-black uppercase sm:text-7xl md:text-8xl"
+          >
             Experience<span className="text-[var(--color-accent)]">.</span>
           </h2>
         </MotionReveal>
