@@ -33,6 +33,6 @@ Buka `http://localhost:3000` (tekan `⌘K` / `Ctrl+K` untuk Command Palette).
 - [x] **Tahap 9 — Multilingual Greeting Preloader**: Layar loading intro ucapan salam berbagai bahasa (`Halo`, `Hello`, `Bonjour`, `こんにちは`, `안녕하세요`, `مرحبا`, dll.) dengan animasi tirai melengkung (curved SVG curtain wipe).
 - [x] **Tahap 10 — Editorial Home Overhaul**: Hero layar penuh dengan tipografi besar neon-lime `GALIH BANU`, stamp berputar `AVAILABLE * FOR * WORK *`, section About kontras putih dengan kartu potret 3D tilt + catatan tulisan tangan `try hovering`, Selected Works 2×2, Experience bernomor + dual-marquee tech stack, serta Client Reviews dual-row marquee.
 - [x] **Tahap 11 — Showreel Video/Motion Showcase Modal & Scroll Progress Bar**: Modal pemutar showreel interaktif dengan chapter switch (siap tempel MP4 di `public/videos/showreel.mp4`), tombol *Play Showreel* di Hero & `⌘K`, plus top scroll progress bar.
-- [ ] **Tahap 12 — Halaman Guestbook Interaktif (`/guestbook`)**: Buku tamu publik dengan pesan interaktif tersimpan lokal & siap integrasi database.
+- [x] **Tahap 12 — Halaman Guestbook Interaktif (`/guestbook`)**: Buku tamu publik dengan form & penyimpanan lokal (`localStorage`), terhubung ke Navbar, Footer, Command Palette (`⌘K`), dan Sitemap.
 - [ ] **Tahap 13 — Upgrade UX About, Tools, Resume & Links**: Filter tools, tombol Copy Email + quick inquiry builder, dan tombol Print/Save PDF di Resume.
 - [ ] **Tahap 14 — Brand Favicon, Dynamic OpenGraph Image & Custom 404**: Asset branding otomatis (`icon.tsx`, `opengraph-image.tsx`, `not-found.tsx`).

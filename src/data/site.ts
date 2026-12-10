@@ -43,6 +43,7 @@ export const siteConfig: SiteConfig = {
     { label: "Projects", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Tools", href: "/tools" },
+    { label: "Guestbook", href: "/guestbook" },
     { label: "Resume", href: "/resume" },
     { label: "Contact", href: "/links" },
   ],

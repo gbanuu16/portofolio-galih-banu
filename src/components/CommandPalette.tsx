@@ -10,6 +10,7 @@ import {
   FileText,
   Home,
   Link2,
+  MessageSquare,
   Play,
   Search,
   User,
@@ -38,6 +39,12 @@ const pageItems = [
     path: "/tools",
     icon: Wrench,
     keywords: ["uses", "software", "gear", "ai", "editing"],
+  },
+  {
+    label: "Guestbook",
+    path: "/guestbook",
+    icon: MessageSquare,
+    keywords: ["notes", "wall", "sign", "community", "comments"],
   },
   {
     label: "Resume",
