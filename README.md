@@ -20,5 +20,5 @@ Buka `http://localhost:3000`.
 - [x] **Tahap 3 — Navigasi, Slide-out Drawer & Footer**: Header sticky minimalis, menu drawer interaktif, dan footer lengkap.
 - [x] **Tahap 4 — Animasi & Interaksi**: Framer Motion scroll reveal, hover states, tombol magnetik, dan Lenis smooth scrolling.
 - [x] **Tahap 5 — Command Palette (`⌘K`)**: Navigasi cepat berbasis `cmdk` + Radix Dialog.
-- [ ] **Tahap 6 — Halaman Tambahan**: `/about`, `/links`, `/tools`, `/resume`.
+- [x] **Tahap 6 — Halaman Tambahan**: `/about`, `/links`, `/tools`, `/resume`, serta `/legal/privacy` & `/legal/terms`.
 - [ ] **Tahap 7 — SEO, PWA Manifest & Deploy Vercel**: Metadata OpenGraph, JSON-LD, `manifest.webmanifest`, dan deploy produksi.
