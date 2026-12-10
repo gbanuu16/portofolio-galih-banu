@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { SpotlightCard } from "./SpotlightCard";
 
 interface ToolItem {
   name: string;
@@ -105,31 +106,35 @@ export function ToolsShowcase() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
           >
-            <h2 className="mb-6 font-mono text-xs tracking-[0.28em] text-[var(--color-accent-lime)] uppercase">
-              {group.category}
-            </h2>
-            <ul className="space-y-4">
-              {group.items.map((tool) => (
-                <li
-                  key={tool.name}
-                  className="flex items-start justify-between gap-4 border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
-                >
-                  <div>
-                    <p className="text-base font-medium text-white">
-                      {tool.name}
-                    </p>
-                    <p className="mt-0.5 text-sm font-light text-white/55">
-                      {tool.note}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/55 uppercase">
-                    {tool.tag}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <SpotlightCard className="h-full rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+              <h2
+                style={{ letterSpacing: "var(--tracking-eyebrow)" }}
+                className="mb-6 font-mono text-xs text-[var(--color-accent-lime)] uppercase"
+              >
+                {group.category}
+              </h2>
+              <ul className="space-y-4">
+                {group.items.map((tool) => (
+                  <li
+                    key={tool.name}
+                    className="flex items-start justify-between gap-4 border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <div>
+                      <p className="text-base font-medium text-white">
+                        {tool.name}
+                      </p>
+                      <p className="mt-0.5 text-sm font-light text-white/55">
+                        {tool.note}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/55 uppercase">
+                      {tool.tag}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
           </motion.section>
         ))}
       </div>

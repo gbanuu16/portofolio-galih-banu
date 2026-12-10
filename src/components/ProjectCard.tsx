@@ -26,6 +26,7 @@ export function ProjectCard({
   return (
     <MotionLink
       href={`/projects/${project.slug}`}
+      data-cursor="VIEW"
       aria-label={`View ${project.title} case study`}
       initial={{ opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}

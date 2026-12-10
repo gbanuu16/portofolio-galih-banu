@@ -12,6 +12,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { Preloader } from "@/components/Preloader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ShowreelModal } from "@/components/ShowreelModal";
+import { CustomCursor } from "@/components/CustomCursor";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -112,6 +113,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll>
+          <CustomCursor />
           <ScrollProgress />
           <Preloader />
           <ShowreelModal />
