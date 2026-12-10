@@ -10,6 +10,8 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Preloader } from "@/components/Preloader";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { ShowreelModal } from "@/components/ShowreelModal";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -110,7 +112,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll>
+          <ScrollProgress />
           <Preloader />
+          <ShowreelModal />
           <CommandPalette />
           <Navbar />
           <div className="min-h-screen">{children}</div>

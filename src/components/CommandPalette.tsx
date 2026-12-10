@@ -10,6 +10,7 @@ import {
   FileText,
   Home,
   Link2,
+  Play,
   Search,
   User,
   Wrench,
@@ -143,6 +144,18 @@ export function CommandPalette() {
                     </Command.Item>
                   );
                 })}
+                <Command.Item
+                  value="Watch Showreel 2026"
+                  keywords={["video", "motion", "reel", "play", "demo"]}
+                  onSelect={() => {
+                    setOpen(false);
+                    document.dispatchEvent(new CustomEvent("open-showreel"));
+                  }}
+                  className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[var(--color-accent-lime)] transition-colors data-[selected=true]:bg-white/10"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  <span>Watch Showreel (2026)</span>
+                </Command.Item>
               </Command.Group>
 
               <Command.Separator className="my-2 h-px bg-white/10" />

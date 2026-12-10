@@ -1,9 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Play } from "lucide-react";
 import { CircularText } from "@/components/CircularText";
 
 export function HomeHero() {
+  const openShowreel = () => {
+    document.dispatchEvent(new CustomEvent("open-showreel"));
+  };
+
   return (
     <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black px-4 pt-24 pb-16 text-center">
       {/* Subtle top tagline */}
@@ -27,15 +32,25 @@ export function HomeHero() {
         <span className="block">BANU</span>
       </motion.h1>
 
-      {/* Subtle role ribbon below name on small screens */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.28 }}
-        className="mt-8 font-mono text-[11px] tracking-[0.26em] text-white/40 uppercase"
+      {/* Subtle role ribbon + Play Showreel CTA */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.28 }}
+        className="mt-8 flex flex-col items-center gap-5"
       >
-        Software Engineer · Graphic &amp; Motion Designer · AI-Native Video
-      </motion.p>
+        <p className="font-mono text-[11px] tracking-[0.26em] text-white/45 uppercase">
+          Software Engineer · Graphic &amp; Motion Designer · AI-Native Video
+        </p>
+        <button
+          type="button"
+          onClick={openShowreel}
+          className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs tracking-[0.2em] text-white/85 uppercase transition-all duration-300 hover:border-[var(--color-accent-lime)] hover:bg-[var(--color-accent-lime)] hover:text-black"
+        >
+          <Play className="h-3.5 w-3.5 fill-current" />
+          <span>Play Showreel (2026)</span>
+        </button>
+      </motion.div>
 
       {/* Rotating circular badge bottom-right */}
       <motion.div
