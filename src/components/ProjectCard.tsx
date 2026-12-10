@@ -1,27 +1,42 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 
 interface ProjectCardProps {
   project: ProjectItem;
   layout: "featured" | "medium";
+  index?: number;
   priority?: boolean;
 }
 
 export function ProjectCard({
   project,
   layout,
+  index = 0,
   priority = false,
 }: ProjectCardProps) {
   const isFeatured = layout === "featured";
   const isExternal = project.link.startsWith("http");
 
   return (
-    <a
+    <motion.a
       href={project.link}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       aria-label={`Open ${project.title}`}
-      className={`group relative block overflow-hidden border border-white/[0.08] bg-white/[0.02] transition-all duration-700 hover:border-white/[0.18] ${
+      initial={{ opacity: 0, y: 48 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{
+        duration: 0.75,
+        delay: Math.min(index * 0.08, 0.32),
+        ease: [0.23, 1, 0.32, 1],
+      }}
+      whileTap={{ scale: 0.992 }}
+      className={`group relative block overflow-hidden border border-white/[0.08] bg-white/[0.02] transition-colors duration-700 hover:border-white/[0.18] ${
         isFeatured
           ? "h-[460px] rounded-3xl md:h-[580px] lg:h-[660px]"
           : "h-[380px] rounded-2xl md:h-[480px]"
@@ -82,22 +97,13 @@ export function ProjectCard({
             </span>
           </div>
 
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100 hover:border-white/40 hover:bg-white/20">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7 17L17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </span>
+          <motion.span
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.94 }}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100 hover:border-white/40 hover:bg-white/20"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </motion.span>
         </div>
 
         {/* Bottom title, description, and tech stack pills */}
@@ -129,6 +135,6 @@ export function ProjectCard({
           </div>
         </div>
       </div>
-    </a>
+    </motion.a>
   );
 }

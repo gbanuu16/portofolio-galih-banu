@@ -46,18 +46,18 @@ export function ProjectsShowcase() {
       {/* Alternating editorial layout for 'All', clean 2-col grid for filtered */}
       {isEditorialLayout ? (
         <div className="space-y-6 md:space-y-8">
-          <ProjectCard project={filtered[0]} layout="featured" priority />
+          <ProjectCard project={filtered[0]} layout="featured" index={0} priority />
 
           <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
-            <ProjectCard project={filtered[1]} layout="medium" priority />
-            <ProjectCard project={filtered[2]} layout="medium" />
+            <ProjectCard project={filtered[1]} layout="medium" index={1} priority />
+            <ProjectCard project={filtered[2]} layout="medium" index={2} />
           </div>
 
-          <ProjectCard project={filtered[3]} layout="featured" />
+          <ProjectCard project={filtered[3]} layout="featured" index={3} />
 
           <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
-            <ProjectCard project={filtered[4]} layout="medium" />
-            <ProjectCard project={filtered[5]} layout="medium" />
+            <ProjectCard project={filtered[4]} layout="medium" index={4} />
+            <ProjectCard project={filtered[5]} layout="medium" index={5} />
           </div>
         </div>
       ) : (
@@ -67,6 +67,7 @@ export function ProjectsShowcase() {
               key={project.id}
               project={project}
               layout={filtered.length === 1 ? "featured" : "medium"}
+              index={idx}
               priority={idx < 2}
             />
           ))}
