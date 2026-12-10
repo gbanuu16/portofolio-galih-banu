@@ -35,4 +35,4 @@ Buka `http://localhost:3000` (tekan `⌘K` / `Ctrl+K` untuk Command Palette).
 - [x] **Tahap 11 — Showreel Video/Motion Showcase Modal & Scroll Progress Bar**: Modal pemutar showreel interaktif dengan chapter switch (siap tempel MP4 di `public/videos/showreel.mp4`), tombol *Play Showreel* di Hero & `⌘K`, plus top scroll progress bar.
 - [x] **Tahap 12 — Halaman Guestbook Interaktif (`/guestbook`)**: Buku tamu publik dengan form & penyimpanan lokal (`localStorage`), terhubung ke Navbar, Footer, Command Palette (`⌘K`), dan Sitemap.
 - [x] **Tahap 13 — Upgrade UX About, Tools, Resume & Links**: Filter interaktif di `/tools`, tombol Copy Email + quick project brief builder di `/links`, tombol Print/Save PDF di `/resume`, dan kartu 3D tilt di `/about`.
-- [ ] **Tahap 14 — Brand Favicon, Dynamic OpenGraph Image & Custom 404**: Asset branding otomatis (`icon.tsx`, `opengraph-image.tsx`, `not-found.tsx`).
+- [x] **Tahap 14 — Brand Favicon, Dynamic OpenGraph Image & Custom 404**: Asset branding otomatis (`icon.tsx`, `opengraph-image.tsx`, `not-found.tsx`) siap produksi & deploy Vercel.
