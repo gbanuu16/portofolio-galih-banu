@@ -30,4 +30,5 @@ Buka `http://localhost:3000` (tekan `⌘K` / `Ctrl+K` untuk Command Palette).
 - [x] **Tahap 6 — Halaman Tambahan**: Home showcase + `/about`, `/links`, `/tools`, `/resume`, serta `/legal/privacy` & `/legal/terms`.
 - [x] **Tahap 7 — SEO, PWA Manifest & Security Headers**: Metadata OpenGraph, Schema.org JSON-LD, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, dan security headers.
 - [x] **Tahap 8 — Project Detail Case Study (`/projects/[slug]`) & Marquee**: Halaman detail studi kasus per project (metrics, challenge, solution, deliverables, prev/next nav) + editorial marquee strip di Home.
-- [ ] **Tahap 9 — Showreel Video/Motion Showcase Modal & Scroll Progress Bar**: Modal pemutar showreel interaktif + reading/scroll progress indicator + polish interaksi.
+- [x] **Tahap 9 — Multilingual Greeting Preloader**: Layar loading intro ucapan salam berbagai bahasa (`Halo`, `Hello`, `Bonjour`, `こんにちは`, `안녕하세요`, `مرحبا`, dll.) dengan animasi tirai melengkung (curved SVG curtain wipe).
+- [ ] **Tahap 10 — Showreel Video/Motion Showcase Modal & Scroll Progress Bar**: Modal pemutar showreel interaktif + indikator scroll progress + polish interaksi.

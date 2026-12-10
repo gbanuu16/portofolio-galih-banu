@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPalette } from "@/components/CommandPalette";
+import { Preloader } from "@/components/Preloader";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -98,6 +99,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll>
+          <Preloader />
           <CommandPalette />
           <Navbar />
           <div className="min-h-screen">{children}</div>
