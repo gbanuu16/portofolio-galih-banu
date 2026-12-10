@@ -22,13 +22,65 @@ const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://portofolio-galih-banu.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${siteConfig.name} — ${siteConfig.role}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.bio,
+  applicationName: `${siteConfig.name} Portfolio`,
+  authors: [{ name: siteConfig.name, url: SITE_URL }],
+  keywords: [
+    siteConfig.name,
+    siteConfig.role,
+    "Software Engineer",
+    "Graphic Designer",
+    "Motion Graphics",
+    "AI-Native Video Editor",
+    "Next.js Portfolio",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: `${siteConfig.name} Portfolio`,
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description: siteConfig.bio,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description: siteConfig.bio,
+  },
 };
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteConfig.name,
+    url: SITE_URL,
+    jobTitle: siteConfig.role,
+    description: siteConfig.bio,
+    sameAs: siteConfig.socials.map((s) => s.href),
+    knowsAbout: siteConfig.disciplines,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: `${siteConfig.name} Portfolio`,
+    url: SITE_URL,
+    inLanguage: "en-US",
+    description: siteConfig.bio,
+    author: {
+      "@type": "Person",
+      name: siteConfig.name,
+    },
+  },
+];
 
 export default function RootLayout({
   children,
@@ -41,6 +93,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${bigShoulders.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScroll>
           <CommandPalette />
           <Navbar />
