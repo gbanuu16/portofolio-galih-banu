@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 const disciplineDetails = [
@@ -41,25 +43,17 @@ export default function HomePage() {
         }}
       />
 
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-4 py-8 sm:px-6 md:px-8 lg:px-12">
-        {/* Top bar */}
-        <header className="flex items-center justify-between border-b border-white/[0.08] pb-6">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs tracking-[0.28em] text-white/70 uppercase">
-              {siteConfig.name}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span className="text-xs font-light text-white/70">
-              {siteConfig.availability}
-            </span>
-          </div>
-        </header>
+      <div className="relative mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+        {/* Availability pill */}
+        <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="text-xs font-light text-white/70">
+            {siteConfig.availability}
+          </span>
+        </div>
 
         {/* Hero section */}
-        <section className="py-16 md:py-24">
+        <section className="pb-16 md:pb-24">
           <p className="mb-5 font-mono text-xs tracking-[0.38em] text-white/45 uppercase">
             {siteConfig.role}
           </p>
@@ -73,26 +67,31 @@ export default function HomePage() {
             {siteConfig.bio}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {siteConfig.disciplines.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-white/75"
-              >
-                {item}
-              </span>
-            ))}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.02]"
+            >
+              <span>Explore Projects</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/links"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-light text-white/80 transition-colors hover:border-white/35 hover:text-white"
+            >
+              <span>Get in Touch</span>
+            </Link>
           </div>
         </section>
 
         {/* Four core pillars */}
-        <section className="border-t border-white/[0.08] py-12">
+        <section className="border-t border-white/[0.08] pt-12">
           <div className="mb-8 flex items-end justify-between">
             <p className="font-mono text-xs tracking-[0.32em] text-white/40 uppercase">
               Core Disciplines
             </p>
             <span className="font-mono text-xs text-white/35">
-              STAGE 01 / FOUNDATION
+              04 CAPABILITIES
             </span>
           </div>
 
@@ -115,27 +114,6 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-
-        {/* Minimal footer for Stage 1 */}
-        <footer className="flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Built incrementally
-            with Next.js &amp; Tailwind CSS.
-          </p>
-          <div className="flex flex-wrap gap-5">
-            {siteConfig.socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
-        </footer>
       </div>
     </main>
   );

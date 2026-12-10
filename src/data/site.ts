@@ -4,6 +4,11 @@ export interface SocialLink {
   handle: string;
 }
 
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
 export interface SiteConfig {
   name: string;
   shortName: string;
@@ -14,6 +19,7 @@ export interface SiteConfig {
   availability: string;
   email: string;
   disciplines: string[];
+  navLinks: NavLink[];
   socials: SocialLink[];
 }
 
@@ -31,6 +37,14 @@ export const siteConfig: SiteConfig = {
     "Graphic Design",
     "Motion Graphics",
     "AI-Native Video Editing",
+  ],
+  navLinks: [
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: "About", href: "/about" },
+    { label: "Tools", href: "/tools" },
+    { label: "Resume", href: "/resume" },
+    { label: "Contact", href: "/links" },
   ],
   socials: [
     {
