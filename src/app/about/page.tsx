@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
+import { TiltedCard } from "@/components/TiltedCard";
 
 export const metadata: Metadata = {
   title: "About",
@@ -36,24 +37,44 @@ const timeline = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
-      <div className="mx-auto max-w-5xl space-y-16">
-        <MotionReveal>
-          <p className="mb-5 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
-            About Me
-          </p>
-          <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
-            Engineering Meets
-            <br />
-            Visual Craft<span className="text-[var(--color-accent)]">.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed font-light text-white/65 sm:text-xl">
-            I&apos;m {siteConfig.name}, a multidisciplinary{" "}
-            <span className="text-white">{siteConfig.role}</span> based in{" "}
-            {siteConfig.location}. My work combines full-stack software
-            engineering, graphic design, kinetic motion graphics, and AI-native
-            video workflows into cohesive digital experiences.
-          </p>
-        </MotionReveal>
+      <div className="mx-auto max-w-6xl space-y-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <MotionReveal className="lg:col-span-7">
+            <p className="mb-5 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
+              About Me
+            </p>
+            <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+              Engineering Meets
+              <br />
+              Visual Craft<span className="text-[var(--color-accent)]">.</span>
+            </h1>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed font-light text-white/65 sm:text-xl">
+              I&apos;m {siteConfig.name}, a multidisciplinary{" "}
+              <span className="text-white">{siteConfig.role}</span> based in{" "}
+              {siteConfig.location}. My work combines full-stack software
+              engineering, graphic design, kinetic motion graphics, and
+              AI-native video workflows into cohesive digital experiences.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {siteConfig.disciplines.map((d) => (
+                <span
+                  key={d}
+                  className="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-white/75"
+                >
+                  {d}
+                </span>
+              ))}
+            </div>
+          </MotionReveal>
+
+          <MotionReveal delay={0.1} className="lg:col-span-5">
+            <TiltedCard
+              name={siteConfig.name}
+              role={siteConfig.role}
+              caption="Creative Technologist"
+            />
+          </MotionReveal>
+        </div>
 
         <MotionReveal delay={0.1}>
           <div className="border-t border-white/[0.08] pt-12">
