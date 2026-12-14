@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { MessageSquarePlus, Send } from "lucide-react";
+import { MessageSquarePlus, Send, Trash2 } from "lucide-react";
 
 interface GuestbookEntry {
   id: string;
@@ -16,28 +16,12 @@ const STORAGE_KEY = "galih_banu_guestbook_v1";
 
 const SEED_ENTRIES: GuestbookEntry[] = [
   {
-    id: "seed-1",
-    name: "Raka Pratama",
-    tag: "Founder",
+    id: "host-welcome",
+    name: "Galih Banu Tresna",
+    tag: "Host · Creator",
     message:
-      "Love the neon-lime typography and smooth motion transitions. Clean build, Galih!",
-    date: "Dec 2026",
-  },
-  {
-    id: "seed-2",
-    name: "Nadia Kusuma",
-    tag: "Motion Artist",
-    message:
-      "The curved curtain preloader and AI Video Production Pipeline look super sharp. Keep shipping!",
-    date: "Dec 2026",
-  },
-  {
-    id: "seed-3",
-    name: "Dimas Wijaya",
-    tag: "Engineer",
-    message:
-      "⌘K Command Palette feels snappy. Awesome mix of design and engineering craft.",
-    date: "Dec 2026",
+      "Halo! Terima kasih sudah mampir ke portofolio saya. Silakan tinggalkan catatan singkat di sini, atau hubungi langsung lewat halaman Contact (WhatsApp / Email) kalau ingin berkolaborasi.",
+    date: "2026",
   },
 ];
 
@@ -95,6 +79,19 @@ export function GuestbookBoard() {
     setMessage("");
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  const handleDelete = (id: string) => {
+    setEntries((prev) => {
+      const next = prev.filter((item) => item.id !== id);
+      try {
+        const userOnly = next.filter((item) => item.id.startsWith("user-"));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userOnly));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   };
 
   return (
@@ -177,45 +174,63 @@ export function GuestbookBoard() {
           <span>{submitted ? "Signed! Thanks!" : "Post Note"}</span>
         </button>
 
-        <p className="font-mono text-[10px] leading-relaxed text-white/35">
-          Notes are saved locally in your browser for now — ready to connect to
-          Supabase or Postgres later.
+        <p className="font-mono text-[10px] leading-relaxed text-white/40">
+          Browser local mode: your notes are stored privately in this
+          device&apos;s localStorage and can be deleted anytime.
         </p>
       </form>
 
       {/* Notes wall */}
       <div className="space-y-4 lg:col-span-7">
         <div className="mb-2 flex items-center justify-between font-mono text-xs text-white/40 uppercase">
-          <span>Recent Notes</span>
-          <span>{entries.length} Entries</span>
+          <span>Notes Wall</span>
+          <span>
+            {entries.length} {entries.length === 1 ? "Entry" : "Entries"}
+          </span>
         </div>
 
-        {entries.map((entry, idx) => (
-          <motion.article
-            key={entry.id}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.2) }}
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-white/20"
-          >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="text-base font-medium text-white">
-                  {entry.name}
-                </span>
-                <span className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-accent-lime)] uppercase">
-                  {entry.tag}
-                </span>
+        {entries.map((entry, idx) => {
+          const isOwnNote = entry.id.startsWith("user-");
+          return (
+            <motion.article
+              key={entry.id}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.2) }}
+              className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-white/20"
+            >
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-base font-medium text-white">
+                    {entry.name}
+                  </span>
+                  <span className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-accent-lime)] uppercase">
+                    {entry.tag}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[11px] text-white/35">
+                    {entry.date}
+                  </span>
+                  {isOwnNote && (
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(entry.id)}
+                      aria-label="Delete your note"
+                      title="Delete note"
+                      className="cursor-pointer text-white/35 transition-colors hover:text-[var(--color-accent)]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
-              <span className="font-mono text-[11px] text-white/35">
-                {entry.date}
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed font-light text-white/75">
-              {entry.message}
-            </p>
-          </motion.article>
-        ))}
+              <p className="text-sm leading-relaxed font-light text-white/75">
+                {entry.message}
+              </p>
+            </motion.article>
+          );
+        })}
       </div>
     </div>
   );
