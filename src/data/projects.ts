@@ -76,6 +76,9 @@ export const projects: ProjectItem[] = [
       "JWT & Swagger",
     ],
     link: "https://github.com/gbanuu16/sahabat-anak",
+    linkLabel: "Open GitHub Repo",
+    liveUrl: "https://gbanuu16.github.io/sahabat-anak/",
+    image: "/images/sahabat-anak-preview.png",
     visual: {
       from: "#0a221c",
       via: "#071411",

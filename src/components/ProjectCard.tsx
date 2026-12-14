@@ -51,8 +51,9 @@ export function ProjectCard({
             src={project.image}
             alt={project.title}
             fill
+            sizes={isFeatured ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 1024px) 100vw, 50vw"}
             priority={priority}
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
           <div className="h-full w-full pb-28 sm:pb-32">
