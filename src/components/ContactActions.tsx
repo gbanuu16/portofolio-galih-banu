@@ -36,21 +36,21 @@ export function ContactActions() {
     <div className="space-y-6">
       {/* Direct Email card with one-click Copy */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:p-8">
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
             <Mail className="h-5 w-5 text-white" />
           </span>
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-xs tracking-wider text-white/45 uppercase">
               Direct Email
             </p>
-            <p className="mt-1 text-lg text-white sm:text-xl">
+            <p className="mt-1 break-all text-base text-white sm:text-xl">
               {siteConfig.email}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={handleCopy}

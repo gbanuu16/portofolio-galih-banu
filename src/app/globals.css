@@ -29,6 +29,8 @@
     color: var(--color-foreground);
     color-scheme: dark;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -38,7 +40,14 @@
     line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   ::selection {
@@ -76,4 +85,257 @@
 .animate-marquee:hover,
 .animate-marquee-reverse:hover {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Ambient Background Animations (GPU-accelerated, reduced-motion safe)
+   ========================================================================== */
+
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(10%, 8%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-2%, 14%, 0) scale(0.94);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-12%, -8%, 0) scale(1.14);
+  }
+  75% {
+    transform: translate3d(4%, -12%, 0) scale(0.92);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10%, 10%, 0) scale(1.16) rotate(12deg);
+  }
+}
+
+@keyframes beam-x {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-x-reverse {
+  0% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-y {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-15vh);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+}
+
+@keyframes light-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-c {
+  animation: aurora-drift-c 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-beam-x {
+  animation: beam-x 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-beam-x-reverse {
+  animation: beam-x-reverse 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-beam-y {
+  animation: beam-y 13s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 58s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 16s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-grain {
+  animation: grain-shift 0.45s steps(2) infinite;
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-light-editorial {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.085) 1px, transparent 1px),
+    linear-gradient(
+      120deg,
+      rgba(232, 255, 0, 0.08) 0%,
+      rgba(255, 255, 255, 0) 35%,
+      rgba(255, 46, 46, 0.05) 70%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  background-size: 28px 28px, 240% 240%;
+  animation: light-sheen 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .animate-beam-x,
+  .animate-beam-x-reverse,
+  .animate-beam-y,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-slow,
+  .animate-scan-sweep,
+  .animate-grain,
+  .bg-light-editorial {
+    animation: none !important;
+  }
 }

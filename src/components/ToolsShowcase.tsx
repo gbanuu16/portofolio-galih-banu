@@ -23,35 +23,106 @@ const TOOL_GROUPS: ToolGroup[] = [
   {
     category: "Software Engineering",
     items: [
-      { name: "Next.js & React 19", note: "App Router, RSC, TypeScript interfaces", tag: "Core" },
-      { name: "Tailwind CSS v4", note: "Design tokens, cascade layers & rapid styling", tag: "Core" },
-      { name: "Node.js & Python", note: "APIs, CLI automation, media scripts", tag: "Backend" },
-      { name: "PostgreSQL & Redis", note: "Relational storage, queues & caching", tag: "Data" },
-      { name: "Git, GitHub & Vercel", note: "Incremental shipping & edge deploys", tag: "DevOps" },
+      {
+        name: "SvelteKit (Svelte 5) & TypeScript",
+        note: "Full-stack reactive web apps, type-safe UI & Tailwind CSS",
+        tag: "Frontend",
+      },
+      {
+        name: "Bun, Elysia & REST API",
+        note: "High-speed backend APIs with Zod validation, JWT Auth & Swagger",
+        tag: "Backend",
+      },
+      {
+        name: "MySQL & Drizzle ORM",
+        note: "Relational schema design, migrations & typed SQL queries",
+        tag: "Database",
+      },
+      {
+        name: "PHP & CodeIgniter 4 (MVC)",
+        note: "Structured MVC web applications & server-rendered platforms",
+        tag: "Backend",
+      },
+      {
+        name: "GitHub Actions, Railway & GitHub Pages",
+        note: "Automated CI/CD pipelines, Git workflows & production deploys",
+        tag: "DevOps",
+      },
     ],
   },
   {
     category: "Graphic Design",
     items: [
-      { name: "Figma", note: "UI systems, interactive prototypes, grids", tag: "Primary" },
-      { name: "Adobe Illustrator", note: "Brand marks, vector icons & typography", tag: "Identity" },
-      { name: "Adobe Photoshop", note: "Key visuals, art direction & compositing", tag: "Imaging" },
+      {
+        name: "Figma",
+        note: "Wireframing, UI/UX design systems & interactive prototyping",
+        tag: "Primary",
+      },
+      {
+        name: "Adobe Illustrator",
+        note: "Brand identity, custom apparel vectors & graphic layouts",
+        tag: "Identity",
+      },
+      {
+        name: "Adobe Photoshop",
+        note: "Campaign posters, thumbnails, key visuals & retouching",
+        tag: "Imaging",
+      },
+      {
+        name: "Canva",
+        note: "Rapid social media visuals & digital marketing deliverables",
+        tag: "Social",
+      },
     ],
   },
   {
     category: "Motion Graphics",
     items: [
-      { name: "After Effects", note: "Kinetic type, compositing & brand reels", tag: "Primary" },
-      { name: "Framer Motion & GSAP", note: "Interactive web motion & transitions", tag: "Web Motion" },
-      { name: "Remotion", note: "Code-driven React-to-60fps video pipelines", tag: "Programmatic" },
+      {
+        name: "React (Remotion) & HyperFrames",
+        note: "Programmatic HTML/CSS & React-to-video motion graphics",
+        tag: "Creative Code",
+      },
+      {
+        name: "three.js (WebGL)",
+        note: "3D cartoon worlds & lip-synced 3D voxel character animations",
+        tag: "3D Motion",
+      },
+      {
+        name: "CapCut & Color Grading",
+        note: "Editorial pacing, short-form finishing & consistent visual looks",
+        tag: "Editorial",
+      },
+      {
+        name: "OBS Studio & Camera Operation",
+        note: "Live streaming production, studio camera capture & overlays",
+        tag: "Broadcast",
+      },
     ],
   },
   {
     category: "AI-Native Video",
     items: [
-      { name: "Google Veo & Generative Models", note: "Art-directed AI b-roll & visual concepts", tag: "Generative" },
-      { name: "DaVinci Resolve / CapCut", note: "Color grading, LUT matching & final pacing", tag: "Editorial" },
-      { name: "FFmpeg & Whisper", note: "Automated silence trimming & word captions", tag: "Pipeline" },
+      {
+        name: "Claude Code (Custom Skills & MCP)",
+        note: "AI-assisted coding & automated script-to-render video pipelines",
+        tag: "AI Dev",
+      },
+      {
+        name: "Python, FFmpeg & zsh/bash",
+        note: "Silence trimming, batch compositing & automated 1080p render CLI",
+        tag: "Automation",
+      },
+      {
+        name: "Whisper & ElevenLabs API",
+        note: "Word-synced subtitle alignment & studio-grade AI voiceovers",
+        tag: "Audio AI",
+      },
+      {
+        name: "Veo 3 / Google Flow",
+        note: "Art-directed generative footage & supplementary B-roll synthesis",
+        tag: "Generative",
+      },
     ],
   },
 ];

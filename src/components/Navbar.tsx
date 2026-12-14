@@ -54,7 +54,7 @@ export function Navbar() {
   return (
     <>
       {/* Fixed minimalist top-left magnetic command button */}
-      <div className="fixed top-6 left-4 z-40 sm:left-6 md:top-8 md:left-10">
+      <div className="fixed top-[max(1.25rem,env(safe-area-inset-top))] left-[max(1rem,env(safe-area-inset-left))] z-40 sm:left-6 md:top-8 md:left-10">
         <Magnet>
           <button
             type="button"
@@ -73,7 +73,7 @@ export function Navbar() {
       </div>
 
       {/* Center minimalist signature squiggle mark */}
-      <div className="pointer-events-none fixed top-5 left-1/2 z-30 -translate-x-1/2 md:top-7">
+      <div className="pointer-events-none fixed top-[max(1.1rem,env(safe-area-inset-top))] left-1/2 z-30 -translate-x-1/2 md:top-7">
         <Link
           href="/"
           aria-label={siteConfig.name}
@@ -108,7 +108,7 @@ export function Navbar() {
       </div>
 
       {/* Fixed top-right magnetic 2-bar menu trigger */}
-      <div className="fixed top-6 right-4 z-40 sm:right-6 md:top-8 md:right-10">
+      <div className="fixed top-[max(1.25rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-6 md:top-8 md:right-10">
         <Magnet>
           <button
             type="button"
@@ -146,7 +146,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 38 }}
-              className="absolute top-0 right-0 flex h-full w-full flex-col justify-between overflow-y-auto border-l border-white/10 bg-[#121212] px-8 py-10 md:w-[560px] md:px-14"
+              className="absolute top-0 right-0 flex h-[100dvh] w-full flex-col justify-between overflow-y-auto overscroll-contain border-l border-white/10 bg-[#121212] px-6 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-8 md:w-[560px] md:px-14 md:py-10"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs tracking-[0.28em] text-white/40 uppercase">

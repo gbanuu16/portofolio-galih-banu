@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { getProjectBySlug, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
+import { ProjectVisual } from "@/components/ProjectVisual";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -41,7 +42,7 @@ export default async function ProjectDetailPage({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <main className="min-h-screen bg-background px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
       <div className="mx-auto max-w-6xl space-y-14">
         {/* Back link */}
         <div>
@@ -81,7 +82,7 @@ export default async function ProjectDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.02]"
               >
-                <span>Open Repository / Link</span>
+                <span>{project.linkLabel ?? "Open Repository / Link"}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
@@ -94,10 +95,18 @@ export default async function ProjectDetailPage({
           </div>
         </MotionReveal>
 
-        {/* Visual Showcase Banner */}
+        {/* Visual Showcase Banner (Interactive Figma Embed if available) */}
         <MotionReveal delay={0.08}>
-          <div className="relative h-[340px] overflow-hidden rounded-3xl border border-white/10 sm:h-[460px] md:h-[540px]">
-            {project.image ? (
+          <div className="relative h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b] sm:h-[460px] md:h-[560px]">
+            {project.embedUrl ? (
+              <iframe
+                src={project.embedUrl}
+                title={`${project.title} — Interactive Figma Preview`}
+                className="h-full w-full border-0"
+                allowFullScreen
+                loading="lazy"
+              />
+            ) : project.image ? (
               <Image
                 src={project.image}
                 alt={project.title}
@@ -106,32 +115,7 @@ export default async function ProjectDetailPage({
                 className="object-cover"
               />
             ) : (
-              <div
-                className="relative flex h-full w-full items-center justify-center"
-                style={{
-                  backgroundImage: `radial-gradient(circle at 75% 25%, ${project.visual.from}, ${project.visual.via} 48%, ${project.visual.to} 100%)`,
-                }}
-              >
-                <div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-                    backgroundSize: "52px 52px",
-                  }}
-                />
-                <div className="relative text-center">
-                  <p className="font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
-                    {project.visual.label}
-                  </p>
-                  <p className="mt-3 font-[family-name:var(--font-big-shoulders)] text-7xl font-extrabold tracking-tight text-white/15 uppercase sm:text-8xl md:text-9xl">
-                    {project.title}
-                  </p>
-                  <p className="mt-4 font-mono text-[11px] text-white/35">
-                    Drop a screenshot in public/images/ to replace this art-directed board
-                  </p>
-                </div>
-              </div>
+              <ProjectVisual project={project} variant="banner" />
             )}
           </div>
         </MotionReveal>

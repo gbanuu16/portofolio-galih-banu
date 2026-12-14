@@ -12,31 +12,38 @@ export const metadata: Metadata = {
 
 const timeline = [
   {
-    period: "2025 — Present",
-    role: "Independent Creative Technologist",
-    org: "Freelance & Studio Collaborations",
+    period: "Oct 2025 — Present",
+    role: "Video Editor, Motion Designer & Graphic Designer",
+    org: "Programmer Zaman Now · Full-time",
     summary:
-      "Designing and engineering interactive web apps, kinetic motion graphics, and AI-native video editing systems for creators and brands.",
+      "Developing code-driven video & 3D motion production pipelines (Remotion, three.js, HyperFrames, Python, Claude Code, ElevenLabs, Whisper, Veo 3), editing algorithm education videos, and producing short-form 3D animated reels.",
   },
   {
-    period: "2024 — 2025",
-    role: "Software Engineer & Visual Designer",
-    org: "Digital Product & Creative Projects",
+    period: "May 2026 — Present",
+    role: "Video Editor & Graphic Designer (Cross-Unit)",
+    org: "Glamstitch Konveksi — Programmer Zaman Now Group",
     summary:
-      "Built modern React/Next.js frontends while crafting editorial brand identities, social campaign visuals, and motion assets.",
+      "Handling promotional social content end-to-end (concept, script, shooting, editing) and designing custom T-shirts, posters, and brand campaign visuals.",
   },
   {
-    period: "2023 — 2024",
-    role: "Graphic Designer & Motion Editor",
-    org: "Content & Visual Production",
+    period: "2022 — May 2026",
+    role: "S1 Sistem Informasi (IPK 3.47)",
+    org: "Universitas Subang · Ketua Kelompok KKNM (2025)",
     summary:
-      "Produced visual identities, short-form motion graphics, and fast-turnaround edited video content.",
+      "Built the Sahabat Anak Indonesia full-stack foundation platform (SvelteKit, TypeScript, Bun/Elysia, MySQL, Drizzle ORM) for final thesis while completing MBKM internships at PT. Dighouse Nusantara (Graphic Design) and Bank Woori Saudara KC Subang.",
+  },
+  {
+    period: "2019 — 2021",
+    role: "Rekayasa Perangkat Lunak & Computer Technician Intern",
+    org: "SMKN 1 Cikaum & ELSE Computer",
+    summary:
+      "Built early software engineering foundations alongside hands-on hardware/software installation, configuration, and troubleshooting.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-background px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
       <div className="mx-auto max-w-6xl space-y-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <MotionReveal className="lg:col-span-7">
@@ -49,11 +56,14 @@ export default function AboutPage() {
               Visual Craft<span className="text-[var(--color-accent)]">.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed font-light text-white/65 sm:text-xl">
-              I&apos;m {siteConfig.name}, a multidisciplinary{" "}
+              I&apos;m {siteConfig.fullName}, a multidisciplinary{" "}
               <span className="text-white">{siteConfig.role}</span> based in{" "}
-              {siteConfig.location}. My work combines full-stack software
-              engineering, graphic design, kinetic motion graphics, and
-              AI-native video workflows into cohesive digital experiences.
+              {siteConfig.location}. An Information Systems graduate (S1 Sistem
+              Informasi) with a vocational Software Engineering background, I
+              combine full-stack web engineering (SvelteKit, TypeScript,
+              Bun/Elysia, MySQL, CodeIgniter 4), Figma UI/UX, graphic design,
+              and AI-native video &amp; 3D motion pipelines at{" "}
+              <span className="text-white">Programmer Zaman Now</span>.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {siteConfig.disciplines.map((d) => (
@@ -72,6 +82,7 @@ export default function AboutPage() {
               name={siteConfig.name}
               role={siteConfig.role}
               caption="Creative Technologist"
+              imageSrc={siteConfig.portrait}
             />
           </MotionReveal>
         </div>
@@ -79,7 +90,7 @@ export default function AboutPage() {
         <MotionReveal delay={0.1}>
           <div className="border-t border-white/[0.08] pt-12">
             <h2 className="mb-8 font-mono text-xs tracking-[0.35em] text-white/40 uppercase">
-              Journey (Sample Timeline)
+              Experience &amp; Education Journey
             </h2>
             <div className="space-y-6">
               {timeline.map((item) => (
@@ -122,6 +133,15 @@ export default function AboutPage() {
             >
               <span>View Resume</span>
             </Link>
+            <a
+              href={siteConfig.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-lime)]/40 bg-[var(--color-accent-lime)]/10 px-6 py-3 text-sm font-medium text-[var(--color-accent-lime)] transition-colors hover:bg-[var(--color-accent-lime)] hover:text-black"
+            >
+              <span>Open ATS CV</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </MotionReveal>
       </div>

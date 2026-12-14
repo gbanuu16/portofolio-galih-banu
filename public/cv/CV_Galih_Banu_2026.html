@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV — Galih Banu Tresna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-black: #111827;
+            --color-text: #1f2937;
+            --color-muted: #4b5563;
+            --color-light: #6b7280;
+            --color-border: #d1d5db;
+            --color-bg: #ffffff;
+            --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font);
+            background: #f3f4f6;
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+
+        /* ========== ATS PAGE — single column, max ~A4 ========== */
+        .page {
+            max-width: 780px;
+            margin: 24px auto;
+            background: var(--color-bg);
+            padding: 48px 52px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-black);
+        }
+
+        .header h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--color-black);
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--color-muted);
+            margin-bottom: 12px;
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            font-size: 0.82rem;
+            color: var(--color-text);
+        }
+
+        .contact-row a {
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .contact-row span::before {
+            content: '|';
+            margin-right: 0;
+            color: var(--color-border);
+            display: none;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--color-black);
+            border-bottom: 1.5px solid var(--color-black);
+            padding-bottom: 5px;
+            margin-bottom: 14px;
+        }
+
+        /* ========== SUMMARY ========== */
+        .summary-text {
+            font-size: 0.86rem;
+            line-height: 1.7;
+            color: var(--color-text);
+        }
+
+        /* ========== EXPERIENCE ENTRIES ========== */
+        .entry {
+            margin-bottom: 18px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .entry-role {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .entry-date {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-light);
+            white-space: nowrap;
+        }
+
+        .entry-company {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--color-muted);
+            margin-bottom: 5px;
+        }
+
+        .entry-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .entry-list {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 4px;
+        }
+
+        .entry-list li {
+            font-size: 0.83rem;
+            line-height: 1.6;
+            color: var(--color-text);
+            margin-bottom: 2px;
+        }
+
+        /* ========== SKILLS (ATS: plain text, comma-separated) ========== */
+        .skills-group {
+            margin-bottom: 10px;
+        }
+
+        .skills-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--color-black);
+            display: inline;
+        }
+
+        .skills-list {
+            font-size: 0.82rem;
+            color: var(--color-text);
+            display: inline;
+        }
+
+        /* ========== EDUCATION ========== */
+        .edu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .edu-school {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .edu-year {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-light);
+        }
+
+        .edu-major {
+            font-size: 0.83rem;
+            color: var(--color-text);
+        }
+
+        .edu-detail {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+        }
+
+        .edu-entry {
+            margin-bottom: 12px;
+        }
+
+        .edu-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ========== CERTIFICATIONS ========== */
+        .cert-item {
+            margin-bottom: 6px;
+            font-size: 0.83rem;
+        }
+
+        .cert-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            color: var(--color-black);
+        }
+
+        .cert-issuer {
+            color: var(--color-muted);
+        }
+
+        /* ========== PROJECTS (compact for ATS) ========== */
+        .project-item {
+            margin-bottom: 10px;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--color-black);
+            display: inline;
+        }
+
+        .project-role {
+            font-size: 0.82rem;
+            color: var(--color-muted);
+            display: inline;
+        }
+
+        .project-desc {
+            font-size: 0.8rem;
+            color: var(--color-text);
+            margin-top: 2px;
+        }
+
+        /* ========== LANGUAGES ========== */
+        .lang-text {
+            font-size: 0.83rem;
+            color: var(--color-text);
+        }
+
+        /* ========== PRINT ========== */
+        @media print {
+            html { font-size: 13px; }
+            body { background: white; }
+            .page {
+                margin: 0;
+                padding: 36px 44px;
+                box-shadow: none;
+                max-width: 100%;
+            }
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .page { padding: 28px 20px; margin: 0; }
+            .entry-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <h1>Galih Banu Tresna</h1>
+        <p class="subtitle">Web Developer · Video Editor &amp; Motion Designer · Graphic Designer</p>
+        <div class="contact-row">
+            <span>0812-9524-8848</span>
+            <span><a href="mailto:galihbanu16@gmail.com">galihbanu16@gmail.com</a></span>
+            <span><a href="https://github.com/gbanuu16">github.com/gbanuu16</a></span>
+            <span><a href="https://www.linkedin.com/in/galih-banu-ab207a318">linkedin.com/in/galih-banu-ab207a318</a></span>
+            <span><a href="https://gbanuu16.github.io/portofolio-tailwind">gbanuu16.github.io/portofolio-tailwind</a></span>
+            <span><a href="https://www.behance.net/gbanu16">behance.net/gbanu16</a></span>
+        </div>
+    </header>
+
+    <!-- ==================== PROFESSIONAL SUMMARY ==================== -->
+    <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary-text">
+            Web Developer lulusan S1 Sistem Informasi (latar SMK Rekayasa Perangkat Lunak) yang juga berpengalaman sebagai Video Editor dan Graphic Designer. Membangun aplikasi web full-stack dengan SvelteKit, TypeScript, Bun/Elysia, dan MySQL (proyek skripsi Sahabat Anak Indonesia), serta PHP/CodeIgniter 4; merancang UI/UX sendiri di Figma sebelum masuk ke kode. Terbiasa melakukan <strong>AI-assisted development dengan Claude Code</strong>: di Programmer Zaman Now, saya memakai teknologi web (HTML/CSS, React/Remotion, three.js) dan Python untuk membangun pipeline yang mengotomatiskan produksi video dari naskah hingga render. Kombinasi kemampuan desain, video, dan coding membuat saya bisa mengerjakan produk digital dari tampilan hingga implementasi.
+        </p>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-group">
+            <span class="skills-label">Web Development: </span>
+            <span class="skills-list">HTML5, CSS3, JavaScript, TypeScript, SvelteKit (Svelte 5), Tailwind CSS, PHP, CodeIgniter 4 (MVC), Responsive Web Design</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">Backend &amp; Database: </span>
+            <span class="skills-list">Bun, Elysia, REST API, MySQL, Drizzle ORM, JWT Authentication, Zod, Swagger</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">Tools &amp; DevOps: </span>
+            <span class="skills-list">Git &amp; GitHub, GitHub Actions (CI/CD), GitHub Pages, Railway, Node.js/npm</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">Creative Coding: </span>
+            <span class="skills-list">React (Remotion), three.js (WebGL), HTML-to-video (HyperFrames)</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">Scripting &amp; Automation: </span>
+            <span class="skills-list">Python, FFmpeg, Command Line (zsh/bash)</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">AI-Assisted Development: </span>
+            <span class="skills-list">Claude Code (custom skills, MCP integration), Claude, Prompt Engineering, ElevenLabs API, Whisper, Veo 3 / Google Flow</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">UI/UX &amp; Design: </span>
+            <span class="skills-list">Figma (wireframe, prototyping), UI/UX Design, Graphic Design, Brand Identity, Adobe Photoshop, Adobe Illustrator, Canva</span>
+        </div>
+
+        <div class="skills-group">
+            <span class="skills-label">Video &amp; Motion: </span>
+            <span class="skills-list">Video Editing, Motion Graphics, Color Grading, Content Scripting, Camera Operation, Live Streaming, CapCut, OBS Studio</span>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section">
+        <h2 class="section-title">Web Development Projects</h2>
+
+        <div class="project-item">
+            <span class="project-name">Sahabat Anak Indonesia — Website Yayasan (Skripsi)</span> — <span class="project-role">Full-stack Developer (2025 — 2026)</span>
+            <div class="project-desc">Website yayasan nirlaba dengan halaman publik (program, berita, event, tim), donasi online dengan unggah bukti transfer dan laporan donasi, pendaftaran relawan, serta dashboard admin (CRUD) berautentikasi JWT. REST API dengan dokumentasi Swagger, validasi Zod, rate limiting, dan upload file yang aman (validasi MIME dan magic byte); frontend di-deploy otomatis ke GitHub Pages lewat GitHub Actions. Stack: SvelteKit (Svelte 5), TypeScript, Tailwind CSS, Bun, Elysia, MySQL, Drizzle ORM. <a href="https://github.com/gbanuu16/sahabat-anak">github.com/gbanuu16/sahabat-anak</a></div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">AI Video Production Pipeline</span> — <span class="project-role">Developer (2026)</span>
+            <div class="project-desc">Membangun kumpulan custom skill dan tool untuk Claude Code yang mengubah naskah + footage mentah menjadi video siap tayang secara otomatis: transkripsi, pemotongan jeda, color grading, motion graphic yang di-render dari HTML/CSS dan React, animasi 3D dengan three.js, voiceover lewat ElevenLabs API, hingga QA dan render. Stack: JavaScript, React (Remotion), HyperFrames, three.js, Python, FFmpeg, Whisper.</div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">Web Streaming Platform</span> — <span class="project-role">UI/UX Designer &amp; Full-stack Developer (2023 — 2024)</span>
+            <div class="project-desc">Merancang UI/UX di Figma lalu membangun aplikasi web streaming end-to-end dengan PHP, CodeIgniter 4 (arsitektur MVC), HTML, dan CSS.</div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">Personal Portfolio Website</span> — <span class="project-role">Designer &amp; Developer</span>
+            <div class="project-desc">Website portfolio responsif dengan Tailwind CSS dan mode gelap/terang; dikelola dengan Git dan di-deploy lewat GitHub Pages.</div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">Sneakers Area</span> — <span class="project-role">Project Manager &amp; UI/UX Designer (Apr — Jun 2024)</span>
+            <div class="project-desc">Memimpin proyek web e-commerce sepatu dari inisiasi hingga peluncuran: menyusun kebutuhan, mendesain UI/UX di Figma, dan mengoordinasikan tim developer.</div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">Web UNSUB Redesign</span> — <span class="project-role">UI/UX Designer (Nov — Dec 2024)</span>
+            <div class="project-desc">Redesain website universitas dengan fitur baru Tes Kepribadian untuk membantu calon mahasiswa memilih jurusan.</div>
+        </div>
+
+        <div class="project-item">
+            <span class="project-name">Web SMK Bina Taruna</span> — <span class="project-role">UI/UX Designer (2023)</span>
+            <div class="project-desc">Merancang UI/UX sistem informasi sekolah (data siswa, kelas, dan nilai) secara mandiri di Figma.</div>
+        </div>
+    </section>
+
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section class="section">
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-role">Video Editor, Motion Designer &amp; Graphic Designer</span>
+                <span class="entry-date">Oct 2025 — Present</span>
+            </div>
+            <div class="entry-company">Programmer Zaman Now · <span class="entry-tag">Full-time</span></div>
+            <ul class="entry-list">
+                <li>Mengembangkan tool otomasi produksi video berbasis kode (JavaScript, React/Remotion, HTML/CSS, Python) dengan Claude Code, sehingga proses editing talking head berjalan dari transkripsi hingga render 1080p dalam satu pipeline</li>
+                <li>Mengedit video YouTube edukasi pemrograman (Binary Search, B+Tree, Heap &amp; Priority Queue) dengan motion graphic yang memperagakan cara kerja algoritma langkah demi langkah</li>
+                <li>Memproduksi short-form content (YouTube Shorts, Reels, TikTok), termasuk animasi kartun 3D dan karakter 3D voxel dengan lip sync yang dibangun dengan three.js</li>
+                <li>Mengintegrasikan layanan AI ke workflow: ElevenLabs API untuk voiceover, Whisper untuk transkripsi dan subtitle sinkron per kata, Veo 3 untuk footage pendukung</li>
+                <li>Mendesain aset visual channel, mengoperasikan kamera, dan menjadi operator live streaming (OBS Studio)</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-role">Video Editor &amp; Graphic Designer (penugasan lintas unit)</span>
+                <span class="entry-date">May 2026 — Present</span>
+            </div>
+            <div class="entry-company">Glamstitch Konveksi — grup usaha Programmer Zaman Now · <span class="entry-tag">Full-time</span></div>
+            <ul class="entry-list">
+                <li>Mengelola konten promosi secara mandiri: ide, skrip, shooting, editing, hingga siap unggah ke media sosial</li>
+                <li>Mendesain T-shirt custom sesuai pesanan customer serta poster dan materi visual pemasaran</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-role">Graphic Design Intern</span>
+                <span class="entry-date">Feb 2025 — May 2025</span>
+            </div>
+            <div class="entry-company">PT. Dighouse Nusantara · <span class="entry-tag">MBKM · Remote</span></div>
+            <ul class="entry-list">
+                <li>Mendesain konten media sosial (Instagram, Facebook), banner, dan poster untuk kampanye digital marketing</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+
+        <div class="edu-entry">
+            <div class="edu-row">
+                <span class="edu-school">Universitas Subang</span>
+                <span class="edu-year">2022 — 2026</span>
+            </div>
+            <div class="edu-major">S1 Sistem Informasi</div>
+            <div class="edu-detail">IPK 3.47 · Lulus Mei 2026 · Ketua Kelompok KKNM (Jul — Aug 2025)</div>
+        </div>
+
+        <div class="edu-entry">
+            <div class="edu-row">
+                <span class="edu-school">SMKN 1 Cikaum</span>
+                <span class="edu-year">2019 — 2021</span>
+            </div>
+            <div class="edu-major">Rekayasa Perangkat Lunak</div>
+        </div>
+    </section>
+
+    <!-- ==================== OTHER EXPERIENCE ==================== -->
+    <section class="section">
+        <h2 class="section-title">Other Experience</h2>
+        <div class="cert-item"><span class="cert-name">Computer Technician Intern</span> — <span class="cert-issuer">ELSE Computer, 2020 — 2021 (instalasi, konfigurasi, dan troubleshooting hardware/software)</span></div>
+        <div class="cert-item"><span class="cert-name">Customer Service Intern</span> — <span class="cert-issuer">Bank Woori Saudara KC Subang (MBKM), Mar — Jun 2025</span></div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS & LANGUAGES ==================== -->
+    <section class="section">
+        <h2 class="section-title">Certifications &amp; Languages</h2>
+        <div class="cert-item"><span class="cert-name">UI/UX Designer</span> — <span class="cert-issuer">Alison, March 2024</span></div>
+        <div class="cert-item"><span class="cert-name">Internship Certificate — Graphic Design</span> — <span class="cert-issuer">PT. Dighouse Nusantara, 2025</span></div>
+        <p class="lang-text" style="margin-top:8px">Indonesian (Native), English (Basic)</p>
+    </section>
+
+</div>
+
+</body>
+</html>

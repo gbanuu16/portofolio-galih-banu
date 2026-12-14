@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <main className="min-h-screen bg-background px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
       <div className="mx-auto max-w-6xl space-y-14">
         <MotionReveal>
           <p className="mb-5 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">

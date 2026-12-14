@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-black px-4 text-center text-white">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-transparent px-4 text-center text-white">
       <p className="mb-4 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
         Page Not Found
       </p>

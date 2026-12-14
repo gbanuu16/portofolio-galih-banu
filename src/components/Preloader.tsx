@@ -76,10 +76,10 @@ export function Preloader() {
           key="preloader"
           initial={{ y: 0 }}
           exit={{
-            y: "-100vh",
+            y: "-100dvh",
             transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.1 },
           }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a0a0a]"
+          className="fixed inset-0 z-[100] flex h-[100dvh] items-center justify-center bg-[#0a0a0a]"
         >
           {/* Multilingual greeting text */}
           <motion.div
@@ -96,7 +96,7 @@ export function Preloader() {
           </motion.div>
 
           {/* Subtle progress counter & skip button */}
-          <div className="fixed right-6 bottom-6 z-10 flex items-center gap-4 sm:right-10 sm:bottom-8">
+          <div className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 flex items-center gap-4 sm:right-10 sm:bottom-8">
             <span className="font-mono text-[11px] tracking-[0.25em] text-white/35 tabular-nums">
               {String(index + 1).padStart(2, "0")} /{" "}
               {String(GREETINGS.length).padStart(2, "0")}

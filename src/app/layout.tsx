@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Big_Shoulders,
   Cedarville_Cursive,
@@ -13,6 +13,7 @@ import { Preloader } from "@/components/Preloader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ShowreelModal } from "@/components/ShowreelModal";
 import { CustomCursor } from "@/components/CustomCursor";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -39,8 +40,21 @@ const cedarville = Cedarville_Cursive({
 
 const SITE_URL = "https://portofolio-galih-banu.vercel.app";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: siteConfig.name,
+  },
   title: {
     default: `${siteConfig.name} — ${siteConfig.role}`,
     template: `%s | ${siteConfig.name}`,
@@ -113,13 +127,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll>
+          <AnimatedBackground />
           <CustomCursor />
           <ScrollProgress />
           <Preloader />
           <ShowreelModal />
           <CommandPalette />
           <Navbar />
-          <div className="min-h-screen">{children}</div>
+          <div className="relative z-10 min-h-screen">{children}</div>
           <Footer />
         </SmoothScroll>
       </body>

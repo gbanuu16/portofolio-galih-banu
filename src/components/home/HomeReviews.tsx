@@ -57,7 +57,7 @@ const reviewsRow2: ReviewItem[] = [
 
 function ReviewCard({ review }: { review: ReviewItem }) {
   return (
-    <article className="w-[340px] shrink-0 rounded-2xl border border-white/10 bg-[#0b0b0b] p-7 sm:w-[400px]">
+    <article className="w-[285px] shrink-0 rounded-2xl border border-white/10 bg-[#0b0b0b] p-5 sm:w-[400px] sm:p-7">
       <div className="mb-5 flex items-center justify-between">
         <div className="flex items-center gap-3.5">
           <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-semibold text-[var(--color-accent-lime)]">
@@ -88,7 +88,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 export function HomeReviews() {
   return (
-    <section className="relative overflow-hidden bg-black py-24 text-white md:py-32">
+    <section className="relative overflow-hidden bg-black/50 py-24 text-white md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <MotionReveal>
           <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

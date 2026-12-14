@@ -28,7 +28,7 @@ const SEED_ENTRIES: GuestbookEntry[] = [
     name: "Nadia Kusuma",
     tag: "Motion Artist",
     message:
-      "The curved curtain preloader and CutFlow AI pipeline look super sharp. Keep shipping!",
+      "The curved curtain preloader and AI Video Production Pipeline look super sharp. Keep shipping!",
     date: "Dec 2026",
   },
   {
@@ -127,7 +127,7 @@ export function GuestbookBoard() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Alex Rivera"
-              className="w-full rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none"
+              className="w-full rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -145,7 +145,7 @@ export function GuestbookBoard() {
               value={tag}
               onChange={(e) => setTag(e.target.value)}
               placeholder="e.g. Designer, Developer, Creator"
-              className="w-full rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none"
+              className="w-full rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -164,7 +164,7 @@ export function GuestbookBoard() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Say hello, drop feedback, or leave a note..."
-              className="w-full resize-none rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none"
+              className="w-full resize-none rounded-xl border border-white/12 bg-black/60 px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-[var(--color-accent-lime)] focus:outline-none sm:text-sm"
             />
           </div>
         </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
+import { ProjectVisual } from "./ProjectVisual";
 
 const MotionLink = motion.create(Link);
 
@@ -43,7 +44,7 @@ export function ProjectCard({
           : "h-[380px] rounded-2xl md:h-[480px]"
       }`}
     >
-      {/* Background image or art-directed gradient backdrop */}
+      {/* Background image or art-directed studio mockup backdrop */}
       <div className="absolute inset-0 overflow-hidden">
         {project.image ? (
           <Image
@@ -54,34 +55,14 @@ export function ProjectCard({
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div
-            className="relative h-full w-full transition-transform duration-700 group-hover:scale-105"
-            style={{
-              backgroundImage: `radial-gradient(circle at 75% 22%, ${project.visual.from}, ${project.visual.via} 48%, ${project.visual.to} 100%)`,
-            }}
-          >
-            <div
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
-            <div className="absolute inset-0 flex items-center justify-center p-8">
-              <span className="select-none font-[family-name:var(--font-big-shoulders)] text-6xl font-extrabold tracking-tight text-white/[0.06] uppercase sm:text-7xl md:text-8xl">
-                {project.title}
-              </span>
-            </div>
-            <div className="absolute right-6 bottom-6 hidden font-mono text-[10px] tracking-[0.25em] text-white/25 uppercase md:block">
-              {project.visual.label}
-            </div>
+          <div className="h-full w-full pb-28 sm:pb-32">
+            <ProjectVisual project={project} />
           </div>
         )}
 
         {/* Readability vignette overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-85" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent opacity-95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
       </div>
 
       {/* Card foreground content */}

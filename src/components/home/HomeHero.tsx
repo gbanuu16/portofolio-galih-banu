@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Play } from "lucide-react";
 import { CircularText } from "@/components/CircularText";
+import { HeroBackground } from "@/components/home/HeroBackground";
 
 const FIRST_LINE = Array.from("GALIH");
 const SECOND_LINE = Array.from("BANU");
@@ -26,27 +27,33 @@ export function HomeHero() {
     document.dispatchEvent(new CustomEvent("open-showreel"));
   };
 
-  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
+  const updateSpot = (clientX: number, clientY: number, el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * 100;
+    const y = ((clientY - rect.top) / rect.height) * 100;
     setSpot({ x, y });
+  };
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    updateSpot(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handleTouchMove = (e: TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    updateSpot(touch.clientX, touch.clientY, e.currentTarget);
   };
 
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black px-4 pt-20 pb-20 text-center"
+      onTouchStart={handleTouchMove}
+      onTouchMove={handleTouchMove}
+      className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-transparent px-4 pt-[max(5.5rem,env(safe-area-inset-top))] pb-[max(3.5rem,env(safe-area-inset-bottom))] text-center md:pt-20 md:pb-20"
     >
-      {/* Subtle interactive mouse-following ambient aura */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 transition-[background] duration-300"
-        style={{
-          background: `radial-gradient(620px circle at ${spot.x}% ${spot.y}%, rgba(232, 255, 0, 0.08), transparent 65%)`,
-        }}
-      />
+      {/* Kinetic geometric orbital rings, HUD markers & dual-tone mouse aura */}
+      <HeroBackground spot={spot} scrollYProgress={scrollYProgress} />
 
       {/* Golden Ratio eyebrow (tracking = 1 / phi^3 = 0.236em) */}
       <motion.p
@@ -62,7 +69,7 @@ export function HomeHero() {
       {/* Colossal two-line kinetic display name with Golden Ratio tracking (0.034em) & leading (0.854) */}
       <motion.h1
         style={{
-          fontSize: "clamp(8.5rem, 30vw, 24.5rem)",
+          fontSize: "clamp(5.25rem, 25vw, 24.5rem)",
           lineHeight: "var(--leading-display)",
           letterSpacing: "var(--tracking-display)",
           opacity: heroOpacity,
@@ -155,7 +162,7 @@ export function HomeHero() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, delay: 0.42 }}
-        className="relative z-10 mt-8 md:absolute md:right-12 md:bottom-12 md:mt-0 lg:right-16 lg:bottom-14"
+        className="relative z-10 mt-6 scale-[0.82] sm:scale-100 md:absolute md:right-12 md:bottom-12 md:mt-0 lg:right-16 lg:bottom-14"
       >
         <CircularText text="AVAILABLE * FOR * WORK * " size={140} />
       </motion.div>

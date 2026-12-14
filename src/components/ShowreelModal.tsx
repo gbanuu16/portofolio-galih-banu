@@ -19,41 +19,41 @@ const REEL_CHAPTERS: ReelChapter[] = [
   {
     id: "ai-video",
     code: "00:00 — 00:18",
-    title: "AI-Native Video Pipelines",
+    title: "AI Video Production Pipeline",
     discipline: "AI-Native Video",
     duration: "18s",
     summary:
-      "Generative Veo shots blended with beat-synced cuts, Remotion kinetic captions, and DaVinci Resolve cinema grades.",
+      "Claude Code skills, Whisper word-synced captions, ElevenLabs voiceovers, Veo 3 footage, and Python/FFmpeg automation from script to 1080p render.",
     accent: "#ff2e2e",
   },
   {
     id: "motion",
     code: "00:18 — 00:36",
-    title: "Kinetic Typography & Motion",
+    title: "Algorithm & 3D Voxel Motion",
     discipline: "Motion Graphics",
     duration: "18s",
     summary:
-      "60fps modular type rigs, product launch teasers, and synchronized motion curves shared between After Effects and React.",
+      "Binary Search, B+Tree, and Heap visualizers alongside lip-synced 3D cartoon & voxel shorts built with Remotion, HyperFrames, and three.js.",
     accent: "#e8ff00",
   },
   {
     id: "graphic",
     code: "00:36 — 00:50",
-    title: "Editorial Brand & Visual Systems",
+    title: "UI/UX & Brand Visual Systems",
     discipline: "Graphic Design",
     duration: "14s",
     summary:
-      "Swiss-inspired poster grids, bold display identity systems, and dark-mode digital art direction.",
+      "Figma e-commerce & university redesigns (Sneakers Area, Web UNSUB) plus custom apparel graphics & campaign visuals for Glamstitch and Dighouse.",
     accent: "#38bdf8",
   },
   {
     id: "engineering",
     code: "00:50 — 01:05",
-    title: "Interactive Full-Stack Products",
+    title: "Full-Stack Web Platforms",
     discipline: "Software Engineering",
     duration: "15s",
     summary:
-      "Next.js App Router, TypeScript, real-time creative dashboards, and tactile web micro-interactions.",
+      "Sahabat Anak Indonesia (SvelteKit 5, TypeScript, Bun/Elysia, MySQL, Drizzle ORM, JWT, Swagger) and CodeIgniter 4 MVC web applications.",
     accent: "#34d399",
   },
 ];
@@ -114,13 +114,13 @@ export function ShowreelModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-            className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#0a0a0a] shadow-2xl"
+            className="relative z-10 max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#0a0a0a] shadow-2xl"
           >
             {/* Modal header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <div className="flex items-center gap-3">
-                <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-                <span className="font-mono text-xs tracking-[0.25em] text-white/75 uppercase">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]" />
+                <span className="truncate font-mono text-[11px] tracking-[0.2em] text-white/75 uppercase sm:text-xs sm:tracking-[0.25em]">
                   Showreel 2026 — Galih Banu
                 </span>
               </div>
@@ -134,14 +134,14 @@ export function ShowreelModal() {
               </button>
             </div>
 
-            {/* 16:9 interactive stage (ready to swap with <video src="/videos/showreel.mp4" />) */}
-            <div className="relative aspect-video w-full overflow-hidden bg-black">
+            {/* 16:9 interactive stage on desktop, flexible min-height on narrow mobile */}
+            <div className="relative min-h-[300px] w-full overflow-hidden bg-black sm:min-h-0 sm:aspect-video">
               <motion.div
                 key={chapter.id}
                 initial={{ opacity: 0, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                className="relative flex h-full w-full flex-col justify-between p-6 sm:p-10"
+                className="relative flex h-full min-h-[300px] w-full flex-col justify-between gap-5 p-5 sm:min-h-0 sm:p-10"
                 style={{
                   backgroundImage: `radial-gradient(circle at 75% 25%, ${chapter.accent}28, #0b0b0b 55%, #000000 100%)`,
                 }}
@@ -155,21 +155,21 @@ export function ShowreelModal() {
                   }}
                 />
 
-                <div className="relative flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[11px] tracking-wider text-white/80 uppercase backdrop-blur-sm">
+                <div className="relative flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-wider text-white/80 uppercase backdrop-blur-sm sm:text-[11px]">
                     <Sparkles className="h-3.5 w-3.5 text-[var(--color-accent-lime)]" />
                     {chapter.discipline}
                   </span>
-                  <span className="font-mono text-xs text-white/45 tabular-nums">
+                  <span className="font-mono text-[11px] text-white/45 tabular-nums sm:text-xs">
                     {chapter.code}
                   </span>
                 </div>
 
-                <div className="relative my-auto max-w-2xl space-y-3">
-                  <h3 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-6xl md:text-7xl">
+                <div className="relative my-auto max-w-2xl space-y-2.5 sm:space-y-3">
+                  <h3 className="font-[family-name:var(--font-big-shoulders)] text-4xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-6xl md:text-7xl">
                     {chapter.title}
                   </h3>
-                  <p className="text-sm leading-relaxed font-light text-white/70 sm:text-base">
+                  <p className="text-xs leading-relaxed font-light text-white/70 sm:text-base">
                     {chapter.summary}
                   </p>
                 </div>

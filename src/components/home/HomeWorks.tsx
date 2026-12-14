@@ -4,12 +4,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
+import { ProjectVisual } from "@/components/ProjectVisual";
 
 export function HomeWorks() {
   const selected = projects.slice(0, 4);
 
   return (
-    <section className="relative bg-black px-4 py-24 text-white sm:px-6 md:px-8 md:py-32 lg:px-12">
+    <section className="relative bg-black/45 px-4 py-24 text-white sm:px-6 md:px-8 md:py-32 lg:px-12">
       <div className="mx-auto max-w-7xl">
         {/* Header row */}
         <MotionReveal>
@@ -50,7 +51,7 @@ export function HomeWorks() {
                   className="block"
                 >
                   {/* Visual frame */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#070707] shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-colors duration-500 group-hover:border-[var(--color-accent-lime)]/45">
                     {project.image ? (
                       <Image
                         src={project.image}
@@ -59,52 +60,48 @@ export function HomeWorks() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <div
-                        className="relative flex h-full w-full items-center justify-center transition-transform duration-700 group-hover:scale-105"
-                        style={{
-                          backgroundImage: `radial-gradient(circle at 75% 22%, ${project.visual.from}, ${project.visual.via} 50%, ${project.visual.to} 100%)`,
-                        }}
-                      >
-                        <div
-                          className="absolute inset-0 opacity-20"
-                          style={{
-                            backgroundImage:
-                              "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-                            backgroundSize: "40px 40px",
-                          }}
-                        />
-                        <span className="select-none font-[family-name:var(--font-big-shoulders)] text-6xl font-extrabold tracking-tight text-white/15 uppercase sm:text-7xl">
-                          {project.title}
-                        </span>
-                      </div>
+                      <ProjectVisual project={project} />
                     )}
 
                     {/* Hover View Project badge */}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-400 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-xl">
-                        <span>View Project</span>
+                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-400 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-lime)] px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-xl">
+                        <span>View Case Study</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
 
-                    <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[10px] tracking-wider text-white/75 uppercase backdrop-blur-sm">
-                      {project.category}
-                    </span>
+                    <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[10px] tracking-wider text-white/85 uppercase backdrop-blur-md">
+                        {project.category}
+                      </span>
+                      <span className="rounded-full border border-white/10 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white/55 tabular-nums backdrop-blur-md">
+                        {project.year}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Caption below image */}
-                  <div className="mt-4 flex items-baseline justify-between gap-4">
-                    <div>
-                      <h3 className="text-2xl font-medium tracking-tight text-white transition-colors group-hover:text-[var(--color-accent-lime)]">
+                  <div className="mt-4 space-y-2.5">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-[var(--color-accent-lime)] sm:text-2xl">
                         {project.title}
                       </h3>
-                      <p className="mt-1 line-clamp-1 text-sm font-light text-white/55">
-                        {project.description}
-                      </p>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-white/35 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-accent-lime)]" />
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-white/35 tabular-nums">
-                      {project.year}
-                    </span>
+                    <p className="line-clamp-2 text-sm leading-relaxed font-light text-white/60">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/55"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </Link>
               </article>

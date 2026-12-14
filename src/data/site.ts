@@ -11,6 +11,7 @@ export interface NavLink {
 
 export interface SiteConfig {
   name: string;
+  fullName: string;
   shortName: string;
   role: string;
   headline: string;
@@ -18,6 +19,9 @@ export interface SiteConfig {
   location: string;
   availability: string;
   email: string;
+  phone: string;
+  portrait: string;
+  cvUrl: string;
   disciplines: string[];
   navLinks: NavLink[];
   socials: SocialLink[];
@@ -25,13 +29,17 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "Galih Banu",
+  fullName: "Galih Banu Tresna",
   shortName: "Galih",
   role: "Creative Technologist",
-  headline: "Software Engineer · Motion Designer · AI-Native Video Creator",
-  bio: "Building interactive web software, bold visual systems, kinetic motion graphics, and AI-native video pipelines — bridging engineering precision with visual storytelling.",
-  location: "Indonesia",
-  availability: "Open for freelance & creative collaborations",
-  email: "galihbanu.dev@example.com",
+  headline: "Web Developer · Video Editor & Motion Designer · Graphic Designer",
+  bio: "Information Systems graduate (S1 Sistem Informasi) bridging full-stack web engineering (SvelteKit, TypeScript, Bun/Elysia, MySQL), Figma UI/UX, graphic design, and AI-assisted video & 3D motion production pipelines.",
+  location: "Subang, Indonesia",
+  availability: "Open for full-time roles, freelance & creative collaborations",
+  email: "galihbanu16@gmail.com",
+  phone: "0812-9524-8848",
+  portrait: "/images/portrait.jpg",
+  cvUrl: "/cv/CV_Galih_Banu_2026.html",
   disciplines: [
     "Software Engineering",
     "Graphic Design",
@@ -55,18 +63,18 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/galihbanu",
-      handle: "in/galihbanu",
+      href: "https://www.linkedin.com/in/galih-banu-ab207a318",
+      handle: "in/galih-banu",
+    },
+    {
+      label: "Behance",
+      href: "https://www.behance.net/gbanu16",
+      handle: "behance.net/gbanu16",
     },
     {
       label: "Instagram",
-      href: "https://instagram.com/galihbanu",
-      handle: "@galihbanu",
-    },
-    {
-      label: "YouTube",
-      href: "https://youtube.com/@galihbanu",
-      handle: "@galihbanu",
+      href: "https://instagram.com/gbanu16",
+      handle: "@gbanu16",
     },
   ],
 };

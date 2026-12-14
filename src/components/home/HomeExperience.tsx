@@ -3,60 +3,62 @@ import { MotionReveal } from "@/components/MotionReveal";
 const experiences = [
   {
     index: "1",
-    role: "Creative Technologist & AI Video Systems",
-    company: "Independent Studio",
-    period: "Jan 2026 - Present",
+    role: "Video Editor, Motion Designer & Graphic Designer",
+    company: "Programmer Zaman Now · Full-time",
+    period: "Oct 2025 — Present",
   },
   {
     index: "2",
-    role: "Software Engineer (Full-Stack & Interactive UI)",
-    company: "Digital Product Builds",
-    period: "Aug 2025 - Dec 2025",
+    role: "Video Editor & Graphic Designer (Cross-Unit)",
+    company: "Glamstitch Konveksi (PZN Group) · Full-time",
+    period: "May 2026 — Present",
   },
   {
     index: "3",
-    role: "AI-Native Video Editor & Motion Designer",
-    company: "Creator & Brand Campaigns",
-    period: "Feb 2025 - Jul 2025",
+    role: "Graphic Design Intern",
+    company: "PT. Dighouse Nusantara · MBKM Remote",
+    period: "Feb 2025 — May 2025",
   },
   {
     index: "4",
-    role: "Graphic Designer & Brand Visualist",
-    company: "Freelance Collaborations",
-    period: "2024 - Present",
+    role: "Customer Service Intern",
+    company: "Bank Woori Saudara KC Subang · MBKM",
+    period: "Mar 2025 — Jun 2025",
   },
   {
     index: "5",
-    role: "Open Source & Creative Tooling Builder",
-    company: "GitHub Community",
-    period: "2024 - Present",
+    role: "Computer Technician Intern",
+    company: "ELSE Computer",
+    period: "2020 — 2021",
   },
 ];
 
 const stackRowA = [
-  "NEXT.JS",
+  "SVELTEKIT",
   "TYPESCRIPT",
-  "REACT",
   "TAILWIND CSS",
-  "FRAMER MOTION",
-  "AFTER EFFECTS",
-  "FIGMA",
-  "REMOTION",
-  "AI VIDEO",
-  "NODE.JS",
+  "BUN & ELYSIA",
+  "MYSQL",
+  "DRIZZLE ORM",
+  "CODEIGNITER 4",
+  "CLAUDE CODE",
+  "PYTHON",
+  "GITHUB ACTIONS",
 ];
 
 const stackRowB = [
-  "MOTION GRAPHICS",
-  "GRAPHIC DESIGN",
-  "GOOGLE VEO",
-  "DAVINCI RESOLVE",
+  "REMOTION",
+  "THREE.JS",
+  "HYPERFRAMES",
   "FFMPEG",
-  "GSAP",
-  "ILLUSTRATOR",
+  "ELEVENLABS API",
+  "WHISPER",
+  "VEO 3",
+  "FIGMA",
   "PHOTOSHOP",
-  "PYTHON",
-  "VERCEL",
+  "ILLUSTRATOR",
+  "CAPCUT",
+  "OBS STUDIO",
 ];
 
 export function HomeExperience() {
@@ -65,7 +67,11 @@ export function HomeExperience() {
       data-theme="light"
       className="relative overflow-hidden bg-white pt-24 pb-20 text-black md:pt-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="bg-light-editorial pointer-events-none absolute inset-0 opacity-75"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <MotionReveal>
           <h2
             style={{ letterSpacing: "var(--tracking-heading)" }}
@@ -98,7 +104,7 @@ export function HomeExperience() {
       </div>
 
       {/* Dual counter-scrolling bold tech & creative stack marquee */}
-      <div className="mt-20 space-y-3">
+      <div className="relative z-10 mt-20 space-y-3">
         <div className="overflow-hidden border-y border-black/10 bg-black py-4 text-[var(--color-accent-lime)]">
           <div className="animate-marquee flex w-max items-center gap-7">
             {[0, 1].map((dup) => (

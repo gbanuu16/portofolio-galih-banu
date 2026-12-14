@@ -22,7 +22,8 @@ export function Magnet({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (disabled) {
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (disabled || !finePointer) {
       setOffset({ x: 0, y: 0 });
       setActive(false);
       return;

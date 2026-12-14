@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-black text-white">
+    <footer className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-black/65 text-white backdrop-blur-[2px]">
       {/* Subtle radial & grid texture */}
       <div
         aria-hidden="true"

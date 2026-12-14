@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <section className="relative min-h-screen bg-background">
+    <section className="relative min-h-screen bg-transparent">
       {/* Editorial header */}
       <div className="relative px-4 pt-28 pb-16 sm:px-6 md:px-8 md:pt-36 md:pb-24 lg:px-12">
         <div className="mx-auto max-w-7xl">

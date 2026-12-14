@@ -6,7 +6,7 @@ import { HomeReviews } from "@/components/home/HomeReviews";
 
 export default function HomePage() {
   return (
-    <main className="relative bg-black text-white">
+    <main className="relative bg-transparent text-white">
       <HomeHero />
       <HomeAbout />
       <HomeWorks />

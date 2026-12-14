@@ -109,7 +109,7 @@ export function CommandPalette() {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
-        <Dialog.Content className="fixed top-[20%] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-white/12 bg-[#0a0a0a] shadow-2xl outline-none">
+        <Dialog.Content className="fixed top-[10%] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-white/12 bg-[#0a0a0a] shadow-2xl outline-none sm:top-[20%] sm:w-[calc(100%-2rem)]">
           <Dialog.Title className="sr-only">Command Palette</Dialog.Title>
           <Dialog.Description className="sr-only">
             Search pages, projects, and social links quickly.
@@ -120,14 +120,14 @@ export function CommandPalette() {
               <Search className="h-4 w-4 shrink-0 text-white/40" />
               <Command.Input
                 placeholder="Where do you want to go?"
-                className="h-13 w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
+                className="h-13 w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none sm:text-sm"
               />
               <kbd className="rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-white/45">
                 ESC
               </kbd>
             </div>
 
-            <Command.List className="max-h-[360px] overflow-y-auto p-2">
+            <Command.List className="max-h-[55dvh] overflow-y-auto overscroll-contain p-2 sm:max-h-[360px]">
               <Command.Empty className="py-8 text-center text-sm text-white/40">
                 No results found.
               </Command.Empty>
@@ -162,6 +162,18 @@ export function CommandPalette() {
                 >
                   <Play className="h-4 w-4 fill-current" />
                   <span>Watch Showreel (2026)</span>
+                </Command.Item>
+                <Command.Item
+                  value="Open ATS CV 2026"
+                  keywords={["cv", "resume", "pdf", "download", "curriculum vitae"]}
+                  onSelect={() => navigate(siteConfig.cvUrl, true)}
+                  className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/80 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+                >
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-4 w-4 text-[var(--color-accent-lime)]" />
+                    <span>Open ATS CV (2026)</span>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-white/40" />
                 </Command.Item>
               </Command.Group>
 
