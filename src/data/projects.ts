@@ -9,6 +9,12 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectVideoItem {
+  youtubeId: string;
+  title: string;
+  tag: string;
+}
+
 export interface ProjectItem {
   id: number;
   slug: string;
@@ -23,6 +29,7 @@ export interface ProjectItem {
   linkLabel?: string;
   liveUrl?: string;
   embedUrl?: string;
+  videos?: ProjectVideoItem[];
   image?: string;
   visual: {
     from: string;
@@ -101,10 +108,10 @@ export const projects: ProjectItem[] = [
     slug: "ai-video-production-pipeline",
     title: "AI Video Production Pipeline",
     description:
-      "Custom Claude Code skills & automated code-driven video pipeline that transforms scripts and raw footage into publish-ready 1080p videos from transcription to final render.",
+      "AI-assisted YouTube editing portfolio on @ai-zaman-now powered by custom Claude Code skills, Remotion, HyperFrames, three.js, Python, FFmpeg, Whisper, ElevenLabs & Veo 3.",
     category: "AI-Native Video",
     year: "2026",
-    role: "Pipeline Developer · Programmer Zaman Now",
+    role: "AI Video Editor & Pipeline Developer · AI Zaman Now",
     duration: "Ongoing Production",
     technologies: [
       "Claude Code",
@@ -117,30 +124,54 @@ export const projects: ProjectItem[] = [
       "ElevenLabs API",
       "Veo 3",
     ],
-    link: "https://github.com/gbanuu16",
+    link: "https://www.youtube.com/@ai-zaman-now/videos",
+    linkLabel: "Watch @ai-zaman-now on YouTube",
+    videos: [
+      {
+        youtubeId: "u2d7P0wLOyY",
+        title: "Berkenalan dengan OpenClaw untuk Pemula",
+        tag: "AI Editing",
+      },
+      {
+        youtubeId: "L3e_wP_hAlE",
+        title: "Belajar AI Claude untuk Pemula",
+        tag: "AI Explainer",
+      },
+      {
+        youtubeId: "eopuMbWn9mw",
+        title: "ChatGPT vs Gemini vs Claude. Bagusan Mana?",
+        tag: "Comparison",
+      },
+      {
+        youtubeId: "099RY8yJkv8",
+        title: "Perbedaan AI, Chatbot dan Agentic AI",
+        tag: "Motion Visual",
+      },
+    ],
     visual: {
       from: "#2a0808",
       via: "#120a14",
       to: "#060606",
-      label: "PIPELINE // AI-NATIVE VIDEO",
+      label: "YOUTUBE // @AI-ZAMAN-NOW PIPELINE",
     },
     caseStudy: {
       overview:
-        "Engineered a suite of custom Claude Code skills and automation scripts at Programmer Zaman Now that turn raw talking-head footage and scripts into polished videos — covering Whisper transcription, silence trimming, color grading, programmatic HTML/CSS & React motion graphics, three.js 3D scenes, ElevenLabs voiceovers, Veo 3 footage, QA, and final 1080p render.",
+        "Showcased live on the AI Zaman Now YouTube channel (@ai-zaman-now), this project combines custom Claude Code skills and automation scripts to turn raw talking-head footage and scripts into polished 1080p videos — covering Whisper transcription, silence trimming, color grading, programmatic HTML/CSS & React motion graphics, three.js scenes, ElevenLabs voiceovers, Veo 3 footage, QA, and final render.",
       challenge:
-        "Repetitive manual editing — cutting pauses, syncing word-level subtitles, building consistent algorithm visuals, and grading clips — consumes hours per episode.",
+        "Repetitive manual editing — cutting pauses, syncing word-level subtitles, building consistent technical explainer visuals, and grading clips — consumes hours per episode.",
       solution:
-        "Combined web rendering engines (Remotion, HyperFrames, three.js) with Python, FFmpeg, Whisper, ElevenLabs API, and custom Claude Code workflows so talking-head and short-form edits run through one reproducible code pipeline.",
+        "Combined web rendering engines (Remotion, HyperFrames, three.js) with Python, FFmpeg, Whisper, ElevenLabs API, and custom Claude Code workflows so full-length YouTube episodes on @ai-zaman-now run through one reproducible AI-native pipeline.",
       deliverables: [
+        "Published AI-edited YouTube episodes on @ai-zaman-now",
         "Custom Claude Code skills & MCP tool integrations",
         "Automated Whisper transcription & word-synced caption engine",
         "Programmatic HTML/CSS, Remotion & three.js motion renderer",
         "FFmpeg silence-cut, color grading & 1080p render pipeline",
       ],
       metrics: [
+        { label: "Channel", value: "@ai-zaman-now" },
         { label: "Workflow", value: "Script → 1080p" },
         { label: "AI Stack", value: "Claude + Veo 3" },
-        { label: "Render Engine", value: "Remotion + 3D" },
       ],
     },
   },

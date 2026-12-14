@@ -7,6 +7,7 @@ import { getProjectBySlug, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { ProjectVideoGallery } from "@/components/ProjectVideoGallery";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -95,29 +96,36 @@ export default async function ProjectDetailPage({
           </div>
         </MotionReveal>
 
-        {/* Visual Showcase Banner (Interactive Figma Embed if available) */}
+        {/* Visual Showcase Banner (Interactive Video Gallery / Figma Embed / Studio Board) */}
         <MotionReveal delay={0.08}>
-          <div className="relative h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b] sm:h-[460px] md:h-[560px]">
-            {project.embedUrl ? (
-              <iframe
-                src={project.embedUrl}
-                title={`${project.title} — Interactive Figma Preview`}
-                className="h-full w-full border-0"
-                allowFullScreen
-                loading="lazy"
-              />
-            ) : project.image ? (
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                priority
-                className="object-cover"
-              />
-            ) : (
-              <ProjectVisual project={project} variant="banner" />
-            )}
-          </div>
+          {project.videos && project.videos.length > 0 ? (
+            <ProjectVideoGallery
+              videos={project.videos}
+              channelUrl={project.link}
+            />
+          ) : (
+            <div className="relative h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b] sm:h-[460px] md:h-[560px]">
+              {project.embedUrl ? (
+                <iframe
+                  src={project.embedUrl}
+                  title={`${project.title} — Interactive Figma Preview`}
+                  className="h-full w-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              ) : project.image ? (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              ) : (
+                <ProjectVisual project={project} variant="banner" />
+              )}
+            </div>
+          )}
         </MotionReveal>
 
         {/* Meta strip: Role, Metrics, Stack */}

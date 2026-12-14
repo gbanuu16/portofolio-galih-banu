@@ -15,6 +15,9 @@
   <a href="https://www.behance.net/gbanu16">
     <img src="https://img.shields.io/badge/BEHANCE-gbanu16-050505?style=for-the-badge&logo=behance&logoColor=FFFFFF" alt="Behance" />
   </a>
+  <a href="https://www.youtube.com/@ai-zaman-now/videos">
+    <img src="https://img.shields.io/badge/YOUTUBE-@ai--zaman--now-050505?style=for-the-badge&logo=youtube&logoColor=FF2E2E" alt="YouTube AI Zaman Now" />
+  </a>
   <a href="https://instagram.com/gbanu16">
     <img src="https://img.shields.io/badge/INSTAGRAM-@gbanu16-050505?style=for-the-badge&logo=instagram&logoColor=FF2E2E" alt="Instagram" />
   </a>
@@ -46,7 +49,7 @@
 | # | Project | Category | Stack & Highlights |
 |---:|---|---|---|
 | 01 | **[Sahabat Anak Indonesia](https://github.com/gbanuu16/sahabat-anak)** | Software Engineering | Full-stack nonprofit platform (Thesis): SvelteKit 5, TypeScript, Bun/Elysia, MySQL, Drizzle ORM, JWT, Zod, Swagger, CI/CD. |
-| 02 | **AI Video Production Pipeline** | AI-Native Video | Custom Claude Code skills + Python, FFmpeg, Whisper, ElevenLabs API, Veo 3, Remotion, HyperFrames & `three.js`. |
+| 02 | **[AI Video Production Pipeline](https://www.youtube.com/@ai-zaman-now/videos)** | AI-Native Video | Live AI editing portfolio on **@ai-zaman-now** (4 embedded YouTube episodes) powered by Claude Code, Remotion, HyperFrames, `three.js`, Python, FFmpeg, Whisper, ElevenLabs & Veo 3. |
 | 03 | **Algorithm & 3D Voxel Motion** | Motion Graphics | Step-by-step algorithm visuals (Binary Search, B+Tree, Heap) & lip-synced 3D voxel/cartoon shorts at Programmer Zaman Now. |
 | 04 | **[Web Portal & Admin CMS UI/UX](https://www.figma.com/design/hpHajh9Gs2D4mfcuqEz6ci/Untitled?node-id=0-1&p=f&t=U4iTOs18GmgCeglW-0)** | Graphic Design | 20+ screen Figma institutional portal & 9-screen Admin CMS (2024) with live interactive Figma embed on `/projects/web-portal-admin-cms-uiux`. |
 | 05 | **Sneakers Area & Brand Visuals** | Graphic Design | E-commerce PM & Figma UI/UX alongside custom apparel & campaign graphics for Glamstitch Konveksi & PT. Dighouse Nusantara. |
