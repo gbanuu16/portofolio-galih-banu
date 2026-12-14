@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "./SmoothScroll";
+
+const PRELOADER_SESSION_KEY = "gb_preloader_seen_v1";
 
 const GREETINGS = [
   "Halo",
@@ -19,14 +22,25 @@ const GREETINGS = [
 ];
 
 export function Preloader() {
-  const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
+  const [visible, setVisible] = useState(false);
   const [index, setIndex] = useState(0);
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const lenisRef = useLenis();
 
   useEffect(() => {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
-  }, []);
+
+    // Only play the greeting intro on Home, once per browser session
+    if (pathname !== "/") return;
+    try {
+      if (sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1") return;
+      sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
+    setVisible(true);
+  }, [pathname]);
 
   useEffect(() => {
     const lenis = lenisRef?.current;

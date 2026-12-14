@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 const INQUIRY_TOPICS = [
@@ -30,6 +30,11 @@ export function ContactActions() {
     `Project Inquiry — ${selectedTopic}`
   )}&body=${encodeURIComponent(
     `Hi ${siteConfig.shortName},\n\nI'd love to collaborate on a ${selectedTopic} project.\n\nTimeline & brief:\n`
+  )}`;
+
+  const whatsappDigits = siteConfig.phone.replace(/\D/g, "").replace(/^0/, "62");
+  const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    `Halo ${siteConfig.shortName}, saya tertarik berdiskusi tentang proyek ${selectedTopic}.`
   )}`;
 
   return (
@@ -111,13 +116,26 @@ export function ContactActions() {
           })}
         </div>
 
-        <a
-          href={mailtoHref}
-          className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-2.5 text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-black"
-        >
-          <span>Start Inquiry for {selectedTopic}</span>
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-lime)] px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.02]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Chat via WhatsApp</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+
+          <a
+            href={mailtoHref}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-2.5 text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+          >
+            <span>Email Brief for {selectedTopic}</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </div>
   );

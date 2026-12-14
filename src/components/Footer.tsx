@@ -92,7 +92,15 @@ export function Footer() {
                 {new Date().getFullYear()} — All rights reserved · Designed
                 &amp; Developed by {siteConfig.name}
               </p>
-              <div className="flex items-center gap-5">
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href={siteConfig.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--color-accent-lime)]/80 transition-colors hover:text-[var(--color-accent-lime)]"
+                >
+                  ATS CV (2026)
+                </a>
                 <Link
                   href="/legal/privacy"
                   className="transition-colors hover:text-white"

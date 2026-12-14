@@ -30,6 +30,7 @@ const geistMono = Geist_Mono({
 const bigShoulders = Big_Shoulders({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 const cedarville = Cedarville_Cursive({

@@ -56,8 +56,14 @@ export function ProjectsShowcase() {
           <ProjectCard project={filtered[3]} layout="featured" index={3} />
 
           <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
-            <ProjectCard project={filtered[4]} layout="medium" index={4} />
-            <ProjectCard project={filtered[5]} layout="medium" index={5} />
+            {filtered.slice(4).map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                layout="medium"
+                index={idx + 4}
+              />
+            ))}
           </div>
         </div>
       ) : (
