@@ -1,0 +1,86 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="limeGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 70) rotate(25) scale(520 300)">
+      <stop stop-color="#E8FF00" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#E8FF00" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 300) rotate(-20) scale(460 280)">
+      <stop stop-color="#FF2E2E" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#FF2E2E" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamLine" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8FF00" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E8FF00" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#E8FF00" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+    </pattern>
+    <clipPath id="rounded">
+      <rect width="1280" height="360" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <!-- Base obsidian canvas -->
+    <rect width="1280" height="360" fill="#050505"/>
+    <rect width="1280" height="360" fill="url(#limeGlow)"/>
+    <rect width="1280" height="360" fill="url(#crimsonGlow)"/>
+    <rect width="1280" height="360" fill="url(#grid)"/>
+
+    <!-- Kinetic beam accents -->
+    <rect x="140" y="96" width="260" height="1.5" fill="url(#beamLine)"/>
+    <rect x="820" y="288" width="240" height="1.5" fill="url(#beamLine)" opacity="0.55"/>
+
+    <!-- Subtle constellation nodes & lines -->
+    <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+      <line x1="920" y1="74" x2="1030" y2="122"/>
+      <line x1="1030" y1="122" x2="1152" y2="86"/>
+      <line x1="1030" y1="122" x2="1086" y2="218"/>
+      <line x1="920" y1="74" x2="968" y2="196"/>
+    </g>
+    <circle cx="920" cy="74" r="3" fill="#E8FF00"/>
+    <circle cx="1030" cy="122" r="2.5" fill="#FFFFFF" fill-opacity="0.75"/>
+    <circle cx="1152" cy="86" r="3" fill="#FF2E2E"/>
+    <circle cx="1086" cy="218" r="2.5" fill="#E8FF00" fill-opacity="0.8"/>
+    <circle cx="968" cy="196" r="2" fill="#FFFFFF" fill-opacity="0.5"/>
+
+    <!-- Right-side editorial orbital rings -->
+    <g transform="translate(1045 180)">
+      <circle r="142" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 10"/>
+      <circle r="112" stroke="rgba(232,255,0,0.28)" stroke-width="1.4" stroke-dasharray="72 135"/>
+      <circle r="76" stroke="rgba(255,46,46,0.34)" stroke-width="1.2" stroke-dasharray="46 110"/>
+      <circle cx="0" cy="-142" r="4" fill="#E8FF00"/>
+      <circle cx="0" cy="-142" r="10" fill="#E8FF00" fill-opacity="0.22"/>
+      <circle cx="76" cy="0" r="3.5" fill="#FF2E2E"/>
+      <circle cx="76" cy="0" r="9" fill="#FF2E2E" fill-opacity="0.22"/>
+      <text x="0" y="6" text-anchor="middle" fill="#E8FF00" font-family="'Arial Narrow', 'Impact', system-ui, sans-serif" font-size="38" font-weight="900" letter-spacing="2">GB</text>
+      <text x="0" y="26" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="3">2026</text>
+    </g>
+
+    <!-- Viewfinder corner brackets -->
+    <path d="M28 52 V28 H52 M1228 28 H1252 V52 M28 308 V332 H52 M1228 332 H1252 V308" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Top status eyebrow -->
+    <g transform="translate(72 64)">
+      <rect x="0" y="-15" width="258" height="24" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)"/>
+      <circle cx="16" cy="-3" r="3.5" fill="#E8FF00"/>
+      <text x="29" y="1" fill="rgba(255,255,255,0.8)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="2.4">PORTFOLIO · 2026 EDITION</text>
+    </g>
+
+    <!-- Main editorial display wordmark -->
+    <text x="72" y="196" fill="#E8FF00" font-family="'Arial Narrow', 'Impact', system-ui, -apple-system, sans-serif" font-size="108" font-weight="900" letter-spacing="3">GALIH BANU<tspan fill="#FF2E2E">.</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="74" y="236" fill="rgba(255,255,255,0.78)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="400" letter-spacing="0.4">Creative Technologist — Web Development · UI/UX · Motion &amp; AI-Native Video</text>
+
+    <!-- Bottom HUD strip -->
+    <line x1="72" y1="274" x2="860" y2="274" stroke="rgba(255,255,255,0.12)"/>
+    <text x="72" y="304" fill="rgba(255,255,255,0.48)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="2.4">NEXT.JS 15  ·  TYPESCRIPT  ·  TAILWIND V4  ·  FRAMER MOTION  ·  LENIS  ·  FIGMA EMBED</text>
+
+    <!-- Outer subtle border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="23.25" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  </g>
+</svg>
