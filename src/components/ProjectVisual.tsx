@@ -37,7 +37,7 @@ export function ProjectVisual({
       {/* Project-specific studio mockup composition */}
       <div
         className={`relative z-10 flex h-full w-full items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-          isBanner ? "p-6 sm:p-12" : "p-4 pt-12 sm:p-6 sm:pt-14"
+          isBanner ? "p-6 sm:p-12" : "p-4 sm:p-6"
         }`}
       >
         {renderScene(project.slug, isBanner)}

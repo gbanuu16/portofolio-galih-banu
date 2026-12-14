@@ -71,6 +71,15 @@ export function HomeAbout() {
               <span>Open ATS CV</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
+            <a
+              href="https://www.behance.net/gbanu16"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-transparent px-6 py-3.5 text-sm font-medium text-black/80 transition-all duration-300 hover:border-black hover:bg-black hover:text-white"
+            >
+              <span>Behance</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </MotionReveal>
 

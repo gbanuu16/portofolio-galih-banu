@@ -64,26 +64,28 @@ const highlightsRow2: HighlightItem[] = [
 
 function HighlightCard({ item }: { item: HighlightItem }) {
   return (
-    <article className="w-[295px] shrink-0 rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-5 transition-colors hover:border-[var(--color-accent-lime)]/35 sm:w-[410px] sm:p-7">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-[var(--color-accent-lime)]">
+    <article className="flex w-[300px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-5 transition-colors hover:border-[var(--color-accent-lime)]/35 sm:w-[400px] sm:p-6">
+      <div>
+        {/* Top row: code circle + clean badge pill */}
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-[var(--color-accent-lime)]">
             {item.code}
           </div>
-          <div className="min-w-0">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-white uppercase">
-              {item.title}
-            </h3>
-            <p className="mt-0.5 truncate font-mono text-[10px] tracking-wider text-white/45 uppercase">
-              {item.org}
-            </p>
-          </div>
+          <span className="truncate rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-wider text-white/60 uppercase">
+            {item.badge}
+          </span>
         </div>
-        <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] tracking-wider text-white/55 uppercase sm:inline-block">
-          {item.badge}
-        </span>
+
+        {/* Title & org cleanly stacked with zero horizontal crowding */}
+        <h3 className="text-base font-semibold tracking-tight text-white">
+          {item.title}
+        </h3>
+        <p className="mt-1 font-mono text-[10px] tracking-wider text-white/45 uppercase">
+          {item.org}
+        </p>
       </div>
-      <p className="text-sm leading-relaxed font-light text-white/75">
+
+      <p className="mt-4 text-sm leading-relaxed font-light text-white/75">
         {item.summary}
       </p>
     </article>

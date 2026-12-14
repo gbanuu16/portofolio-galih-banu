@@ -72,7 +72,7 @@ export const siteConfig: SiteConfig = {
       handle: "behance.net/gbanu16",
     },
     {
-      label: "YouTube (AI Editing)",
+      label: "YouTube",
       href: "https://www.youtube.com/@ai-zaman-now/videos",
       handle: "@ai-zaman-now",
     },
@@ -80,6 +80,11 @@ export const siteConfig: SiteConfig = {
       label: "Instagram",
       href: "https://instagram.com/gbanu16",
       handle: "@gbanu16",
+    },
+    {
+      label: "WhatsApp",
+      href: "https://wa.me/6281295248848",
+      handle: "0812-9524-8848",
     },
   ],
 };

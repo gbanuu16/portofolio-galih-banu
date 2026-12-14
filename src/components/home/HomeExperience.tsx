@@ -84,18 +84,18 @@ export function HomeExperience() {
         <div className="divide-y divide-black/10 border-y border-black/10">
           {experiences.map((exp, idx) => (
             <MotionReveal key={exp.index} delay={idx * 0.05}>
-              <div className="group grid grid-cols-1 items-baseline gap-2 py-6 transition-colors duration-300 hover:bg-black/[0.025] sm:grid-cols-12 sm:px-4">
+              <div className="group grid grid-cols-1 items-baseline gap-y-2 py-6 transition-colors duration-300 hover:bg-black/[0.025] sm:grid-cols-12 sm:gap-x-6 sm:px-4">
                 <span className="font-mono text-sm text-black/35 sm:col-span-1">
                   0{exp.index}
                 </span>
                 <h3 className="text-xl font-medium tracking-tight text-black transition-transform duration-300 group-hover:translate-x-1 sm:col-span-5 sm:text-2xl">
                   {exp.role}
                 </h3>
-                <p className="text-sm font-medium text-black/65 sm:col-span-3">
+                <p className="text-sm font-medium text-black/65 sm:col-span-4">
                   {exp.company}
                 </p>
-                <p className="font-mono text-xs text-black/45 sm:col-span-3 sm:text-right">
-                  ( {exp.period} )
+                <p className="font-mono text-xs text-black/45 sm:col-span-2 sm:text-right">
+                  {exp.period}
                 </p>
               </div>
             </MotionReveal>
