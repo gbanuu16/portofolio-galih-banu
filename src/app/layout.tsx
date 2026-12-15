@@ -39,7 +39,7 @@ const cedarville = Cedarville_Cursive({
   weight: "400",
 });
 
-const SITE_URL = "https://portofolio-galih-banu.vercel.app";
+const SITE_URL = "https://gbanu.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",

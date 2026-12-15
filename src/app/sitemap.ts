@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
-const BASE_URL = "https://portofolio-galih-banu.vercel.app";
+const BASE_URL = "https://gbanu.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
