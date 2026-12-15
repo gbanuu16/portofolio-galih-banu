@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://gbanu.vercel.app">
+  <a href="https://gbanu.is-a.dev">
     <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-050505?style=for-the-badge&logo=vercel&logoColor=E8FF00" alt="Live Portfolio" />
   </a>
   <a href="https://github.com/gbanuu16">

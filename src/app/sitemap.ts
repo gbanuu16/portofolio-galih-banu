@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
-const BASE_URL = "https://gbanu.vercel.app";
+const BASE_URL = "https://gbanu.is-a.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

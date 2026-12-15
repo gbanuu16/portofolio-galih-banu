@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://gbanu.vercel.app/sitemap.xml",
+    sitemap: "https://gbanu.is-a.dev/sitemap.xml",
   };
 }
