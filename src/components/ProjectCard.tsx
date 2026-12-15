@@ -31,7 +31,7 @@ export function ProjectCard({
       aria-label={`View ${project.title} case study`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
         duration: 0.65,
         delay: Math.min(index * 0.06, 0.25),
@@ -44,6 +44,7 @@ export function ProjectCard({
     >
       {/* Clean, unobstructed visual preview zone */}
       <div
+        style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
         className={`relative w-full overflow-hidden border-b border-white/[0.08] bg-[#060606] ${
           isFeatured
             ? "aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/10]"
@@ -61,7 +62,11 @@ export function ProjectCard({
                 : "(max-width: 1024px) 100vw, 50vw"
             }
             priority={priority}
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+            className={`transition-transform duration-700 group-hover:scale-[1.03] ${
+              project.imageFit === "contain"
+                ? "object-contain p-2 sm:p-4"
+                : "object-cover object-top"
+            }`}
           />
         ) : (
           <ProjectVisual

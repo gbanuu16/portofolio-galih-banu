@@ -15,6 +15,16 @@ export interface ProjectVideoItem {
   tag: string;
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  title: string;
+  category: string;
+  tag: string;
+  swatch?: string;
+  caption?: string;
+  aspect?: "square" | "wide";
+}
+
 export interface ProjectItem {
   id: number;
   slug: string;
@@ -29,8 +39,13 @@ export interface ProjectItem {
   linkLabel?: string;
   liveUrl?: string;
   embedUrl?: string;
+  prototypeEmbedUrl?: string;
   videos?: ProjectVideoItem[];
+  gallery?: ProjectGalleryItem[];
+  gallerySummary?: string;
   image?: string;
+  imageFit?: "cover" | "contain";
+  imageBg?: string;
   visual: {
     from: string;
     via: string;
@@ -111,7 +126,7 @@ export const projects: ProjectItem[] = [
     slug: "ai-video-production-pipeline",
     title: "AI Video Production Pipeline",
     description:
-      "AI-assisted YouTube editing portfolio on @ai-zaman-now powered by custom Claude Code skills, Remotion, HyperFrames, three.js, Python, FFmpeg, Whisper, ElevenLabs & Veo 3.",
+      "AI-assisted YouTube editing portfolio on @ai-zaman-now powered by custom Claude Code skills, Remotion, HyperFrames, three.js, Python, FFmpeg, Whisper & ElevenLabs.",
     category: "AI-Native Video",
     year: "2026",
     role: "AI Video Editor & Pipeline Developer · AI Zaman Now",
@@ -125,10 +140,9 @@ export const projects: ProjectItem[] = [
       "FFmpeg",
       "Whisper",
       "ElevenLabs API",
-      "Veo 3",
     ],
     link: "https://www.youtube.com/@ai-zaman-now/videos",
-    linkLabel: "Watch @ai-zaman-now on YouTube",
+    linkLabel: "Open @ai-zaman-now",
     videos: [
       {
         youtubeId: "u2d7P0wLOyY",
@@ -159,7 +173,7 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       overview:
-        "Showcased live on the AI Zaman Now YouTube channel (@ai-zaman-now), this project combines custom Claude Code skills and automation scripts to turn raw talking-head footage and scripts into polished 1080p videos — covering Whisper transcription, silence trimming, color grading, programmatic HTML/CSS & React motion graphics, three.js scenes, ElevenLabs voiceovers, Veo 3 footage, QA, and final render.",
+        "Showcased live on the AI Zaman Now YouTube channel (@ai-zaman-now), this project combines custom Claude Code skills and automation scripts to turn raw talking-head footage and scripts into polished 1080p videos — covering Whisper transcription, silence trimming, color grading, programmatic HTML/CSS & React motion graphics via Remotion and HyperFrames, three.js scenes, ElevenLabs voiceovers, QA, and final render.",
       challenge:
         "Repetitive manual editing — cutting pauses, syncing word-level subtitles, building consistent technical explainer visuals, and grading clips — consumes hours per episode.",
       solution:
@@ -174,7 +188,7 @@ export const projects: ProjectItem[] = [
       metrics: [
         { label: "Channel", value: "@ai-zaman-now" },
         { label: "Workflow", value: "Script → 1080p" },
-        { label: "AI Stack", value: "Claude + Veo 3" },
+        { label: "AI Motion", value: "Claude + Remotion" },
       ],
     },
   },
@@ -197,39 +211,214 @@ export const projects: ProjectItem[] = [
       "Motion Graphics",
       "Color Grading",
     ],
-    link: "https://www.behance.net/gbanu16",
+    link: "https://www.youtube.com/@gbanu16",
+    linkLabel: "Open @gbanu16",
+    videos: [
+      {
+        youtubeId: "zaO3lwdpxZ8",
+        title: "Kenapa Susi ledakkan 556 kapal pencuri ikan, bukan dilelang?",
+        tag: "3D Animation Short",
+      },
+      {
+        youtubeId: "vAQFW3rVOrI",
+        title: 'Tulisan "hilang bukan tanggung jawab pengelola" itu ILEGAL!',
+        tag: "3D Cartoon Short",
+      },
+      {
+        youtubeId: "Bc0mC06v67o",
+        title: "Tol di atas laut pakai 10 juta bambu, kok nggak lapuk?",
+        tag: "Storytelling Short",
+      },
+      {
+        youtubeId: "RjBFEgAgP0g",
+        title: "Marvel buktikan X-Men bukan manusia demi hemat pajak jutaan dolar!",
+        tag: "Explainer Short",
+      },
+      {
+        youtubeId: "jWxUc1b9Q1U",
+        title: "Buang 96 juta bola plastik ke air minum, malah hemat $250 juta!",
+        tag: "3D Motion Short",
+      },
+      {
+        youtubeId: "g4E0FkM_DJU",
+        title: "Modal Puding 25 Sen Dapat 1,25 Juta Mil Pesawat! Jenius atau Licik?",
+        tag: "Animated Short",
+      },
+    ],
     visual: {
       from: "#1e2206",
       via: "#0d1007",
       to: "#050505",
-      label: "MOTION // ALGORITHMS & 3D VOXEL",
+      label: "MOTION // @GBANU16 & 3D VOXEL",
     },
     caseStudy: {
       overview:
-        "Visualized core computer science concepts — Binary Search, B+Tree, Heap, and Priority Queue — through clear step-by-step motion graphics for Programmer Zaman Now's YouTube channel, paired with viral short-form 3D cartoon and lip-synced 3D voxel stories for YouTube Shorts, Instagram Reels, and TikTok.",
+        "Visualized core computer science concepts — Binary Search, B+Tree, Heap, and Priority Queue — through clear step-by-step motion graphics for Programmer Zaman Now, alongside viral 3D cartoon and animated storytelling shorts published on my personal channel (@gbanu16).",
       challenge:
         "Abstract data structures and algorithms are hard for viewers to follow with static slides, while short-form audiences demand fast visual pacing and expressive character animation.",
       solution:
-        "Built deterministic, frame-accurate algorithm visualizers and three.js 3D voxel/cartoon scenes with automated lip sync, crisp typography overlays, and dynamic pacing tailored for both 16:9 long-form and 9:16 shorts.",
+        "Built deterministic, frame-accurate algorithm visualizers and three.js 3D voxel/cartoon scenes with automated lip sync, crisp typography overlays, and dynamic pacing tailored for both 16:9 long-form and 9:16 shorts on @gbanu16.",
       deliverables: [
+        "Published 3D cartoon & storytelling shorts on @gbanu16",
         "Step-by-step algorithm visualizers (Binary Search, B+Tree, Heap)",
         "3D cartoon & lip-synced 3D voxel vertical shorts (three.js)",
         "Channel visual identity assets & live streaming overlays (OBS)",
-        "Multi-platform exports for YouTube, Shorts, Reels & TikTok",
       ],
       metrics: [
-        { label: "Formats", value: "16:9 & 9:16" },
+        { label: "Channel", value: "@gbanu16" },
         { label: "3D Engine", value: "three.js WebGL" },
-        { label: "Channels", value: "YT · IG · TikTok" },
+        { label: "Formats", value: "16:9 & 9:16" },
       ],
     },
   },
   {
     id: 4,
+    slug: "glamstitch-ai-catalog",
+    title: "Glamstitch AI Apparel Catalog",
+    description:
+      "End-to-end AI Flow apparel lookbook & studio catalog system for Glamstitch Konveksi — producing 488 consistent model renders across 61 fabric colorways and 8 Men, Women, and Kids lines.",
+    category: "Graphic Design",
+    year: "2025 — 2026",
+    role: "AI Visual Director & Graphic Designer · Glamstitch Konveksi",
+    duration: "488-SKU Catalog",
+    technologies: [
+      "AI Flow",
+      "Art Direction",
+      "Apparel Catalog",
+      "Color Grading",
+      "Adobe Photoshop",
+      "Brand Visuals",
+    ],
+    link: "https://www.behance.net/gbanu16",
+    linkLabel: "View More on Behance",
+    image: "/images/glamstitch/master-board.jpg",
+    imageFit: "contain",
+    imageBg: "#f6f6f1",
+    gallerySummary: "488 Studio SKUs · 61 Colorways · 8 Model Lines · AI Flow",
+    gallery: [
+      {
+        src: "/images/glamstitch/master-board.jpg",
+        title: "Look 01 — Master Board & Storyboard",
+        category: "Master Board",
+        tag: "AI Flow · Character & Fabric Sheet",
+        swatch: "#9ea3a8",
+        caption:
+          "Multi-angle master reference (Front, 3/4, Side, Back) + collar & fabric close-ups used to lock studio lighting and model identity across all 61 colorways.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/glamstitch/men-short-sage-green.jpg",
+        title: "Sage Green — Men Short Sleeve",
+        category: "Men",
+        tag: "Men · Short Sleeve",
+        swatch: "#8a9984",
+        caption:
+          "Consistent studio portrait, cotton drape, and color fidelity generated via AI Flow.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/men-short-burgundy.jpg",
+        title: "Burgundy — Men Short Sleeve",
+        category: "Men",
+        tag: "Men · Short Sleeve",
+        swatch: "#6b2330",
+        caption:
+          "Deep reactive cotton tone matched to Glamstitch's physical fabric swatch book.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/men-long-navy.jpg",
+        title: "Navy — Men Long Sleeve",
+        category: "Men",
+        tag: "Men · Long Sleeve",
+        swatch: "#1f2b40",
+        caption:
+          "Same model identity extended seamlessly into the long-sleeve SKU catalog line.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/women-short-terracotta.jpg",
+        title: "Terracotta — Women Short Sleeve",
+        category: "Women",
+        tag: "Women · Short Sleeve",
+        swatch: "#a9523b",
+        caption:
+          "Clean e-commerce framing with accurate warm terracotta fabric shading.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/women-short-lavender.jpg",
+        title: "Lavender — Women Short Sleeve",
+        category: "Women",
+        tag: "Women · Short Sleeve",
+        swatch: "#b29bd1",
+        caption:
+          "Soft pastel colorway preserving natural studio highlights and collar rib detail.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/women-long-dusty-pink.jpg",
+        title: "Dusty Pink — Women Long Sleeve",
+        category: "Women",
+        tag: "Women · Long Sleeve",
+        swatch: "#c79aa3",
+        caption:
+          "Identical female model identity adapted for Glamstitch's long-sleeve collection.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/kids-boy-short-denim-blue.jpg",
+        title: "Denim Blue — Kids Boy Short Sleeve",
+        category: "Kids",
+        tag: "Kids Boy · Short Sleeve",
+        swatch: "#4f6887",
+        caption:
+          "Dedicated kids boy studio line covering all 61 catalog colors.",
+        aspect: "square",
+      },
+      {
+        src: "/images/glamstitch/kids-girl-long-dusty-peach.jpg",
+        title: "Dusty Peach — Kids Girl Long Sleeve",
+        category: "Kids",
+        tag: "Kids Girl · Long Sleeve",
+        swatch: "#db9384",
+        caption:
+          "Dedicated kids girl long-sleeve line maintaining uniform lighting and framing.",
+        aspect: "square",
+      },
+    ],
+    visual: {
+      from: "#22241d",
+      via: "#11120f",
+      to: "#050505",
+      label: "AI FLOW // GLAMSTITCH 488-SKU CATALOG",
+    },
+    caseStudy: {
+      overview:
+        "Produced a complete commercial apparel lookbook and product catalog for Glamstitch Konveksi using AI Flow — replacing costly multi-day studio photoshoots across hundreds of blank-tee variants with a repeatable, color-accurate AI studio workflow spanning Men, Women, Kids Boy, and Kids Girl in both Short Sleeve and Long Sleeve cuts.",
+      challenge:
+        "Photographing 61 fabric colorways across 4 model demographics and 2 sleeve lengths (488 total SKUs) traditionally demands massive studio budgets, wardrobe logistics, and weeks of retouching while struggling to keep pose and lighting uniform.",
+      solution:
+        "Designed master character reference boards and multi-angle storyboards first, then drove systematic AI Flow colorway generation paired with Photoshop QC to lock facial identity, neutral studio backdrops, collar stitching, and cotton texture across every single SKU.",
+      deliverables: [
+        "Master character & multi-angle presentation sheets (Front, 3/4, Side, Back, Close-up)",
+        "488 studio-ready catalog images across 8 lines (Men, Women, Kids Boy, Kids Girl × Short & Long Sleeve)",
+        "61 color-matched cotton swatches (Sage Green, Burgundy, Terracotta, Navy, Dusty Pink, Denim Blue & more)",
+        "Marketplace & wholesale lookbook exports ready for e-commerce and print",
+      ],
+      metrics: [
+        { label: "Total SKUs", value: "488 Renders" },
+        { label: "Colorways", value: "61 Colors" },
+        { label: "Model Lines", value: "8 Studio Sets" },
+      ],
+    },
+  },
+  {
+    id: 5,
     slug: "web-portal-admin-cms-uiux",
     title: "Web Portal & Admin CMS UI/UX",
     description:
-      "End-to-end institutional web portal & 9-screen Admin CMS dashboard designed in Figma — featuring public profile, organizational structure, news, announcements, and full content management flows.",
+      "End-to-end DPMD Subang institutional web portal & 9-screen Admin CMS dashboard designed in Figma — featuring landing page, profile, news, public aspirations, JDIH, agenda, and full content management flows.",
     category: "Graphic Design",
     year: "2024",
     role: "UI/UX Designer",
@@ -243,6 +432,11 @@ export const projects: ProjectItem[] = [
     ],
     link: "https://www.figma.com/design/hpHajh9Gs2D4mfcuqEz6ci/Untitled?node-id=0-1&p=f&t=U4iTOs18GmgCeglW-0",
     linkLabel: "Open in Figma",
+    liveUrl:
+      "https://www.figma.com/proto/hpHajh9Gs2D4mfcuqEz6ci/Untitled?node-id=1-1760&starting-point-node-id=1%3A1760&scaling=scale-down-width&content-scaling=fixed",
+    image: "/images/web-portal-dpmd-preview.jpg",
+    prototypeEmbedUrl:
+      "https://embed.figma.com/proto/hpHajh9Gs2D4mfcuqEz6ci/Untitled?embed-host=share&node-id=1-1760&starting-point-node-id=1%3A1760&scaling=scale-down-width&content-scaling=fixed&hide-ui=1",
     embedUrl:
       "https://embed.figma.com/design/hpHajh9Gs2D4mfcuqEz6ci/Untitled?embed-host=share&node-id=0-1&page-selector=1&theme=dark",
     visual: {
@@ -272,11 +466,265 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 5,
+    id: 6,
+    slug: "poster-thanker-boys",
+    title: "Poster THANKER BOYS",
+    description:
+      "Community visual identity, matchday Nobar posters, social campaign graphics, and custom streetwear T-shirt merch crafted for THANKER BOYS — published on Behance.",
+    category: "Graphic Design",
+    year: "2024",
+    role: "Graphic Designer & Apparel Illustrator",
+    duration: "Behance Collection",
+    technologies: [
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Poster Design",
+      "Apparel Mockup",
+      "Typography",
+      "Print Graphics",
+    ],
+    link: "https://www.behance.net/gbanu16",
+    linkLabel: "View on Behance",
+    image: "/images/thanker-boys/showcase-board.jpg",
+    imageFit: "contain",
+    imageBg: "#ffffff",
+    gallerySummary: "10+ Posters & Merch · Community Visuals · Behance",
+    gallery: [
+      {
+        src: "/images/thanker-boys/showcase-board.jpg",
+        title: "Poster THANKER BOYS — Full Behance Board",
+        category: "Showcase",
+        tag: "Behance Collection · Complete Series",
+        swatch: "#1a3c8b",
+        caption:
+          "Complete visual archive spanning matchday Nobar posters, away-day tour graphics, social charity campaigns, gothic logotypes, and T-shirt merch.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/thanker-boys/on-tour-wonderwall.jpg",
+        title: "THANKER BOYS ON TOUR — Wonderwall",
+        category: "Event Posters",
+        tag: "Away-Day Poster · Duotone Blue",
+        swatch: "#122b7a",
+        caption:
+          "High-contrast duotone away-day poster pairing stadium halftone textures, hand-lettered van typography, and bold headline lockups.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/blue-forever-gothic.jpg",
+        title: "Blue Forever — THANKER BOYS",
+        category: "Campaign",
+        tag: "Editorial Poster · Blackletter",
+        swatch: "#26334d",
+        caption:
+          "Distressed photocopier-textured identity poster featuring custom blackletter typography layered over stadium terrace photography.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/share-food-not-bomb.jpg",
+        title: "Share Food Not Bomb — Charity Poster",
+        category: "Campaign",
+        tag: "Ramadhan Social Campaign · 07 Apr 2024",
+        swatch: "#1d4596",
+        caption:
+          "Two-slide community charity campaign poster blending bold distressed display type with halftone blue crowd textures and dove motifs.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/share-food-info.jpg",
+        title: "Share Food Not Bomb — Donation Info Card",
+        category: "Campaign",
+        tag: "Campaign Slide 02 · Info Layout",
+        swatch: "#162d5e",
+        caption:
+          "Companion editorial callout card maintaining cohesive visual rhythm and clear scannable event & donation details.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/say-no-to-racism.jpg",
+        title: "Say No To Racism — We Are All Human",
+        category: "Campaign",
+        tag: "Anti-Racism Poster · Monochrome",
+        swatch: "#2b2b2b",
+        caption:
+          "Raw wheatpaste-inspired monochrome campaign poster combining bold protest typography, ink-textured fist illustration, and community crest.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/nobar-persis-solo.jpg",
+        title: "Nobar Ceria — Persib 1933 vs Persis Solo",
+        category: "Event Posters",
+        tag: "Matchday Poster · 29 Dec 2024",
+        swatch: "#2d3540",
+        caption:
+          "Four-panel monochrome player grid poster framed with editorial border captions and clean venue typography.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/nobar-dewa-united.jpg",
+        title: "Blue Monday Nobar Ceria — Persib vs Dewa United",
+        category: "Event Posters",
+        tag: "Matchday Poster · 19 Aug 2024",
+        swatch: "#1f4788",
+        caption:
+          "Deep cobalt duotone matchday flyer with layered action cutout collage and high-legibility schedule hierarchy.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/nobar-barito-putra.jpg",
+        title: "Nobar Ceria — Persib 1933 vs Barito Putra",
+        category: "Event Posters",
+        tag: "Matchday Poster · 18 Dec 2024",
+        swatch: "#8c2d25",
+        caption:
+          "Gritty punk-zine style matchday poster combining hand-inked display type, paper grain, and warm crimson duotone accent.",
+        aspect: "square",
+      },
+      {
+        src: "/images/thanker-boys/born-blue-tshirt.jpg",
+        title: "Born Blue Forever — Official T-Shirt Mockup",
+        category: "Apparel",
+        tag: "Merchandise · Front & Back Print",
+        swatch: "#141414",
+        caption:
+          "Custom screen-print apparel design (Front & Back) showcasing bold grunge front artwork and clean crest-centered back typography.",
+        aspect: "wide",
+      },
+    ],
+    visual: {
+      from: "#0c1d42",
+      via: "#0a1020",
+      to: "#050505",
+      label: "BEHANCE // POSTER THANKER BOYS",
+    },
+    caseStudy: {
+      overview:
+        "A cohesive graphic design and merchandise series created for the THANKER BOYS supporter community — spanning matchday Nobar posters, away-day tour flyers, Ramadhan social charity campaigns, anti-racism visuals, and custom T-shirt print graphics published on Behance.",
+      challenge:
+        "Keeping every weekly matchday flyer, social initiative, and apparel drop visually fresh while preserving a recognizable, raw terrace-culture identity across Instagram feeds, stories, and screen-printed cotton tees.",
+      solution:
+        "Established a signature visual toolkit combining cobalt blue & monochrome halftone treatments, gritty xerox/paper textures, bold condensed & blackletter typography, and clean print-ready front/back garment layouts.",
+      deliverables: [
+        "Matchday Nobar Ceria poster series (Persis Solo, Dewa United, Barito Putra)",
+        "Away-day tour & community identity posters (On Tour, Blue Forever)",
+        "Social & anti-racism campaign graphics (Share Food Not Bomb, Say No To Racism)",
+        "Custom Born Blue Forever T-shirt front/back print artwork & mockups",
+      ],
+      metrics: [
+        { label: "Deliverables", value: "10+ Artworks" },
+        { label: "Style", value: "Editorial Grunge" },
+        { label: "Platform", value: "Behance · Print" },
+      ],
+    },
+  },
+  {
+    id: 7,
+    slug: "smartbuyglasses-summer-campaign",
+    title: "SmartBuyGlasses Summer Campaign",
+    description:
+      "Freelance digital marketing campaign for SmartBuyGlasses — delivering two conversion-focused web hero banners (Ocean & Tropical Beach variants) and paired promotional email layouts in Adobe Photoshop.",
+    category: "Graphic Design",
+    year: "2024",
+    role: "Freelance Graphic Designer · SmartBuyGlasses",
+    duration: "Freelance Project",
+    technologies: [
+      "Adobe Photoshop",
+      "E-Commerce Banner",
+      "Email Campaign Design",
+      "Photo Compositing",
+      "Visual Hierarchy",
+      "Freelance",
+    ],
+    link: "https://www.behance.net/gbanu16",
+    linkLabel: "View on Behance",
+    image: "/images/smartbuyglasses/showcase-board.jpg",
+    imageFit: "contain",
+    imageBg: "#ffffff",
+    gallerySummary: "Freelance · 2 Web Banners + 2 Email Layouts · Photoshop",
+    gallery: [
+      {
+        src: "/images/smartbuyglasses/showcase-board.jpg",
+        title: "Summer's Best Deal — Complete Campaign Board",
+        category: "Showcase",
+        tag: "Freelance · Web Banners & Email Suite",
+        swatch: "#2980b9",
+        caption:
+          "Full A/B visual direction board pairing two desktop hero banner concepts with matching mobile-ready promotional email newsletters for SmartBuyGlasses.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/smartbuyglasses/banner-ocean.jpg",
+        title: "Web Hero Banner — Ocean Surf Variant",
+        category: "Web Banners",
+        tag: "Desktop Hero · Up to 75% Off",
+        swatch: "#1c6ea4",
+        caption:
+          "Clean ocean-blue seasonal hero banner highlighting the 75% off headline, high-contrast orange CTA button, and studio-lit eyewear portrait.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/smartbuyglasses/banner-beach.jpg",
+        title: "Web Hero Banner — Tropical Beach Variant",
+        category: "Web Banners",
+        tag: "Desktop Hero · Sunflare Edition",
+        swatch: "#d98c2b",
+        caption:
+          "Alternative summer campaign direction compositing overhead coastal shoreline, warm sunlight flare, and crisp white promotional typography.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/smartbuyglasses/email-slate.jpg",
+        title: "Email Campaign — Neutral Slate Edition",
+        category: "Email Design",
+        tag: "Newsletter Layout · Best Seller Grid",
+        swatch: "#c7ccd1",
+        caption:
+          "Structured promotional email featuring layered outline typography, Explore & Grab The Deal CTAs, SmartBuy Collection product cards, and trust perks.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/smartbuyglasses/email-orange.jpg",
+        title: "Email Campaign — Summer Orange Edition",
+        category: "Email Design",
+        tag: "Newsletter Layout · Brand Accent",
+        swatch: "#ee9b2f",
+        caption:
+          "High-energy brand-orange hero card variant designed to boost click-through rates for SmartBuyGlasses' summer eyewear sale.",
+        aspect: "wide",
+      },
+    ],
+    visual: {
+      from: "#0c3454",
+      via: "#081c2e",
+      to: "#050505",
+      label: "FREELANCE // SMARTBUYGLASSES CAMPAIGN",
+    },
+    caseStudy: {
+      overview:
+        "Delivered a freelance promotional design suite for SmartBuyGlasses' 'Summer's Best Deal — Up to 75% Off Premium Eyeglasses' campaign, crafting two visual directions across desktop hero web banners and matching email marketing newsletters.",
+      challenge:
+        "E-commerce seasonal campaigns need instant promotional clarity, strong CTA visibility, and seamless product-model compositing across both wide homepage hero slots and vertical email newsletters.",
+      solution:
+        "Designed two distinct A/B summer directions in Adobe Photoshop — Ocean Surf and Tropical Beach — paired with two brand-aligned email templates featuring Best Seller frame cards, clear pricing, and shipping/return trust signals.",
+      deliverables: [
+        "2 desktop hero web banner variants (Ocean Surf & Tropical Beach)",
+        "2 matching promotional email newsletter layouts (Slate & Brand Orange)",
+        "Clean eyewear model retouching, coastal photo compositing & lighting match",
+        "Conversion-focused CTA hierarchy & Best Seller product showcase modules",
+      ],
+      metrics: [
+        { label: "Engagement", value: "Freelance" },
+        { label: "Deliverables", value: "4 Campaign Assets" },
+        { label: "Tool", value: "Adobe Photoshop" },
+      ],
+    },
+  },
+  {
+    id: 8,
     slug: "sneakers-area-ecommerce",
     title: "Sneakers Area & Brand Visuals",
     description:
-      "Led end-to-end e-commerce UI/UX & project delivery for Sneakers Area in Figma, plus custom apparel graphics & promotional visuals for Glamstitch Konveksi and PT. Dighouse Nusantara.",
+      "Led end-to-end e-commerce UI/UX & project delivery for Sneakers Area in Figma, plus Glamstitch Konveksi AI Flow apparel catalog, custom apparel graphics & promotional visuals.",
     category: "Graphic Design",
     year: "2024 — 2026",
     role: "Project Manager, UI/UX & Graphic Designer",
@@ -287,6 +735,7 @@ export const projects: ProjectItem[] = [
       "Adobe Illustrator",
       "Adobe Photoshop",
       "Brand Identity",
+      "AI Flow",
       "Canva",
     ],
     link: "https://www.behance.net/gbanu16",
@@ -298,7 +747,7 @@ export const projects: ProjectItem[] = [
     },
     caseStudy: {
       overview:
-        "Led the Sneakers Area footwear e-commerce web project from initiation to launch (requirements gathering, Figma UI/UX, developer coordination), alongside ongoing custom T-shirt design, marketing posters, and digital campaign assets for Glamstitch Konveksi and PT. Dighouse Nusantara.",
+        "Led the Sneakers Area footwear e-commerce web project from initiation to launch (requirements gathering, Figma UI/UX, developer coordination), alongside producing the Glamstitch Konveksi apparel catalog using AI Flow, custom T-shirt designs, marketing posters, and digital campaign assets for Glamstitch and PT. Dighouse Nusantara.",
       challenge:
         "Balancing user-centered e-commerce product discovery with bold, conversion-ready visual communication across web interfaces, social feeds, and physical apparel prints.",
       solution:
@@ -306,6 +755,7 @@ export const projects: ProjectItem[] = [
       deliverables: [
         "Sneakers Area e-commerce Figma wireframes, UI kit & prototype",
         "Cross-functional requirements & developer handoff management",
+        "Glamstitch apparel product catalog (models, fabrics & colorways) using AI Flow",
         "Custom T-shirt print graphics & marketing posters (Glamstitch)",
         "Social media campaign visuals & digital banners (Dighouse)",
       ],
@@ -317,7 +767,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 6,
+    id: 9,
     slug: "web-streaming-platform",
     title: "Web Streaming Platform",
     description:
@@ -354,7 +804,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 7,
+    id: 10,
     slug: "web-unsub-redesign",
     title: "Web UNSUB Redesign",
     description:
@@ -396,7 +846,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 8,
+    id: 11,
     slug: "web-smk-bina-taruna",
     title: "Web SMK Bina Taruna",
     description:

@@ -186,14 +186,14 @@ function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
             <span className="absolute -top-1 -left-[4px] h-2.5 w-2.5 rotate-45 bg-[var(--color-accent-lime)]" />
           </div>
 
-          {/* Track 1: Video / Veo 3 */}
+          {/* Track 1: Footage / Claude Code Pipeline */}
           <div className="grid grid-cols-12 items-center gap-2">
             <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
-              V1 · Veo 3
+              V1 · Source
             </span>
             <div className="col-span-9 flex gap-1.5">
               <div className="h-6 w-[38%] rounded border border-rose-400/40 bg-rose-500/25 px-2 leading-6 font-mono text-[8px] text-rose-200">
-                B-Roll AI
+                Claude Code
               </div>
               <div className="h-6 w-[62%] rounded border border-white/15 bg-white/10 px-2 leading-6 font-mono text-[8px] text-white/75">
                 Talking Head · Graded

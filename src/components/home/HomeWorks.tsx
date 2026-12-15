@@ -6,19 +6,30 @@ import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ProjectVisual } from "@/components/ProjectVisual";
 
+const FEATURED_SLUGS = [
+  "sahabat-anak-indonesia",
+  "ai-video-production-pipeline",
+  "glamstitch-ai-catalog",
+  "web-portal-admin-cms-uiux",
+  "poster-thanker-boys",
+  "smartbuyglasses-summer-campaign",
+];
+
 export function HomeWorks() {
-  const selected = projects.slice(0, 4);
+  const selected = FEATURED_SLUGS.map((slug) =>
+    projects.find((project) => project.slug === slug)
+  ).filter((project): project is (typeof projects)[number] => Boolean(project));
 
   return (
-    <section className="relative bg-black/45 px-4 py-24 text-white sm:px-6 md:px-8 md:py-32 lg:px-12">
+    <section className="relative bg-black/45 px-4 py-16 text-white sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-12">
       <div className="mx-auto max-w-7xl">
         {/* Header row */}
         <MotionReveal>
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
             <div>
               <h2
                 style={{ letterSpacing: "var(--tracking-heading)" }}
-                className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
+                className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
               >
                 Selected Works
                 <span className="text-[var(--color-accent)]">.</span>
@@ -30,12 +41,12 @@ export function HomeWorks() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a
                 href="https://www.behance.net/gbanu16"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 font-mono text-xs tracking-[0.18em] text-white/85 uppercase transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white"
+                className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-white/85 uppercase transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white sm:gap-2.5 sm:px-5 sm:py-3 sm:text-xs sm:tracking-[0.18em]"
               >
                 <span>Behance</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -43,16 +54,16 @@ export function HomeWorks() {
 
               <Link
                 href="/projects"
-                className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 font-mono text-xs tracking-[0.2em] text-white uppercase transition-all duration-300 hover:border-[var(--color-accent-lime)] hover:bg-[var(--color-accent-lime)] hover:text-black"
+                className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 font-mono text-[11px] tracking-[0.16em] text-white uppercase transition-all duration-300 hover:border-[var(--color-accent-lime)] hover:bg-[var(--color-accent-lime)] hover:text-black sm:gap-3 sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.2em]"
               >
-                <span>View All My Works</span>
+                <span>View All {projects.length} Works</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
         </MotionReveal>
 
-        {/* 2x2 Featured Showcase Grid */}
+        {/* 2x3 Curated Featured Showcase Grid */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {selected.map((project, idx) => (
             <MotionReveal key={project.id} delay={idx * 0.08}>
@@ -63,14 +74,25 @@ export function HomeWorks() {
                   className="block"
                 >
                   {/* Visual frame */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#070707] shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-colors duration-500 group-hover:border-[var(--color-accent-lime)]/45">
+                  <div
+                    style={
+                      project.imageBg
+                        ? { backgroundColor: project.imageBg }
+                        : undefined
+                    }
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#070707] shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-colors duration-500 group-hover:border-[var(--color-accent-lime)]/45"
+                  >
                     {project.image ? (
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        className={`transition-transform duration-700 group-hover:scale-105 ${
+                          project.imageFit === "contain"
+                            ? "object-contain p-2 sm:p-3"
+                            : "object-cover object-top"
+                        }`}
                       />
                     ) : (
                       <ProjectVisual project={project} />

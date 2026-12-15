@@ -69,6 +69,11 @@ const TOOL_GROUPS: ToolGroup[] = [
         tag: "Imaging",
       },
       {
+        name: "AI Flow (Google Flow)",
+        note: "Apparel catalog visual production (models, fabrics & colorways) for Glamstitch",
+        tag: "AI Catalog",
+      },
+      {
         name: "Canva",
         note: "Rapid social media visuals & digital marketing deliverables",
         tag: "Social",
@@ -119,9 +124,9 @@ const TOOL_GROUPS: ToolGroup[] = [
         tag: "Audio AI",
       },
       {
-        name: "Veo 3 / Google Flow",
-        note: "Art-directed generative footage & supplementary B-roll synthesis",
-        tag: "Generative",
+        name: "Remotion & HyperFrames (via Claude Code)",
+        note: "AI-authored programmatic React & HTML-to-video motion graphics",
+        tag: "AI Motion",
       },
     ],
   },
@@ -189,13 +194,13 @@ export function ToolsShowcase() {
                 {group.items.map((tool) => (
                   <li
                     key={tool.name}
-                    className="flex items-start justify-between gap-4 border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
+                    className="flex flex-col items-start justify-between gap-2 border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0 sm:flex-row sm:gap-4"
                   >
-                    <div>
-                      <p className="text-base font-medium text-white">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-white sm:text-base">
                         {tool.name}
                       </p>
-                      <p className="mt-0.5 text-sm font-light text-white/55">
+                      <p className="mt-0.5 text-xs font-light text-white/55 sm:text-sm">
                         {tool.note}
                       </p>
                     </div>

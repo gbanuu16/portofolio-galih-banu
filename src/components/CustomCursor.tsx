@@ -71,7 +71,7 @@ export function CustomCursor() {
           height: label ? 32 : hovering ? 46 : 30,
         }}
         transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className={`pointer-events-none fixed top-0 left-0 z-[95] flex items-center justify-center rounded-full ${
+        className={`print:hidden pointer-events-none fixed top-0 left-0 z-[95] flex items-center justify-center rounded-full ${
           label
             ? "bg-[var(--color-accent-lime)] text-black shadow-lg"
             : "border border-white/60 mix-blend-difference"
@@ -99,7 +99,7 @@ export function CustomCursor() {
             scale: hovering ? 0.4 : 1,
           }}
           transition={{ duration: 0.15 }}
-          className="pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-[var(--color-accent-lime)]"
+          className="print:hidden pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-[var(--color-accent-lime)]"
         />
       )}
     </>

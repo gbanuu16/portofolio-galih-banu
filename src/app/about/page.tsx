@@ -16,14 +16,14 @@ const timeline = [
     role: "Video Editor, Motion Designer & Graphic Designer",
     org: "Programmer Zaman Now · Full-time",
     summary:
-      "Developing code-driven video & 3D motion production pipelines (Remotion, three.js, HyperFrames, Python, Claude Code, ElevenLabs, Whisper, Veo 3), editing algorithm education videos, and producing short-form 3D animated reels.",
+      "Developing code-driven video & 3D motion production pipelines (Claude Code, Remotion, HyperFrames, three.js, Python, ElevenLabs, Whisper), editing algorithm education videos, and producing short-form 3D animated reels.",
   },
   {
     period: "May 2026 — Present",
     role: "Video Editor & Graphic Designer (Cross-Unit)",
     org: "Glamstitch Konveksi — Programmer Zaman Now Group",
     summary:
-      "Handling promotional social content end-to-end (concept, script, shooting, editing) and designing custom T-shirts, posters, and brand campaign visuals.",
+      "Handling promotional social content end-to-end (concept, script, shooting, editing), producing the Glamstitch apparel product catalog using AI Flow, and designing custom T-shirts, posters, and brand campaign visuals.",
   },
   {
     period: "2022 — May 2026",
@@ -43,14 +43,14 @@ const timeline = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+    <main className="min-h-screen bg-transparent px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 md:px-8 md:pt-36 lg:px-12">
       <div className="mx-auto max-w-6xl space-y-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <MotionReveal className="lg:col-span-7">
             <p className="mb-5 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
               About Me
             </p>
-            <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+            <h1 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
               Engineering Meets
               <br />
               Visual Craft<span className="text-[var(--color-accent)]">.</span>

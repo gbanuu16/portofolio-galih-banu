@@ -338,7 +338,7 @@ export function TiltedCard({
             </div>
 
             <div className="relative flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] text-white/40">
-              <span>public/images/portrait.png</span>
+              <span>PORTRAIT · 2026</span>
               <span>3D TILT</span>
             </div>
           </div>

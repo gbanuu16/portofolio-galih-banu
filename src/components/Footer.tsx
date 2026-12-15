@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-black/65 text-white backdrop-blur-[2px]">
+    <footer className="print:hidden relative z-10 overflow-hidden border-t border-white/[0.08] bg-black/65 text-white backdrop-blur-[2px]">
       {/* Subtle radial & grid texture */}
       <div
         aria-hidden="true"
@@ -15,8 +15,8 @@ export function Footer() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:px-8 md:py-24 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 md:px-8 md:py-24 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           {/* Contact CTA */}
           <div className="space-y-4 md:col-span-5">
             <h3 className="font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
@@ -24,12 +24,12 @@ export function Footer() {
             </h3>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="group inline-flex items-center gap-3 text-lg font-light text-white/85 transition-colors hover:text-white sm:text-xl"
+              className="group inline-flex max-w-full items-center gap-3 text-base font-light text-white/85 transition-colors hover:text-white sm:text-xl"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] transition-colors group-hover:border-white/35">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] transition-colors group-hover:border-white/35">
                 <Mail className="h-4 w-4 text-white/70 group-hover:text-white" />
               </span>
-              <span>{siteConfig.email}</span>
+              <span className="min-w-0 break-all">{siteConfig.email}</span>
             </a>
             <p className="max-w-sm text-sm leading-relaxed font-light text-white/50">
               {siteConfig.availability}. Available for software engineering,
@@ -62,17 +62,17 @@ export function Footer() {
             <h3 className="font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
               Connect
             </h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 md:grid-cols-1">
               {siteConfig.socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-white/70 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.05] hover:text-white"
+                  className="group flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 text-xs text-white/70 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.05] hover:text-white sm:px-4 sm:py-3 sm:text-sm"
                 >
-                  <span>{social.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-white/35 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  <span className="truncate">{social.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/35 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:h-4 sm:w-4" />
                 </a>
               ))}
             </div>
@@ -80,9 +80,9 @@ export function Footer() {
         </div>
 
         {/* Display signature + legal row */}
-        <div className="mt-16 border-t border-white/[0.08] pt-10">
+        <div className="mt-12 border-t border-white/[0.08] pt-8 sm:mt-16 sm:pt-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-none font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+            <h2 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-none font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
               {siteConfig.name}
               <sup className="ml-1 text-2xl font-normal text-white/40">™</sup>
             </h2>

@@ -58,13 +58,13 @@ const highlightsRow2: HighlightItem[] = [
     title: "Graphic Design & Cross-Unit Ops",
     org: "PT. Dighouse Nusantara (2025) & Glamstitch",
     summary:
-      "Certified MBKM Graphic Design intern delivering digital marketing campaigns, plus end-to-end social content, custom T-shirt designs, and posters at Glamstitch Konveksi.",
+      "Certified MBKM Graphic Design intern delivering digital marketing campaigns, plus end-to-end social content, AI Flow apparel catalogs, custom T-shirt designs, and posters at Glamstitch Konveksi.",
   },
 ];
 
 function HighlightCard({ item }: { item: HighlightItem }) {
   return (
-    <article className="flex w-[300px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-5 transition-colors hover:border-[var(--color-accent-lime)]/35 sm:w-[400px] sm:p-6">
+    <article className="flex w-[272px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-4 transition-colors hover:border-[var(--color-accent-lime)]/35 sm:w-[360px] sm:p-6 md:w-[400px]">
       <div>
         {/* Top row: code circle + clean badge pill */}
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -94,13 +94,13 @@ function HighlightCard({ item }: { item: HighlightItem }) {
 
 export function HomeReviews() {
   return (
-    <section className="relative overflow-hidden bg-black/50 py-24 text-white md:py-32">
+    <section className="relative overflow-hidden bg-black/50 py-16 text-white sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <MotionReveal>
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-14 sm:flex-row sm:items-end">
             <h2
               style={{ letterSpacing: "var(--tracking-heading)" }}
-              className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
+              className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
             >
               Impact &amp; credentials
               <span className="text-[var(--color-accent)]">.</span>
@@ -114,8 +114,8 @@ export function HomeReviews() {
 
       {/* Dual-direction smooth infinite highlights & credentials marquee */}
       <div className="relative space-y-5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-black to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-black to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-black to-transparent sm:w-20 md:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-black to-transparent sm:w-20 md:w-28" />
 
         <div className="overflow-hidden">
           <div className="animate-marquee flex w-max gap-5">

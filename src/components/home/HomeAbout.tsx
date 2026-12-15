@@ -8,13 +8,13 @@ export function HomeAbout() {
   return (
     <section
       data-theme="light"
-      className="relative overflow-hidden bg-white px-4 py-24 text-black sm:px-6 md:px-8 md:py-32 lg:px-12"
+      className="relative overflow-hidden bg-white px-4 py-16 text-black sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-12"
     >
       <div
         aria-hidden="true"
         className="bg-light-editorial pointer-events-none absolute inset-0 opacity-80"
       />
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left bio column */}
         <MotionReveal className="space-y-6 lg:col-span-7">
           <p
@@ -29,7 +29,7 @@ export function HomeAbout() {
               letterSpacing: "var(--tracking-heading)",
               lineHeight: "0.92",
             }}
-            className="font-[family-name:var(--font-big-shoulders)] text-5xl font-extrabold text-black uppercase sm:text-6xl md:text-7xl"
+            className="font-[family-name:var(--font-big-shoulders)] text-4xl font-extrabold text-black uppercase sm:text-6xl md:text-7xl"
           >
             Engineer. Designer.
             <br />
@@ -49,15 +49,15 @@ export function HomeAbout() {
               At <strong className="font-semibold text-black">Programmer Zaman Now</strong>, I combine
               web technologies (HTML/CSS, React/Remotion, three.js, HyperFrames)
               and Python with AI-assisted development (Claude Code, Whisper,
-              ElevenLabs, Veo 3) to build automated video &amp; 3D motion
+              ElevenLabs) to build automated video &amp; 3D motion
               pipelines from script to final render.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 pt-2 sm:gap-3">
             <Link
               href="/resume"
-              className="group inline-flex items-center gap-3 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-800"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-black px-5 py-3 text-xs font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-800 sm:gap-3 sm:px-7 sm:py-3.5 sm:text-sm"
             >
               <FileText className="h-4 w-4 text-[var(--color-accent-lime)]" />
               <span>View Resume</span>
@@ -66,16 +66,25 @@ export function HomeAbout() {
               href={siteConfig.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-black/[0.04] px-6 py-3.5 text-sm font-medium text-black transition-all duration-300 hover:border-black hover:bg-black hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-black/[0.04] px-5 py-3 text-xs font-medium text-black transition-all duration-300 hover:border-black hover:bg-black hover:text-white sm:px-6 sm:py-3.5 sm:text-sm"
             >
               <span>Open ATS CV</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/galih-banu-ab207a318/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-transparent px-5 py-3 text-xs font-medium text-black/80 transition-all duration-300 hover:border-black hover:bg-black hover:text-white sm:px-6 sm:py-3.5 sm:text-sm"
+            >
+              <span>LinkedIn</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href="https://www.behance.net/gbanu16"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-transparent px-6 py-3.5 text-sm font-medium text-black/80 transition-all duration-300 hover:border-black hover:bg-black hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-transparent px-5 py-3 text-xs font-medium text-black/80 transition-all duration-300 hover:border-black hover:bg-black hover:text-white sm:px-6 sm:py-3.5 sm:text-sm"
             >
               <span>Behance</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

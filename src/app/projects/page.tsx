@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   return (
     <section className="relative min-h-screen bg-transparent">
       {/* Editorial header */}
-      <div className="relative px-4 pt-28 pb-14 sm:px-6 md:px-8 md:pt-36 md:pb-20 lg:px-12">
+      <div className="relative px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 md:px-8 md:pt-36 md:pb-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p
             style={{ letterSpacing: "var(--tracking-eyebrow)" }}
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
                   letterSpacing: "var(--tracking-display)",
                   lineHeight: "var(--leading-display)",
                 }}
-                className="max-w-5xl font-[family-name:var(--font-big-shoulders)] text-6xl font-extrabold text-white uppercase sm:text-7xl md:text-8xl lg:text-9xl"
+                className="max-w-5xl font-[family-name:var(--font-big-shoulders)] text-5xl font-extrabold text-white uppercase sm:text-7xl md:text-8xl lg:text-9xl"
               >
                 Projects
                 <span className="text-[var(--color-accent)]">.</span>
@@ -47,15 +47,6 @@ export default function ProjectsPage() {
                 className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-lime)]/45 bg-[var(--color-accent-lime)]/10 px-5 py-2.5 font-mono text-xs tracking-wider text-[var(--color-accent-lime)] uppercase transition-all hover:bg-[var(--color-accent-lime)] hover:text-black"
               >
                 <span>Behance Gallery</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a
-                href="https://www.youtube.com/@ai-zaman-now/videos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs tracking-wider text-white/80 uppercase transition-all hover:border-white/40 hover:text-white"
-              >
-                <span>YouTube AI Edits</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>

@@ -8,6 +8,8 @@ import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { ProjectVideoGallery } from "@/components/ProjectVideoGallery";
+import { ProjectImageGallery } from "@/components/ProjectImageGallery";
+import { ProjectEmbedShowcase } from "@/components/ProjectEmbedShowcase";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -27,6 +29,19 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    openGraph: {
+      title: `${project.title} — ${siteConfig.name}`,
+      description: project.description,
+      ...(project.image
+        ? { images: [{ url: project.image, alt: project.title }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${siteConfig.name}`,
+      description: project.description,
+      ...(project.image ? { images: [project.image] } : {}),
+    },
   };
 }
 
@@ -43,8 +58,8 @@ export default async function ProjectDetailPage({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
-      <div className="mx-auto max-w-6xl space-y-14">
+    <main className="min-h-screen bg-transparent px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 md:px-8 md:pt-36 lg:px-12">
+      <div className="mx-auto max-w-6xl space-y-10 sm:space-y-14">
         {/* Back link */}
         <div>
           <Link
@@ -67,39 +82,41 @@ export default async function ProjectDetailPage({
               <span>{project.duration}</span>
             </div>
 
-            <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl lg:text-9xl">
+            <h1 className="break-words font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl lg:text-9xl">
               {project.title}
               <span className="text-[var(--color-accent)]">.</span>
             </h1>
 
-            <p className="max-w-3xl text-lg leading-relaxed font-light text-white/65 sm:text-xl">
+            <p className="max-w-3xl text-base leading-relaxed font-light text-white/65 sm:text-xl">
               {project.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 sm:gap-3">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-lime)] px-6 py-3 text-sm font-semibold text-black transition-transform duration-300 hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-lime)] px-5 py-2.5 text-xs font-semibold text-black transition-transform duration-300 hover:scale-[1.02] sm:px-6 sm:py-3 sm:text-sm"
                 >
                   <span>Live Preview</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.02]"
-              >
-                <span>{project.linkLabel ?? "Open Repository / Link"}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              {!project.link.includes("youtube.com") && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-medium text-black transition-transform duration-300 hover:scale-[1.02] sm:px-6 sm:py-3 sm:text-sm"
+                >
+                  <span>{project.linkLabel ?? "Open Repository / Link"}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
               <Link
                 href="/links"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-light text-white/80 transition-colors hover:border-white/35 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-xs font-light text-white/80 transition-colors hover:border-white/35 hover:text-white sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>Discuss Similar Work</span>
               </Link>
@@ -107,15 +124,33 @@ export default async function ProjectDetailPage({
           </div>
         </MotionReveal>
 
-        {/* Visual Showcase Banner (Interactive Video Gallery / Figma Embed / Studio Board) */}
+        {/* Visual Showcase Banner (Interactive Video Gallery / Studio Image Gallery / Figma Embed / Studio Board) */}
         <MotionReveal delay={0.08}>
           {project.videos && project.videos.length > 0 ? (
             <ProjectVideoGallery
               videos={project.videos}
-              channelUrl={project.link}
+              channelLabel={
+                project.link.includes("@gbanu16")
+                  ? "@gbanu16"
+                  : "@ai-zaman-now"
+              }
+            />
+          ) : project.gallery && project.gallery.length > 0 ? (
+            <ProjectImageGallery
+              items={project.gallery}
+              summary={project.gallerySummary}
+            />
+          ) : project.embedUrl && project.image ? (
+            <ProjectEmbedShowcase
+              title={project.title}
+              image={project.image}
+              embedUrl={project.embedUrl}
+              prototypeEmbedUrl={project.prototypeEmbedUrl}
+              liveUrl={project.liveUrl}
+              figmaUrl={project.link}
             />
           ) : (
-            <div className="relative h-[340px] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b] sm:h-[460px] md:h-[560px]">
+            <div className="relative h-[240px] overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b] sm:h-[440px] sm:rounded-3xl md:h-[560px]">
               {project.embedUrl ? (
                 <iframe
                   src={project.embedUrl}
@@ -159,7 +194,7 @@ export default async function ProjectDetailPage({
                 <p className="font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
                   {metric.label}
                 </p>
-                <p className="mt-2 font-[family-name:var(--font-big-shoulders)] text-4xl font-extrabold tracking-tight text-white">
+                <p className="mt-2 font-[family-name:var(--font-big-shoulders)] text-3xl leading-none font-extrabold tracking-tight text-white sm:text-4xl">
                   {metric.value}
                 </p>
               </div>

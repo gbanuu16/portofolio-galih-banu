@@ -9,17 +9,11 @@
   <a href="https://github.com/gbanuu16">
     <img src="https://img.shields.io/badge/GITHUB-@gbanuu16-050505?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
   </a>
-  <a href="https://www.linkedin.com/in/galih-banu-ab207a318">
+  <a href="https://www.linkedin.com/in/galih-banu-ab207a318/">
     <img src="https://img.shields.io/badge/LINKEDIN-Galih_Banu-050505?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
   </a>
   <a href="https://www.behance.net/gbanu16">
     <img src="https://img.shields.io/badge/BEHANCE-gbanu16-050505?style=for-the-badge&logo=behance&logoColor=FFFFFF" alt="Behance" />
-  </a>
-  <a href="https://www.youtube.com/@ai-zaman-now/videos">
-    <img src="https://img.shields.io/badge/YOUTUBE-@ai--zaman--now-050505?style=for-the-badge&logo=youtube&logoColor=FF2E2E" alt="YouTube AI Zaman Now" />
-  </a>
-  <a href="https://instagram.com/gbanu16">
-    <img src="https://img.shields.io/badge/INSTAGRAM-@gbanu16-050505?style=for-the-badge&logo=instagram&logoColor=FF2E2E" alt="Instagram" />
   </a>
 </p>
 
@@ -39,7 +33,7 @@
 | **3D Doodle Portrait Card** | Interactive 3D tilt portrait with hand-drawn SVG scribbles (`REC · 2026`, `GB // 01`, sparkle, halo, `creative tech.`), gloss glare reflection, and full touch support on Android & iOS. |
 | **Bespoke Project Visuals & Figma Embed** | Art-directed studio mockup cards for every project + **live interactive Figma canvas embed** (`20+ screens`) inside case study pages. |
 | **Synced 2026 ATS CV & Resume** | Dedicated `/resume` overview synced with real work experience, education, skills & certifications, plus direct **Open ATS CV**, **Download CV**, and **Print / Save PDF**. |
-| **Command Palette & Quick Contact** | Instant `⌘K` / `Ctrl+K` navigation (`cmdk` + Radix Dialog), one-click email copy, topic-based **WhatsApp** & email brief launcher, and interactive `/guestbook`. |
+| **Command Palette & Quick Contact** | Instant `⌘K` / `Ctrl+K` navigation (`cmdk` + Radix Dialog), one-click email copy, topic-based email brief launcher, and interactive `/guestbook`. |
 | **Android & iOS Mobile Ready** | Dynamic `100dvh` layouts, iOS `viewport-fit=cover` + `safe-area-inset-*` support, zero iOS input auto-zoom, touch-friendly controls, `prefers-reduced-motion` fallback, and PWA manifest. |
 
 ---
@@ -49,13 +43,16 @@
 | # | Project | Category | Stack & Highlights |
 |---:|---|---|---|
 | 01 | **[Sahabat Anak Indonesia](https://github.com/gbanuu16/sahabat-anak)** ([Live Preview](https://gbanuu16.github.io/sahabat-anak/)) | Software Engineering | Full-stack nonprofit platform (Thesis): SvelteKit 5, TypeScript, Bun/Elysia, MySQL, Drizzle ORM, JWT, Zod, Swagger, CI/CD. |
-| 02 | **[AI Video Production Pipeline](https://www.youtube.com/@ai-zaman-now/videos)** | AI-Native Video | Live AI editing portfolio on **@ai-zaman-now** (4 embedded YouTube episodes) powered by Claude Code, Remotion, HyperFrames, `three.js`, Python, FFmpeg, Whisper, ElevenLabs & Veo 3. |
-| 03 | **Algorithm & 3D Voxel Motion** | Motion Graphics | Step-by-step algorithm visuals (Binary Search, B+Tree, Heap) & lip-synced 3D voxel/cartoon shorts at Programmer Zaman Now. |
-| 04 | **[Web Portal & Admin CMS UI/UX](https://www.figma.com/design/hpHajh9Gs2D4mfcuqEz6ci/Untitled?node-id=0-1&p=f&t=U4iTOs18GmgCeglW-0)** | Graphic Design | 20+ screen Figma institutional portal & 9-screen Admin CMS (2024) with live interactive Figma embed on `/projects/web-portal-admin-cms-uiux`. |
-| 05 | **Sneakers Area & Brand Visuals** | Graphic Design | E-commerce PM & Figma UI/UX alongside custom apparel & campaign graphics for Glamstitch Konveksi & PT. Dighouse Nusantara. |
-| 06 | **Web Streaming Platform** | Software Engineering | End-to-end streaming web app designed in Figma and built with PHP & CodeIgniter 4 (MVC). |
-| 07 | **Web UNSUB Redesign** | Graphic Design | University website redesign featuring a Design Thinking Personality Test for major discovery. |
-| 08 | **Web SMK Bina Taruna** | Graphic Design | Independent Figma UI/UX design for a school information system (students, classes, grades). |
+| 02 | **[AI Video Production Pipeline](https://www.youtube.com/@ai-zaman-now/videos)** | AI-Native Video | Live AI editing portfolio on **@ai-zaman-now** (4 embedded YouTube episodes) powered by Claude Code, Remotion, HyperFrames, `three.js`, Python, FFmpeg, Whisper & ElevenLabs. |
+| 03 | **[Algorithm & 3D Voxel Motion](https://www.youtube.com/@gbanu16)** | Motion Graphics | Step-by-step algorithm visuals (Binary Search, B+Tree, Heap) & 6 embedded 3D cartoon/animated shorts from **@gbanu16**. |
+| 04 | **Glamstitch AI Apparel Catalog** | Graphic Design | 488-SKU apparel lookbook & studio catalog produced with **AI Flow** (61 colorways × 8 Men/Women/Kids lines) with interactive gallery & zoom lightbox on `/projects/glamstitch-ai-catalog`. |
+| 05 | **[Web Portal & Admin CMS UI/UX](https://www.figma.com/design/hpHajh9Gs2D4mfcuqEz6ci/Untitled?node-id=0-1&p=f&t=U4iTOs18GmgCeglW-0)** | Graphic Design | 20+ screen Figma institutional portal & 9-screen Admin CMS (2024) with live interactive Figma embed on `/projects/web-portal-admin-cms-uiux`. |
+| 06 | **[Poster THANKER BOYS](https://www.behance.net/gbanu16)** | Graphic Design | Community poster series, matchday Nobar flyers, social campaigns & custom streetwear T-shirt merch with interactive gallery & zoom lightbox on `/projects/poster-thanker-boys`. |
+| 07 | **[SmartBuyGlasses Summer Campaign](https://www.behance.net/gbanu16)** | Graphic Design (Freelance) | Freelance promotional campaign suite (2 web hero banners + 2 email newsletter layouts in Adobe Photoshop) with interactive gallery on `/projects/smartbuyglasses-summer-campaign`. |
+| 08 | **Sneakers Area & Brand Visuals** | Graphic Design | E-commerce PM & Figma UI/UX alongside custom apparel & campaign graphics for Glamstitch & PT. Dighouse Nusantara. |
+| 09 | **Web Streaming Platform** | Software Engineering | End-to-end streaming web app designed in Figma and built with PHP & CodeIgniter 4 (MVC). |
+| 10 | **Web UNSUB Redesign** | Graphic Design | University website redesign featuring a Design Thinking Personality Test for major discovery. |
+| 11 | **Web SMK Bina Taruna** | Graphic Design | Independent Figma UI/UX design for a school information system (students, classes, grades). |
 
 ---
 
@@ -83,7 +80,7 @@
 /tools                    → Interactive Filterable Tech, Design, Motion & AI Stack
 /resume                   → Structured Resume synced with 2026 CV + Print / Save PDF
 /cv/CV_Galih_Banu_2026.html → Standalone A4 ATS-Friendly CV
-/links                    → Direct Email Copy, WhatsApp & Email Project Brief Launcher, Socials
+/links                    → Direct Email Copy, Email Project Brief Launcher & Socials (GitHub, LinkedIn, Behance)
 /guestbook                → Community Note Wall
 ```
 

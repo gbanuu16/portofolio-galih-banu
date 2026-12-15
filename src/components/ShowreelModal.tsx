@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Film, Play, X } from "lucide-react";
+import { ArrowUpRight, Play, X } from "lucide-react";
 import { useLenis } from "./SmoothScroll";
 
 interface ShowreelVideo {
@@ -13,46 +13,69 @@ interface ShowreelVideo {
   title: string;
   tag: string;
   summary: string;
+  caseStudyHref: string;
 }
-
-const CHANNEL_URL = "https://www.youtube.com/@ai-zaman-now/videos";
 
 const SHOWREEL_VIDEOS: ShowreelVideo[] = [
   {
+    id: "gbanu-kapal",
+    youtubeId: "zaO3lwdpxZ8",
+    code: "01 · @GBANU16",
+    title: "Kenapa Susi ledakkan 556 kapal pencuri ikan, bukan dilelang?",
+    tag: "3D Animation Short",
+    summary:
+      "3D animated storytelling short published on @gbanu16 combining character motion, kinetic pacing, and synchronized captions.",
+    caseStudyHref: "/projects/pzn-algorithm-motion-reels",
+  },
+  {
+    id: "gbanu-bambu",
+    youtubeId: "Bc0mC06v67o",
+    code: "02 · @GBANU16",
+    title: "Tol di atas laut pakai 10 juta bambu, kok nggak lapuk?",
+    tag: "3D Cartoon Short",
+    summary:
+      "Original animated explainer short on @gbanu16 demonstrating visual storytelling and expressive 3D motion staging.",
+    caseStudyHref: "/projects/pzn-algorithm-motion-reels",
+  },
+  {
     id: "openclaw",
     youtubeId: "u2d7P0wLOyY",
-    code: "EP 01",
+    code: "03 · AI EDIT",
     title: "Berkenalan dengan OpenClaw untuk Pemula",
     tag: "AI Editing · Motion",
     summary:
       "AI-assisted talking-head edit with automated pacing, kinetic visual callouts, and clean editorial motion graphics.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
   },
   {
     id: "claude-pemula",
     youtubeId: "L3e_wP_hAlE",
-    code: "EP 02",
+    code: "04 · AI EDIT",
     title: "Belajar AI Claude untuk Pemula",
     tag: "AI Explainer · Pipeline",
     summary:
       "Script-to-render educational video produced with code-driven overlays, synchronized captions, and crisp chapter framing.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
   },
   {
     id: "chatgpt-gemini-claude",
     youtubeId: "eopuMbWn9mw",
-    code: "EP 03",
+    code: "05 · AI EDIT",
     title: "ChatGPT vs Gemini vs Claude. Bagusan Mana?",
     tag: "Comparison · Motion",
     summary:
       "Side-by-side AI model breakdown edited with dynamic comparison graphics, tight retention pacing, and color grading.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
   },
   {
     id: "ai-chatbot-agentic",
     youtubeId: "099RY8yJkv8",
-    code: "EP 04",
+    code: "06 · AI EDIT",
     title: "Perbedaan AI, Chatbot dan Agentic AI",
     tag: "Concept Visual · AI Video",
     summary:
       "Visual storytelling explaining AI vs Chatbot vs Agentic AI with modular motion diagrams built through the AI video pipeline.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
   },
 ];
 
@@ -127,21 +150,11 @@ export function ShowreelModal() {
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[var(--color-accent)]" />
                 <span className="truncate font-mono text-[11px] tracking-[0.18em] text-white/80 uppercase sm:text-xs sm:tracking-[0.22em]">
-                  AI Editing Showreel — @ai-zaman-now
+                  Video &amp; 3D Motion Showreel — @gbanu16 &amp; @ai-zaman-now
                 </span>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={CHANNEL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] tracking-wider text-white/80 uppercase transition-colors hover:border-[var(--color-accent-lime)] hover:text-[var(--color-accent-lime)] sm:inline-flex"
-                >
-                  <Film className="h-3.5 w-3.5 text-[var(--color-accent)]" />
-                  <span>YouTube Channel</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -177,27 +190,18 @@ export function ShowreelModal() {
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <Link
-                  href="/projects/ai-video-production-pipeline"
+                  href={activeVideo.caseStudyHref}
                   onClick={() => setOpen(false)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-lime)] px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-black uppercase transition-transform hover:scale-[1.02]"
                 >
                   <span>Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
-                <a
-                  href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-wider text-white/80 uppercase transition-colors hover:border-white/35 hover:text-white"
-                >
-                  <span>Watch on YT</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
               </div>
             </div>
 
-            {/* 4-episode selector bar */}
-            <div className="grid grid-cols-1 gap-2 border-t border-white/10 bg-[#070707] p-4 sm:grid-cols-2 lg:grid-cols-4">
+            {/* 6-episode selector bar (symmetric 2x3 grid) */}
+            <div className="grid grid-cols-1 gap-2 border-t border-white/10 bg-[#070707] p-4 sm:grid-cols-2 lg:grid-cols-3">
               {SHOWREEL_VIDEOS.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (

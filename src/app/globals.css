@@ -28,9 +28,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     color-scheme: dark;
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -337,5 +337,33 @@
   .animate-grain,
   .bg-light-editorial {
     animation: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    color-scheme: light !important;
+  }
+
+  main,
+  section,
+  article {
+    background: transparent !important;
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  span,
+  li,
+  a {
+    color: #111111 !important;
   }
 }

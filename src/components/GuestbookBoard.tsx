@@ -20,7 +20,7 @@ const SEED_ENTRIES: GuestbookEntry[] = [
     name: "Galih Banu Tresna",
     tag: "Host · Creator",
     message:
-      "Halo! Terima kasih sudah mampir ke portofolio saya. Silakan tinggalkan catatan singkat di sini, atau hubungi langsung lewat halaman Contact (WhatsApp / Email) kalau ingin berkolaborasi.",
+      "Halo! Terima kasih sudah mampir ke portofolio saya. Silakan tinggalkan catatan singkat di sini, atau hubungi langsung lewat halaman Contact (Email / LinkedIn) kalau ingin berkolaborasi.",
     date: "2026",
   },
 ];

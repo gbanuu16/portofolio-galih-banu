@@ -63,28 +63,13 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/galih-banu-ab207a318",
-      handle: "in/galih-banu",
+      href: "https://www.linkedin.com/in/galih-banu-ab207a318/",
+      handle: "in/galih-banu-ab207a318",
     },
     {
       label: "Behance",
       href: "https://www.behance.net/gbanu16",
       handle: "behance.net/gbanu16",
-    },
-    {
-      label: "YouTube",
-      href: "https://www.youtube.com/@ai-zaman-now/videos",
-      handle: "@ai-zaman-now",
-    },
-    {
-      label: "Instagram",
-      href: "https://instagram.com/gbanu16",
-      handle: "@gbanu16",
-    },
-    {
-      label: "WhatsApp",
-      href: "https://wa.me/6281295248848",
-      handle: "0812-9524-8848",
     },
   ],
 };

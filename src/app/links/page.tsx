@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 export default function LinksPage() {
   return (
-    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12">
+    <main className="min-h-screen bg-transparent px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 md:px-8 md:pt-36 lg:px-12">
       <div className="mx-auto max-w-4xl space-y-12">
         <MotionReveal>
           <p className="mb-5 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
             Contact &amp; Socials
           </p>
-          <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+          <h1 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
             Let&apos;s Work
             <br />
             Together<span className="text-[var(--color-accent)]">.</span>
@@ -37,7 +37,7 @@ export default function LinksPage() {
             <h2 className="mb-4 font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
               Social Profiles
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {siteConfig.socials.map((social) => (
                 <a
                   key={social.label}

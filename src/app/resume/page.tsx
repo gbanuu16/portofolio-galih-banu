@@ -18,7 +18,7 @@ const experienceItems = [
       "Built code-driven video automation tools (JavaScript, React/Remotion, HTML/CSS, Python) with Claude Code, turning talking-head edits from transcription to 1080p render into a single pipeline.",
       "Edited educational programming YouTube videos (Binary Search, B+Tree, Heap & Priority Queue) with custom motion graphics demonstrating step-by-step algorithm execution.",
       "Produced short-form content (YouTube Shorts, Reels, TikTok), including 3D cartoon & lip-synced 3D voxel character animations powered by three.js.",
-      "Integrated AI services into production workflows: ElevenLabs API for voiceover, Whisper for word-synced captions, and Veo 3 for supplementary footage.",
+      "Integrated AI services into production workflows: Claude Code with Remotion & HyperFrames for code-driven motion graphics, ElevenLabs API for voiceover, and Whisper for word-synced captions.",
       "Designed channel visual assets, operated cameras, and ran live streaming production via OBS Studio.",
     ],
   },
@@ -28,6 +28,7 @@ const experienceItems = [
     company: "Glamstitch Konveksi — Programmer Zaman Now Group · Full-time",
     bullets: [
       "Owned end-to-end promotional content production: ideation, scripting, shooting, editing, and social media publishing.",
+      "Produced the Glamstitch apparel product catalog (model lookbooks, fabric references, and shirt colorways) using AI Flow.",
       "Designed custom T-shirts tailored to customer briefs along with promotional posters and marketing visual assets.",
     ],
   },
@@ -115,10 +116,11 @@ const skillMatrix = [
     group: "AI-Assisted Development",
     skills: [
       "Claude Code (Custom Skills & MCP)",
+      "Remotion & HyperFrames (AI Motion)",
       "Prompt Engineering",
       "ElevenLabs API",
       "Whisper",
-      "Veo 3 / Google Flow",
+      "AI Flow (Apparel Catalog)",
     ],
   },
   {
@@ -151,7 +153,7 @@ const certifications = [
 
 export default function ResumePage() {
   return (
-    <main className="min-h-screen bg-transparent px-4 pt-28 pb-24 sm:px-6 md:px-8 md:pt-36 lg:px-12 print:bg-black">
+    <main className="min-h-screen bg-transparent px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 md:px-8 md:pt-36 lg:px-12 print:bg-white print:px-0 print:py-4">
       <div className="mx-auto max-w-4xl space-y-10">
         <MotionReveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -159,7 +161,7 @@ export default function ResumePage() {
               <p className="mb-4 font-mono text-xs tracking-[0.4em] text-white/40 uppercase">
                 Curriculum Vitae · 2026
               </p>
-              <h1 className="font-[family-name:var(--font-big-shoulders)] text-6xl leading-[0.86] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
+              <h1 className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold tracking-tight text-white uppercase sm:text-7xl md:text-8xl">
                 Resume<span className="text-[var(--color-accent)]">.</span>
               </h1>
             </div>
@@ -201,6 +203,15 @@ export default function ResumePage() {
               </a>
               <span>·</span>
               <span>{siteConfig.phone}</span>
+              <span>·</span>
+              <a
+                href="https://www.linkedin.com/in/galih-banu-ab207a318/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                linkedin.com/in/galih-banu-ab207a318
+              </a>
             </p>
           </div>
         </MotionReveal>

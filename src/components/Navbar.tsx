@@ -54,7 +54,7 @@ export function Navbar() {
   return (
     <>
       {/* Fixed minimalist top-left magnetic command button */}
-      <div className="fixed top-[max(1.25rem,env(safe-area-inset-top))] left-[max(1rem,env(safe-area-inset-left))] z-40 sm:left-6 md:top-8 md:left-10">
+      <div className="print:hidden fixed top-[max(1.25rem,env(safe-area-inset-top))] left-[max(1rem,env(safe-area-inset-left))] z-40 sm:left-6 md:top-8 md:left-10">
         <Magnet>
           <button
             type="button"
@@ -73,7 +73,7 @@ export function Navbar() {
       </div>
 
       {/* Center minimalist signature squiggle mark */}
-      <div className="pointer-events-none fixed top-[max(1.1rem,env(safe-area-inset-top))] left-1/2 z-30 -translate-x-1/2 md:top-7">
+      <div className="print:hidden pointer-events-none fixed top-[max(1.1rem,env(safe-area-inset-top))] left-1/2 z-30 -translate-x-1/2 md:top-7">
         <Link
           href="/"
           aria-label={siteConfig.name}
@@ -108,7 +108,7 @@ export function Navbar() {
       </div>
 
       {/* Fixed top-right magnetic 2-bar menu trigger */}
-      <div className="fixed top-[max(1.25rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-6 md:top-8 md:right-10">
+      <div className="print:hidden fixed top-[max(1.25rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-6 md:top-8 md:right-10">
         <Magnet>
           <button
             type="button"
@@ -168,7 +168,10 @@ export function Navbar() {
 
               <nav className="my-10 space-y-2">
                 {siteConfig.navLinks.map((item, idx) => {
-                  const isActive = pathname === item.href;
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
                   return (
                     <motion.div
                       key={item.href}
