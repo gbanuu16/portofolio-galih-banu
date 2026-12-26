@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PixelSparkle } from "@/components/pixel/PixelSprites";
 
 interface CircularTextProps {
   text?: string;
@@ -16,28 +17,42 @@ export function CircularText({
   const letters = Array.from(text);
 
   return (
-    <motion.div
-      aria-label={text}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+    <div
       style={{ width: size, height: size }}
-      className={`relative select-none rounded-full ${className}`}
+      className={`relative flex items-center justify-center select-none ${className}`}
     >
-      {letters.map((letter, idx) => {
-        const angle = (360 / letters.length) * idx;
-        return (
-          <span
-            key={`${letter}-${idx}`}
-            style={{
-              transform: `rotate(${angle}deg)`,
-              transformOrigin: `0 ${size / 2}px`,
-            }}
-            className="absolute top-0 left-1/2 font-mono text-[11px] font-semibold tracking-widest text-white uppercase"
-          >
-            {letter}
-          </span>
-        );
-      })}
-    </motion.div>
+      {/* Center static pixel sparkle beacon */}
+      <div className="pointer-events-none absolute flex h-9 w-9 items-center justify-center border-2 border-[var(--color-accent-lime)] bg-[#0d0f18] shadow-[3px_3px_0_#ff2e4c]">
+        <PixelSparkle color="#e8ff00" size={16} />
+      </div>
+
+      <motion.div
+        aria-label={text}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        style={{ width: size, height: size }}
+        className="relative"
+      >
+        {letters.map((letter, idx) => {
+          const angle = (360 / letters.length) * idx;
+          return (
+            <span
+              key={`${letter}-${idx}`}
+              style={{
+                transform: `rotate(${angle}deg)`,
+                transformOrigin: `0 ${size / 2}px`,
+              }}
+              className={`font-pixel absolute top-0 left-1/2 text-[10px] font-bold tracking-widest uppercase ${
+                letter === "*"
+                  ? "text-[var(--color-accent)]"
+                  : "text-white/90"
+              }`}
+            >
+              {letter}
+            </span>
+          );
+        })}
+      </motion.div>
+    </div>
   );
 }

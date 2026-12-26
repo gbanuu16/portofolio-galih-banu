@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-surface-elevated: #141414;
-  --color-foreground: #ffffff;
-  --color-muted: #a1a1aa;
-  --color-accent: #ff2e2e;
+  --color-background: #07070b;
+  --color-surface: #0d0f18;
+  --color-surface-elevated: #141726;
+  --color-surface-chrome: #1a1e30;
+  --color-foreground: #f4f6ff;
+  --color-muted: #989fb8;
+  --color-accent: #ff2e4c;
   --color-accent-lime: #e8ff00;
+  --color-accent-cyan: #38ffd6;
+  --color-pixel-border: #2a2f47;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), ui-monospace, monospace;
+  --font-pixel: var(--font-pixel), var(--font-geist-mono), monospace;
 
-  /* Golden Ratio (phi = 1.618) typographic rhythm & letter-spacing tokens */
+  /* Dark Pixel typographic cadence */
   --phi: 1.618;
-  --tracking-display: 0.034em;   /* ~ 1 / phi^7 — optical breathing room for condensed display */
-  --tracking-heading: 0.021em;   /* ~ 1 / phi^8 — refined section headings */
-  --tracking-eyebrow: 0.236em;   /* 1 / phi^3 — architectural uppercase eyebrows */
-  --tracking-mono: 0.09em;       /* 1 / phi^5 — technical labels */
-  --leading-display: 0.854;      /* 1 - 1 / phi^4 — stacked display cadence */
-  --leading-body: 1.618;         /* phi — classical golden ratio reading rhythm */
+  --tracking-display: 0.02em;
+  --tracking-heading: 0.015em;
+  --tracking-eyebrow: 0.2em;
+  --tracking-mono: 0.08em;
+  --leading-display: 0.88;
+  --leading-body: 1.618;
 }
 
 @layer base {
@@ -51,10 +55,163 @@
   }
 
   ::selection {
-    background-color: rgba(255, 46, 46, 0.25);
-    color: #ffffff;
+    background-color: #e8ff00;
+    color: #07070b;
   }
 }
+
+/* ==========================================================================
+   Dark Pixel Utilities, Borders, Shadows, CRT Scanlines & Dither Patterns
+   ========================================================================== */
+
+.font-pixel {
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-panel {
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(13, 15, 24, 0.92);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+    4px 4px 0 #000000;
+}
+
+.pixel-panel-hover {
+  transition:
+    transform 140ms steps(2),
+    border-color 140ms steps(2),
+    box-shadow 140ms steps(2);
+}
+
+.pixel-panel-hover:hover {
+  transform: translate(-3px, -3px);
+  border-color: #e8ff00;
+  box-shadow:
+    inset 0 2px 0 rgba(232, 255, 0, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+    6px 6px 0 #e8ff00;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background-color: #141726;
+  color: #f4f6ff;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    4px 4px 0 #000000;
+  transition:
+    transform 100ms steps(2),
+    box-shadow 100ms steps(2),
+    background-color 100ms steps(2),
+    border-color 100ms steps(2),
+    color 100ms steps(2);
+}
+
+.pixel-btn:hover {
+  transform: translate(-2px, -2px);
+  border-color: #e8ff00;
+  box-shadow:
+    inset 0 2px 0 rgba(232, 255, 0, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    6px 6px 0 #e8ff00;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #000000;
+}
+
+.pixel-btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e8ff00;
+  background-color: #e8ff00;
+  color: #07070b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(110, 125, 0, 0.65),
+    4px 4px 0 #ff2e4c;
+  transition:
+    transform 100ms steps(2),
+    box-shadow 100ms steps(2),
+    background-color 100ms steps(2);
+}
+
+.pixel-btn-lime:hover {
+  transform: translate(-2px, -2px);
+  background-color: #f3ff66;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 0 rgba(110, 125, 0, 0.65),
+    6px 6px 0 #ff2e4c;
+}
+
+.pixel-btn-lime:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #ff2e4c;
+}
+
+.pixel-text-extrude {
+  text-shadow:
+    0 3px 0 #707d00,
+    3px 6px 0 #2b3100,
+    6px 10px 0 rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(232, 255, 0, 0.22);
+}
+
+.pixel-text-shadow-sm {
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.pixel-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.bg-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(145, 160, 220, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(145, 160, 220, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(232, 255, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 255, 0, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+.bg-pixel-checker {
+  background-color: #0b0d15;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.024) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.024) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.024) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.024) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.bg-pixel-dots {
+  background-image: radial-gradient(rgba(232, 255, 0, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* ==========================================================================
+   Stepped Pixel Animations (GPU-accelerated, reduced-motion safe)
+   ========================================================================== */
 
 @keyframes marquee {
   0% {
@@ -87,89 +244,70 @@
   animation-play-state: paused;
 }
 
-/* ==========================================================================
-   Ambient Background Animations (GPU-accelerated, reduced-motion safe)
-   ========================================================================== */
-
-@keyframes aurora-drift-a {
+@keyframes pixel-bob {
   0%,
   100% {
-    transform: translate3d(-6%, -4%, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(10%, 8%, 0) scale(1.12);
-  }
-  66% {
-    transform: translate3d(-2%, 14%, 0) scale(0.94);
-  }
-}
-
-@keyframes aurora-drift-b {
-  0%,
-  100% {
-    transform: translate3d(6%, 4%, 0) scale(1);
-  }
-  40% {
-    transform: translate3d(-12%, -8%, 0) scale(1.14);
-  }
-  75% {
-    transform: translate3d(4%, -12%, 0) scale(0.92);
-  }
-}
-
-@keyframes aurora-drift-c {
-  0%,
-  100% {
-    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-10%, 10%, 0) scale(1.16) rotate(12deg);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
-@keyframes beam-x {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
+@keyframes pixel-blink {
+  0%,
+  49% {
+    opacity: 1;
   }
-  12% {
-    opacity: 0.9;
-  }
-  88% {
-    opacity: 0.9;
-  }
+  50%,
   100% {
-    transform: translateX(100vw);
-    opacity: 0;
+    opacity: 0.15;
   }
 }
 
-@keyframes beam-x-reverse {
+@keyframes pixel-scan-sweep {
   0% {
-    transform: translateX(100vw);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-}
-
-@keyframes beam-y {
-  0% {
-    transform: translateY(-100%);
+    transform: translateY(-12vh);
     opacity: 0;
   }
   15% {
-    opacity: 0.85;
+    opacity: 0.65;
   }
   85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(112vh);
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-beam-x {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-beam-y {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
     opacity: 0.85;
   }
   100% {
@@ -196,146 +334,47 @@
   }
 }
 
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -14px, 0);
-  }
+.animate-pixel-bob {
+  animation: pixel-bob 3.2s steps(4) infinite;
 }
 
-@keyframes scan-sweep {
-  0% {
-    transform: translateY(-15vh);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.55;
-  }
-  80% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(115vh);
-    opacity: 0;
-  }
+.animate-pixel-blink {
+  animation: pixel-blink 1.1s steps(1) infinite;
 }
 
-@keyframes grain-shift {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-1.5%, 1%);
-  }
-  50% {
-    transform: translate(1%, -1.5%);
-  }
-  75% {
-    transform: translate(-1%, -1%);
-  }
-}
-
-@keyframes light-sheen {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-aurora-a {
-  animation: aurora-drift-a 24s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-aurora-b {
-  animation: aurora-drift-b 28s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-aurora-c {
-  animation: aurora-drift-c 32s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-beam-x {
-  animation: beam-x 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-scan-sweep {
+  animation: pixel-scan-sweep 12s linear infinite;
   will-change: transform, opacity;
 }
 
-.animate-beam-x-reverse {
-  animation: beam-x-reverse 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-beam-x {
+  animation: pixel-beam-x 9s linear infinite;
   will-change: transform, opacity;
 }
 
 .animate-beam-y {
-  animation: beam-y 13s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pixel-beam-y 11s linear infinite;
   will-change: transform, opacity;
 }
 
 .animate-orbit-slow {
-  animation: orbit-spin 58s linear infinite;
+  animation: orbit-spin 48s steps(24) infinite;
   will-change: transform;
 }
 
 .animate-orbit-reverse {
-  animation: orbit-spin-reverse 42s linear infinite;
+  animation: orbit-spin-reverse 36s steps(24) infinite;
   will-change: transform;
 }
 
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-
-.animate-scan-sweep {
-  animation: scan-sweep 16s linear infinite;
-  will-change: transform, opacity;
-}
-
-.animate-grain {
-  animation: grain-shift 0.45s steps(2) infinite;
-}
-
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.bg-light-editorial {
-  background-image:
-    radial-gradient(rgba(0, 0, 0, 0.085) 1px, transparent 1px),
-    linear-gradient(
-      120deg,
-      rgba(232, 255, 0, 0.08) 0%,
-      rgba(255, 255, 255, 0) 35%,
-      rgba(255, 46, 46, 0.05) 70%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  background-size: 28px 28px, 240% 240%;
-  animation: light-sheen 20s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-aurora-a,
-  .animate-aurora-b,
-  .animate-aurora-c,
+  .animate-pixel-bob,
+  .animate-pixel-blink,
+  .animate-scan-sweep,
   .animate-beam-x,
-  .animate-beam-x-reverse,
   .animate-beam-y,
   .animate-orbit-slow,
-  .animate-orbit-reverse,
-  .animate-float-slow,
-  .animate-scan-sweep,
-  .animate-grain,
-  .bg-light-editorial {
+  .animate-orbit-reverse {
     animation: none !important;
   }
 }

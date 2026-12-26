@@ -34,8 +34,8 @@ export default function LinksPage() {
 
         <MotionReveal delay={0.14}>
           <div>
-            <h2 className="mb-4 font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
-              Social Profiles
+            <h2 className="font-pixel mb-4 text-[11px] tracking-[0.22em] text-[var(--color-accent-cyan)] uppercase">
+              SOCIAL PROFILES //
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {siteConfig.socials.map((social) => (
@@ -44,17 +44,17 @@ export default function LinksPage() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.05]"
+                  className="pixel-panel pixel-panel-hover group flex items-center justify-between p-5"
                 >
                   <div>
-                    <p className="text-lg font-medium text-white">
+                    <p className="font-[family-name:var(--font-big-shoulders)] text-xl font-bold text-white uppercase group-hover:text-[var(--color-accent-lime)]">
                       {social.label}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-white/45">
+                    <p className="mt-1 font-mono text-xs text-white/50">
                       {social.handle}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  <ArrowUpRight className="h-5 w-5 text-[var(--color-accent-lime)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
             </div>

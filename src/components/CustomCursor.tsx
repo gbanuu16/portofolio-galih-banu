@@ -12,8 +12,8 @@ export function CustomCursor() {
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
 
-  const ringX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 });
-  const ringY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 });
+  const boxX = useSpring(rawX, { stiffness: 320, damping: 28, mass: 0.4 });
+  const boxY = useSpring(rawY, { stiffness: 320, damping: 28, mass: 0.4 });
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -38,7 +38,9 @@ export function CustomCursor() {
       }
 
       setLabel(null);
-      const interactive = target?.closest("a, button, input, textarea, [role='button']");
+      const interactive = target?.closest(
+        "a, button, input, textarea, [role='button']"
+      );
       setHovering(Boolean(interactive));
     };
 
@@ -56,35 +58,35 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Trailing magnetic ring / action pill */}
+      {/* Crisp square Dark Pixel reticle / action badge */}
       <motion.div
         aria-hidden="true"
         style={{
-          x: ringX,
-          y: ringY,
+          x: boxX,
+          y: boxY,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
           opacity: visible ? 1 : 0,
-          width: label ? 76 : hovering ? 46 : 30,
-          height: label ? 32 : hovering ? 46 : 30,
+          width: label ? 82 : hovering ? 38 : 24,
+          height: label ? 28 : hovering ? 38 : 24,
         }}
-        transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className={`print:hidden pointer-events-none fixed top-0 left-0 z-[95] flex items-center justify-center rounded-full ${
+        transition={{ type: "spring", stiffness: 380, damping: 28 }}
+        className={`print:hidden pointer-events-none fixed top-0 left-0 z-[95] flex items-center justify-center ${
           label
-            ? "bg-[var(--color-accent-lime)] text-black shadow-lg"
-            : "border border-white/60 mix-blend-difference"
+            ? "border-2 border-black bg-[var(--color-accent-lime)] text-black shadow-[3px_3px_0_#ff2e4c]"
+            : "border-2 border-[var(--color-accent-lime)]/80 bg-[var(--color-accent-lime)]/[0.06]"
         }`}
       >
         {label && (
-          <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
-            {label}
+          <span className="font-pixel text-[10px] font-bold tracking-[0.14em] uppercase">
+            [{label}]
           </span>
         )}
       </motion.div>
 
-      {/* Crisp center dot */}
+      {/* Square 4px pixel center dot */}
       {!label && (
         <motion.div
           aria-hidden="true"
@@ -96,10 +98,10 @@ export function CustomCursor() {
           }}
           animate={{
             opacity: visible ? 1 : 0,
-            scale: hovering ? 0.4 : 1,
+            scale: hovering ? 0.5 : 1,
           }}
-          transition={{ duration: 0.15 }}
-          className="print:hidden pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-[var(--color-accent-lime)]"
+          transition={{ duration: 0.12 }}
+          className="print:hidden pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 bg-[var(--color-accent-lime)]"
         />
       )}
     </>

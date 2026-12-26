@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Big_Shoulders,
   Cedarville_Cursive,
   Geist,
   Geist_Mono,
+  Pixelify_Sans,
+  Silkscreen,
 } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -27,9 +28,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const bigShoulders = Big_Shoulders({
+const pixelDisplay = Pixelify_Sans({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  adjustFontFallback: false,
+});
+
+const pixelHud = Silkscreen({
+  variable: "--font-pixel",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   adjustFontFallback: false,
 });
 
@@ -45,7 +54,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#07070b",
   colorScheme: "dark",
 };
 
@@ -70,6 +79,7 @@ export const metadata: Metadata = {
     "Graphic Designer",
     "Motion Graphics",
     "AI-Native Video Editor",
+    "Dark Pixel Portfolio",
     "Next.js Portfolio",
   ],
   openGraph: {
@@ -120,9 +130,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bigShoulders.variable} ${cedarville.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pixelDisplay.variable} ${pixelHud.variable} ${cedarville.variable}`}
     >
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[var(--color-accent-lime)] selection:text-black">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

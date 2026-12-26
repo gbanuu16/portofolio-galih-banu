@@ -3,35 +3,29 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { PixelAvatarSprite } from "@/components/pixel/PixelSprites";
 import { useLenis } from "./SmoothScroll";
 
-const PRELOADER_SESSION_KEY = "gb_preloader_seen_v1";
+const PRELOADER_SESSION_KEY = "gb_preloader_pixel_v2";
 
 const GREETINGS = [
-  "Halo",
-  "Hello",
-  "Bonjour",
-  "Ciao",
-  "Hola",
+  "HALO",
+  "HELLO",
+  "BONJOUR",
+  "CIAO",
+  "HOLA",
   "こんにちは",
   "안녕하세요",
-  "Hallo",
-  "Olá",
-  "مرحبا",
-  "Selamat Datang",
+  "SELAMAT DATANG",
 ];
 
 export function Preloader() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [index, setIndex] = useState(0);
-  const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const lenisRef = useLenis();
 
   useEffect(() => {
-    setDimension({ width: window.innerWidth, height: window.innerHeight });
-
-    // Only play the greeting intro on Home, once per browser session
     if (pathname !== "/") return;
     try {
       if (sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1") return;
@@ -63,16 +57,16 @@ export function Preloader() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReducedMotion) {
-      const quickTimer = setTimeout(() => setVisible(false), 300);
+      const quickTimer = setTimeout(() => setVisible(false), 260);
       return () => clearTimeout(quickTimer);
     }
 
     if (index >= GREETINGS.length - 1) {
-      const doneTimer = setTimeout(() => setVisible(false), 550);
+      const doneTimer = setTimeout(() => setVisible(false), 480);
       return () => clearTimeout(doneTimer);
     }
 
-    const delay = index === 0 ? 750 : 145;
+    const delay = index === 0 ? 550 : 140;
     const timer = setTimeout(() => {
       setIndex((prev) => prev + 1);
     }, delay);
@@ -80,8 +74,7 @@ export function Preloader() {
     return () => clearTimeout(timer);
   }, [index, visible]);
 
-  const initialPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height} Q${dimension.width / 2} ${dimension.height + 260} 0 ${dimension.height} L0 0`;
-  const targetPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height} Q${dimension.width / 2} ${dimension.height} 0 ${dimension.height} L0 0`;
+  const progressBlocks = Math.round(((index + 1) / GREETINGS.length) * 12);
 
   return (
     <AnimatePresence mode="wait">
@@ -91,58 +84,55 @@ export function Preloader() {
           initial={{ y: 0 }}
           exit={{
             y: "-100dvh",
-            transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.1 },
+            transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex h-[100dvh] items-center justify-center bg-[#0a0a0a]"
+          className="bg-pixel-grid fixed inset-0 z-[100] flex h-[100dvh] flex-col items-center justify-center bg-[#07070b] px-6"
         >
-          {/* Multilingual greeting text */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.25 } }}
-            transition={{ duration: 0.45 }}
-            className="relative z-10 flex items-center gap-3.5 px-6 text-white"
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-accent)] shadow-[0_0_16px_rgba(255,46,46,0.8)]" />
-            <span className="font-sans text-3xl font-light tracking-tight sm:text-5xl md:text-6xl">
-              {GREETINGS[index]}
-            </span>
-          </motion.div>
+          <div className="pixel-scanlines pointer-events-none absolute inset-0 opacity-45" />
 
-          {/* Subtle progress counter & skip button */}
-          <div className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 flex items-center gap-4 sm:right-10 sm:bottom-8">
-            <span className="font-mono text-[11px] tracking-[0.25em] text-white/35 tabular-nums">
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(GREETINGS.length).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={() => setVisible(false)}
-              className="cursor-pointer rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 font-mono text-[10px] tracking-widest text-white/50 uppercase transition-colors hover:border-white/35 hover:text-white"
-            >
-              Skip
-            </button>
+          <div className="pixel-panel relative z-10 w-full max-w-md border-[var(--color-accent-lime)]/60 p-6 sm:p-8">
+            <div className="mb-5 flex items-center justify-between border-b-2 border-white/15 pb-3 font-pixel text-[10px] tracking-widest text-white/60 uppercase">
+              <span>GBANU.OS // BOOT</span>
+              <span className="text-[var(--color-accent-lime)]">
+                {String(index + 1).padStart(2, "0")}/
+                {String(GREETINGS.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-4 py-3">
+              <PixelAvatarSprite size={44} className="shrink-0" />
+              <div className="min-w-0">
+                <p className="font-pixel text-[10px] text-[var(--color-accent-cyan)] uppercase">
+                  LOADING PIXEL REALM...
+                </p>
+                <p className="mt-1 truncate font-[family-name:var(--font-big-shoulders)] text-3xl font-bold text-[var(--color-accent-lime)] sm:text-4xl">
+                  {GREETINGS[index]}
+                </p>
+              </div>
+            </div>
+
+            {/* Segmented 12-block retro loading bar */}
+            <div className="mt-5 grid grid-cols-12 gap-1 border-2 border-white/15 bg-[#07070b] p-1">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-3 w-full ${
+                    i < progressBlocks
+                      ? "bg-[var(--color-accent-lime)]"
+                      : "bg-white/[0.06]"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
 
-          {/* Curved bottom curtain SVG */}
-          {dimension.width > 0 && (
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 h-[calc(100%+260px)] w-full fill-[#0a0a0a]"
-            >
-              <motion.path
-                initial={{ d: initialPath }}
-                exit={{
-                  d: targetPath,
-                  transition: {
-                    duration: 0.75,
-                    ease: [0.76, 0, 0.24, 1],
-                    delay: 0.1,
-                  },
-                }}
-              />
-            </svg>
-          )}
+          <button
+            type="button"
+            onClick={() => setVisible(false)}
+            className="pixel-btn fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 cursor-pointer px-3.5 py-1.5 font-pixel text-[10px] tracking-widest text-white/75 uppercase sm:right-10 sm:bottom-8"
+          >
+            SKIP &gt;&gt;
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

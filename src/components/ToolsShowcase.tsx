@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { PixelWindowBar } from "@/components/pixel/PixelSprites";
 import { SpotlightCard } from "./SpotlightCard";
 
 interface ToolItem {
@@ -158,10 +159,10 @@ export function ToolsShowcase() {
               key={category}
               type="button"
               onClick={() => setActive(category)}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-all duration-300 ${
+              className={`cursor-pointer border-2 px-4 py-2 font-pixel text-[11px] tracking-wider uppercase transition-all duration-100 ${
                 isSelected
-                  ? "border-white bg-white text-black"
-                  : "border-white/12 bg-white/[0.03] text-white/60 hover:border-white/30 hover:text-white"
+                  ? "border-[var(--color-accent-lime)] bg-[var(--color-accent-lime)] font-bold text-black shadow-[4px_4px_0_#ff2e4c]"
+                  : "border-white/15 bg-[#0d0f18] text-white/70 shadow-[3px_3px_0_#000] hover:border-[var(--color-accent-lime)] hover:text-white"
               }`}
             >
               {category}
@@ -175,36 +176,35 @@ export function ToolsShowcase() {
           visibleGroups.length === 1 ? "md:grid-cols-1" : "md:grid-cols-2"
         }`}
       >
-        {visibleGroups.map((group) => (
+        {visibleGroups.map((group, idx) => (
           <motion.section
             key={group.category}
             layout
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.3 }}
           >
-            <SpotlightCard className="h-full rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
-              <h2
-                style={{ letterSpacing: "var(--tracking-eyebrow)" }}
-                className="mb-6 font-mono text-xs text-[var(--color-accent-lime)] uppercase"
-              >
-                {group.category}
-              </h2>
-              <ul className="space-y-4">
+            <SpotlightCard className="pixel-panel h-full overflow-hidden">
+              <PixelWindowBar
+                title={`LOADOUT_0${idx + 1} // ${group.category}`}
+                tag={`${group.items.length} TOOLS`}
+                accent={idx % 2 === 0 ? "lime" : "cyan"}
+              />
+              <ul className="space-y-4 p-6 sm:p-7">
                 {group.items.map((tool) => (
                   <li
                     key={tool.name}
-                    className="flex flex-col items-start justify-between gap-2 border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0 sm:flex-row sm:gap-4"
+                    className="flex flex-col items-start justify-between gap-2 border-b-2 border-white/[0.08] pb-4 last:border-b-0 last:pb-0 sm:flex-row sm:gap-4"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white sm:text-base">
+                      <p className="text-sm font-semibold text-white sm:text-base">
                         {tool.name}
                       </p>
-                      <p className="mt-0.5 text-xs font-light text-white/55 sm:text-sm">
+                      <p className="mt-0.5 text-xs text-white/60 sm:text-sm">
                         {tool.note}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/55 uppercase">
+                    <span className="font-pixel shrink-0 border border-white/20 bg-[#07070b] px-2.5 py-0.5 text-[9px] text-[var(--color-accent-cyan)] uppercase">
                       {tool.tag}
                     </span>
                   </li>

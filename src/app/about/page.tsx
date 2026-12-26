@@ -69,7 +69,7 @@ export default function AboutPage() {
               {siteConfig.disciplines.map((d) => (
                 <span
                   key={d}
-                  className="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-white/75"
+                  className="font-pixel border-2 border-white/15 bg-[#0d0f18] px-3 py-1.5 text-[10px] text-[var(--color-accent-cyan)] uppercase shadow-[3px_3px_0_#000]"
                 >
                   {d}
                 </span>
@@ -88,27 +88,27 @@ export default function AboutPage() {
         </div>
 
         <MotionReveal delay={0.1}>
-          <div className="border-t border-white/[0.08] pt-12">
-            <h2 className="mb-8 font-mono text-xs tracking-[0.35em] text-white/40 uppercase">
-              Experience &amp; Education Journey
+          <div className="border-t-2 border-white/12 pt-12">
+            <h2 className="font-pixel mb-8 text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
+              QUEST LOG // EXPERIENCE &amp; EDUCATION
             </h2>
-            <div className="space-y-6">
+            <div className="space-y-4">
               {timeline.map((item) => (
                 <div
                   key={item.period}
-                  className="grid grid-cols-1 gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 md:grid-cols-12"
+                  className="pixel-panel pixel-panel-hover grid grid-cols-1 gap-3 p-6 md:grid-cols-12"
                 >
-                  <div className="font-mono text-xs text-white/45 md:col-span-3">
+                  <div className="font-mono text-xs text-[var(--color-accent-cyan)] md:col-span-3">
                     {item.period}
                   </div>
                   <div className="space-y-2 md:col-span-9">
-                    <h3 className="text-lg font-medium text-white">
+                    <h3 className="font-[family-name:var(--font-big-shoulders)] text-xl font-bold text-white uppercase">
                       {item.role}
                     </h3>
-                    <p className="font-mono text-xs text-white/50">
+                    <p className="font-mono text-xs text-white/55">
                       {item.org}
                     </p>
-                    <p className="text-sm leading-relaxed font-light text-white/65">
+                    <p className="text-sm leading-relaxed text-white/70">
                       {item.summary}
                     </p>
                   </div>
@@ -119,17 +119,17 @@ export default function AboutPage() {
         </MotionReveal>
 
         <MotionReveal delay={0.15}>
-          <div className="flex flex-wrap gap-4 border-t border-white/[0.08] pt-10">
+          <div className="flex flex-wrap gap-3 border-t-2 border-white/12 pt-10">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black"
+              className="pixel-btn-lime gap-2 px-5 py-3 font-pixel text-[11px] font-bold uppercase"
             >
               <span>See Projects</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/resume"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-light text-white/80 hover:border-white/35 hover:text-white"
+              className="pixel-btn gap-2 px-5 py-3 font-pixel text-[11px] uppercase"
             >
               <span>View Resume</span>
             </Link>
@@ -137,7 +137,7 @@ export default function AboutPage() {
               href={siteConfig.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-lime)]/40 bg-[var(--color-accent-lime)]/10 px-6 py-3 text-sm font-medium text-[var(--color-accent-lime)] transition-colors hover:bg-[var(--color-accent-lime)] hover:text-black"
+              className="pixel-btn gap-2 px-5 py-3 font-pixel text-[11px] text-[var(--color-accent-lime)] uppercase"
             >
               <span>Open ATS CV</span>
               <ArrowUpRight className="h-4 w-4" />

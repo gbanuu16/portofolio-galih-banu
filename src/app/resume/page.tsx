@@ -171,7 +171,7 @@ export default function ResumePage() {
                 href={siteConfig.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-lime)] px-5 py-2.5 font-mono text-xs font-semibold text-black transition-transform hover:scale-[1.02]"
+                className="pixel-btn-lime gap-2 px-5 py-2.5 font-pixel text-[11px] font-bold uppercase"
               >
                 <span>Open ATS CV</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -179,9 +179,9 @@ export default function ResumePage() {
               <a
                 href={siteConfig.cvUrl}
                 download="CV_Galih_Banu_2026.html"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-white transition-colors hover:border-white/35 hover:bg-white/10"
+                className="pixel-btn gap-2 px-4 py-2.5 font-pixel text-[11px] uppercase"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-3.5 w-3.5 text-[var(--color-accent-lime)]" />
                 <span>Download CV</span>
               </a>
               <PrintResumeButton />
@@ -218,8 +218,8 @@ export default function ResumePage() {
 
         {/* Professional Summary */}
         <MotionReveal delay={0.05}>
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
-            <h2 className="mb-4 font-mono text-xs tracking-[0.3em] text-[var(--color-accent-lime)] uppercase">
+          <section className="pixel-panel p-6 sm:p-8">
+            <h2 className="font-pixel mb-4 text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
               Professional Summary
             </h2>
             <p className="text-sm leading-relaxed font-light text-white/75 sm:text-base">
@@ -239,8 +239,8 @@ export default function ResumePage() {
 
         {/* Work Experience */}
         <MotionReveal delay={0.08}>
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
-            <h2 className="mb-6 font-mono text-xs tracking-[0.3em] text-[var(--color-accent-lime)] uppercase">
+          <section className="pixel-panel p-6 sm:p-8">
+            <h2 className="font-pixel mb-6 text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
               Work Experience
             </h2>
             <div className="space-y-8">
@@ -299,10 +299,10 @@ export default function ResumePage() {
 
         {/* Education */}
         <MotionReveal delay={0.1}>
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+          <section className="pixel-panel p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-2.5">
               <GraduationCap className="h-4 w-4 text-[var(--color-accent-lime)]" />
-              <h2 className="font-mono text-xs tracking-[0.3em] text-[var(--color-accent-lime)] uppercase">
+              <h2 className="font-pixel text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
                 Education
               </h2>
             </div>
@@ -334,8 +334,8 @@ export default function ResumePage() {
 
         {/* Technical Skills */}
         <MotionReveal delay={0.12}>
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
-            <h2 className="mb-6 font-mono text-xs tracking-[0.3em] text-[var(--color-accent-lime)] uppercase">
+          <section className="pixel-panel p-6 sm:p-8">
+            <h2 className="font-pixel mb-6 text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
               Technical Skills
             </h2>
             <div className="space-y-6">
@@ -348,7 +348,7 @@ export default function ResumePage() {
                     {row.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1 font-mono text-xs text-white/75"
+                        className="border border-white/15 bg-[#07070b] px-3 py-1 font-mono text-xs text-[var(--color-accent-cyan)]/90"
                       >
                         {skill}
                       </span>
@@ -362,10 +362,10 @@ export default function ResumePage() {
 
         {/* Certifications & Languages */}
         <MotionReveal delay={0.14}>
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+          <section className="pixel-panel p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-2.5">
               <Award className="h-4 w-4 text-[var(--color-accent-lime)]" />
-              <h2 className="font-mono text-xs tracking-[0.3em] text-[var(--color-accent-lime)] uppercase">
+              <h2 className="font-pixel text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
                 Certifications &amp; Languages
               </h2>
             </div>

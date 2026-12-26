@@ -135,35 +135,33 @@ export function ShowreelModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/85 backdrop-blur-md"
+            className="absolute inset-0 bg-black/85 backdrop-blur-[3px]"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-            className="relative z-10 max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#0a0a0a] shadow-2xl"
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+            className="pixel-panel relative z-10 max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain border-[var(--color-accent-lime)]/60 shadow-[8px_8px_0_#000000]"
           >
-            {/* Modal header */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
-              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[var(--color-accent)]" />
-                <span className="truncate font-mono text-[11px] tracking-[0.18em] text-white/80 uppercase sm:text-xs sm:tracking-[0.22em]">
-                  Video &amp; 3D Motion Showreel — @gbanu16 &amp; @ai-zaman-now
+            {/* Dark Pixel Window Header */}
+            <div className="flex items-center justify-between gap-3 border-b-2 border-white/15 bg-[#151828] px-4 py-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="animate-pixel-blink h-2.5 w-2.5 shrink-0 bg-[var(--color-accent)]" />
+                <span className="font-pixel truncate text-[10px] tracking-[0.16em] text-white/85 uppercase sm:text-xs">
+                  SHOWREEL_PLAYER.EXE — @GBANU16 &amp; @AI-ZAMAN-NOW
                 </span>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close showreel"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/70 transition-colors hover:border-white/35 hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close showreel"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border-2 border-[var(--color-accent)] bg-[var(--color-accent)] text-white shadow-[2px_2px_0_#000] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
             {/* Real 16:9 YouTube Player */}
@@ -179,12 +177,12 @@ export function ShowreelModal() {
             </div>
 
             {/* Active video info & quick actions */}
-            <div className="flex flex-col justify-between gap-3 border-t border-white/10 bg-[#0b0b0b] px-4 py-3.5 sm:flex-row sm:items-center sm:px-6">
+            <div className="flex flex-col justify-between gap-3 border-t-2 border-white/12 bg-[#0d0f18] px-4 py-4 sm:flex-row sm:items-center sm:px-6">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white sm:text-base">
                   {activeVideo.title}
                 </p>
-                <p className="mt-0.5 text-xs font-light text-white/55">
+                <p className="mt-0.5 text-xs text-white/60">
                   {activeVideo.summary}
                 </p>
               </div>
@@ -192,7 +190,7 @@ export function ShowreelModal() {
                 <Link
                   href={activeVideo.caseStudyHref}
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-lime)] px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-black uppercase transition-transform hover:scale-[1.02]"
+                  className="pixel-btn-lime gap-1.5 px-3.5 py-2 font-pixel text-[10px] font-bold tracking-wider uppercase"
                 >
                   <span>Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -200,8 +198,8 @@ export function ShowreelModal() {
               </div>
             </div>
 
-            {/* 6-episode selector bar (symmetric 2x3 grid) */}
-            <div className="grid grid-cols-1 gap-2 border-t border-white/10 bg-[#070707] p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {/* 6-episode cartridge selector bar */}
+            <div className="grid grid-cols-1 gap-2 border-t-2 border-white/12 bg-[#07070b] p-4 sm:grid-cols-2 lg:grid-cols-3">
               {SHOWREEL_VIDEOS.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -209,19 +207,25 @@ export function ShowreelModal() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`cursor-pointer rounded-xl border p-3 text-left transition-all ${
+                    className={`cursor-pointer border-2 p-3 text-left transition-all ${
                       isActive
-                        ? "border-[var(--color-accent-lime)]/70 bg-white/[0.08] text-white"
-                        : "border-white/[0.06] bg-white/[0.02] text-white/55 hover:border-white/20 hover:text-white/85"
+                        ? "border-[var(--color-accent-lime)] bg-[#14182a] text-white shadow-[3px_3px_0_#e8ff00]"
+                        : "border-white/12 bg-[#0d0f18] text-white/60 hover:border-white/35 hover:text-white"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider uppercase opacity-75">
-                      <span>{item.code}</span>
+                    <div className="flex items-center justify-between gap-2 font-pixel text-[9px] tracking-wider uppercase opacity-80">
+                      <span
+                        className={
+                          isActive ? "text-[var(--color-accent-lime)]" : ""
+                        }
+                      >
+                        {item.code}
+                      </span>
                       {isActive && (
                         <Play className="h-3 w-3 fill-current text-[var(--color-accent-lime)]" />
                       )}
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs leading-snug font-medium">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-snug font-medium">
                       {item.title}
                     </p>
                   </button>

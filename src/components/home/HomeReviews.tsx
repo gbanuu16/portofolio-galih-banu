@@ -1,7 +1,12 @@
 import { MotionReveal } from "@/components/MotionReveal";
+import {
+  PixelDitherDivider,
+  PixelIcon,
+} from "@/components/pixel/PixelSprites";
 
 interface HighlightItem {
   code: string;
+  icon: "ai" | "3d" | "code" | "edu" | "ux" | "design";
   badge: string;
   title: string;
   org: string;
@@ -11,6 +16,7 @@ interface HighlightItem {
 const highlightsRow1: HighlightItem[] = [
   {
     code: "AI",
+    icon: "ai",
     badge: "Production Pipeline",
     title: "Script → 1080p Automation",
     org: "Programmer Zaman Now · Full-time",
@@ -19,6 +25,7 @@ const highlightsRow1: HighlightItem[] = [
   },
   {
     code: "3D",
+    icon: "3d",
     badge: "Motion & WebGL",
     title: "Algorithms & 3D Voxel Shorts",
     org: "Programmer Zaman Now · YT / Reels / TikTok",
@@ -27,6 +34,7 @@ const highlightsRow1: HighlightItem[] = [
   },
   {
     code: "FS",
+    icon: "code",
     badge: "Full-Stack Thesis",
     title: "Sahabat Anak Indonesia",
     org: "SvelteKit 5 · Bun/Elysia · MySQL · Drizzle",
@@ -38,6 +46,7 @@ const highlightsRow1: HighlightItem[] = [
 const highlightsRow2: HighlightItem[] = [
   {
     code: "S1",
+    icon: "edu",
     badge: "Education & Leadership",
     title: "S1 Sistem Informasi · IPK 3.47",
     org: "Universitas Subang · Graduated May 2026",
@@ -46,6 +55,7 @@ const highlightsRow2: HighlightItem[] = [
   },
   {
     code: "UX",
+    icon: "ux",
     badge: "Certification · 2024",
     title: "UI/UX Designer Certified",
     org: "Alison · March 2024",
@@ -54,6 +64,7 @@ const highlightsRow2: HighlightItem[] = [
   },
   {
     code: "GD",
+    icon: "design",
     badge: "Certification & Brand",
     title: "Graphic Design & Cross-Unit Ops",
     org: "PT. Dighouse Nusantara (2025) & Glamstitch",
@@ -64,20 +75,24 @@ const highlightsRow2: HighlightItem[] = [
 
 function HighlightCard({ item }: { item: HighlightItem }) {
   return (
-    <article className="flex w-[272px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-4 transition-colors hover:border-[var(--color-accent-lime)]/35 sm:w-[360px] sm:p-6 md:w-[400px]">
+    <article className="pixel-panel flex w-[280px] shrink-0 flex-col justify-between p-4 transition-colors hover:border-[var(--color-accent-lime)] sm:w-[368px] sm:p-6 md:w-[410px]">
       <div>
-        {/* Top row: code circle + clean badge pill */}
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-[var(--color-accent-lime)]">
-            {item.code}
+        {/* Top row: pixel sprite box + achievement badge */}
+        <div className="mb-4 flex items-center justify-between gap-3 border-b-2 border-white/10 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[var(--color-accent-lime)]/60 bg-[#07070b]">
+              <PixelIcon kind={item.icon} size={22} />
+            </div>
+            <span className="font-pixel text-[11px] font-bold text-[var(--color-accent-lime)]">
+              [{item.code}]
+            </span>
           </div>
-          <span className="truncate rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-wider text-white/60 uppercase">
+          <span className="font-pixel truncate border border-white/15 bg-[#07070b] px-2.5 py-1 text-[9px] tracking-wider text-[var(--color-accent-cyan)] uppercase">
             {item.badge}
           </span>
         </div>
 
-        {/* Title & org cleanly stacked with zero horizontal crowding */}
-        <h3 className="text-base font-semibold tracking-tight text-white">
+        <h3 className="font-[family-name:var(--font-big-shoulders)] text-xl font-bold tracking-tight text-white uppercase sm:text-2xl">
           {item.title}
         </h3>
         <p className="mt-1 font-mono text-[10px] tracking-wider text-white/45 uppercase">
@@ -85,7 +100,7 @@ function HighlightCard({ item }: { item: HighlightItem }) {
         </p>
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed font-light text-white/75">
+      <p className="mt-4 text-sm leading-relaxed text-white/75">
         {item.summary}
       </p>
     </article>
@@ -94,28 +109,36 @@ function HighlightCard({ item }: { item: HighlightItem }) {
 
 export function HomeReviews() {
   return (
-    <section className="relative overflow-hidden bg-black/50 py-16 text-white sm:py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
+    <section className="relative overflow-hidden bg-[#07070b]/90 text-white">
+      <PixelDitherDivider accent="#e8ff00" />
+
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-24 md:px-8 md:pt-28 lg:px-12">
         <MotionReveal>
           <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-14 sm:flex-row sm:items-end">
-            <h2
-              style={{ letterSpacing: "var(--tracking-heading)" }}
-              className="font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-extrabold text-white uppercase sm:text-7xl md:text-8xl"
-            >
-              Impact &amp; credentials
-              <span className="text-[var(--color-accent)]">.</span>
-            </h2>
-            <p className="font-mono text-xs tracking-[0.25em] text-white/45 uppercase">
-              Verified Track Record · 2024 — 2026
+            <div>
+              <p className="font-pixel mb-3 flex items-center gap-2 text-[11px] tracking-[0.22em] text-[var(--color-accent-lime)] uppercase">
+                <PixelIcon kind="trophy" size={14} />
+                <span>ACHIEVEMENTS UNLOCKED</span>
+              </p>
+              <h2
+                style={{ letterSpacing: "var(--tracking-heading)" }}
+                className="pixel-text-shadow-sm font-[family-name:var(--font-big-shoulders)] text-5xl leading-[0.88] font-bold text-white uppercase sm:text-6xl md:text-7xl"
+              >
+                Impact &amp; credentials
+                <span className="text-[var(--color-accent)]">.</span>
+              </h2>
+            </div>
+            <p className="font-pixel text-[10px] tracking-[0.2em] text-white/45 uppercase">
+              VERIFIED TRACK RECORD · 2024 — 2026
             </p>
           </div>
         </MotionReveal>
       </div>
 
-      {/* Dual-direction smooth infinite highlights & credentials marquee */}
-      <div className="relative space-y-5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-black to-transparent sm:w-20 md:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-black to-transparent sm:w-20 md:w-28" />
+      {/* Dual-direction infinite Dark Pixel achievement marquee */}
+      <div className="relative space-y-5 pb-16 sm:pb-24 md:pb-28">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#07070b] to-transparent sm:w-20 md:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#07070b] to-transparent sm:w-20 md:w-28" />
 
         <div className="overflow-hidden">
           <div className="animate-marquee flex w-max gap-5">

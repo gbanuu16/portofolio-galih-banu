@@ -14,11 +14,8 @@ export default function ProjectsPage() {
       {/* Editorial header */}
       <div className="relative px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 md:px-8 md:pt-36 md:pb-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <p
-            style={{ letterSpacing: "var(--tracking-eyebrow)" }}
-            className="mb-6 font-mono text-xs font-light text-white/40 uppercase"
-          >
-            Selected Works
+          <p className="font-pixel mb-5 text-[11px] tracking-[0.22em] text-[var(--color-accent-cyan)] uppercase">
+            ARCHIVE // SELECTED WORKS
           </p>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -27,12 +24,12 @@ export default function ProjectsPage() {
                   letterSpacing: "var(--tracking-display)",
                   lineHeight: "var(--leading-display)",
                 }}
-                className="max-w-5xl font-[family-name:var(--font-big-shoulders)] text-5xl font-extrabold text-white uppercase sm:text-7xl md:text-8xl lg:text-9xl"
+                className="pixel-text-shadow-sm max-w-5xl font-[family-name:var(--font-big-shoulders)] text-5xl font-bold text-white uppercase sm:text-7xl md:text-8xl"
               >
                 Projects
                 <span className="text-[var(--color-accent)]">.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-[1.618] font-light text-white/60 sm:text-xl">
+              <p className="mt-6 max-w-2xl text-base leading-[1.65] text-white/65 sm:text-lg">
                 A curated showcase by {siteConfig.name} spanning software
                 engineering, visual identity, kinetic motion graphics, and
                 AI-native video production.
@@ -44,7 +41,7 @@ export default function ProjectsPage() {
                 href="https://www.behance.net/gbanu16"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-lime)]/45 bg-[var(--color-accent-lime)]/10 px-5 py-2.5 font-mono text-xs tracking-wider text-[var(--color-accent-lime)] uppercase transition-all hover:bg-[var(--color-accent-lime)] hover:text-black"
+                className="pixel-btn-lime group gap-2 px-5 py-2.5 font-pixel text-[11px] font-bold tracking-wider uppercase"
               >
                 <span>Behance Gallery</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

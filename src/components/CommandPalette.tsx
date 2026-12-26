@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
+import { PixelWindowBar } from "@/components/pixel/PixelSprites";
 import { useLenis } from "./SmoothScroll";
 
 const pageItems = [
@@ -108,33 +109,35 @@ export function CommandPalette() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
-        <Dialog.Content className="fixed top-[10%] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-white/12 bg-[#0a0a0a] shadow-2xl outline-none sm:top-[20%] sm:w-[calc(100%-2rem)]">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px]" />
+        <Dialog.Content className="pixel-panel fixed top-[10%] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 overflow-hidden border-[var(--color-accent-lime)]/60 shadow-[8px_8px_0_#000000] outline-none sm:top-[18%] sm:w-[calc(100%-2rem)]">
           <Dialog.Title className="sr-only">Command Palette</Dialog.Title>
           <Dialog.Description className="sr-only">
             Search pages, projects, and social links quickly.
           </Dialog.Description>
 
+          <PixelWindowBar title="CMD_PALETTE.EXE" tag="⌘K" accent="lime" />
+
           <Command className="flex flex-col text-white">
-            <div className="flex items-center gap-3 border-b border-white/10 px-4">
-              <Search className="h-4 w-4 shrink-0 text-white/40" />
+            <div className="flex items-center gap-3 border-b-2 border-white/12 bg-[#07070b] px-4">
+              <Search className="h-4 w-4 shrink-0 text-[var(--color-accent-lime)]" />
               <Command.Input
-                placeholder="Where do you want to go?"
-                className="h-13 w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none sm:text-sm"
+                placeholder="Type a command or destination..."
+                className="h-12 w-full bg-transparent font-mono text-sm text-white placeholder:text-white/40 focus:outline-none"
               />
-              <kbd className="rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-white/45">
+              <kbd className="font-pixel border border-white/25 bg-[#141726] px-2 py-0.5 text-[10px] text-white/70">
                 ESC
               </kbd>
             </div>
 
             <Command.List className="max-h-[55dvh] overflow-y-auto overscroll-contain p-2 sm:max-h-[360px]">
-              <Command.Empty className="py-8 text-center text-sm text-white/40">
-                No results found.
+              <Command.Empty className="font-pixel py-8 text-center text-xs text-white/45 uppercase">
+                NO RESULTS FOUND.
               </Command.Empty>
 
               <Command.Group
                 heading="Pages"
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-white/40 [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-[var(--color-accent-cyan)] [&_[cmdk-group-heading]]:uppercase"
               >
                 {pageItems.map((item) => {
                   const Icon = item.icon;
@@ -144,9 +147,9 @@ export function CommandPalette() {
                       value={item.label}
                       keywords={item.keywords}
                       onSelect={() => navigate(item.path)}
-                      className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/75 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+                      className="flex cursor-pointer items-center gap-3 border border-transparent px-3 py-2 font-mono text-sm text-white/75 transition-colors data-[selected=true]:border-[var(--color-accent-lime)]/60 data-[selected=true]:bg-[var(--color-accent-lime)]/12 data-[selected=true]:text-[var(--color-accent-lime)]"
                     >
-                      <Icon className="h-4 w-4 text-white/50" />
+                      <Icon className="h-4 w-4 opacity-70" />
                       <span>{item.label}</span>
                     </Command.Item>
                   );
@@ -158,7 +161,7 @@ export function CommandPalette() {
                     setOpen(false);
                     document.dispatchEvent(new CustomEvent("open-showreel"));
                   }}
-                  className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[var(--color-accent-lime)] transition-colors data-[selected=true]:bg-white/10"
+                  className="flex cursor-pointer items-center gap-3 border border-transparent px-3 py-2 font-mono text-sm text-[var(--color-accent-lime)] transition-colors data-[selected=true]:border-[var(--color-accent-lime)] data-[selected=true]:bg-[var(--color-accent-lime)] data-[selected=true]:text-black"
                 >
                   <Play className="h-4 w-4 fill-current" />
                   <span>Watch Showreel (2026)</span>
@@ -167,21 +170,21 @@ export function CommandPalette() {
                   value="Open ATS CV 2026"
                   keywords={["cv", "resume", "pdf", "download", "curriculum vitae"]}
                   onSelect={() => navigate(siteConfig.cvUrl, true)}
-                  className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/80 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+                  className="flex cursor-pointer items-center justify-between border border-transparent px-3 py-2 font-mono text-sm text-white/80 transition-colors data-[selected=true]:border-[var(--color-accent-lime)]/60 data-[selected=true]:bg-[var(--color-accent-lime)]/12 data-[selected=true]:text-[var(--color-accent-lime)]"
                 >
                   <div className="flex items-center gap-3">
                     <FileText className="h-4 w-4 text-[var(--color-accent-lime)]" />
                     <span>Open ATS CV (2026)</span>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-white/40" />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                 </Command.Item>
               </Command.Group>
 
-              <Command.Separator className="my-2 h-px bg-white/10" />
+              <Command.Separator className="my-2 h-[2px] bg-white/10" />
 
               <Command.Group
                 heading="Selected Projects"
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-white/40 [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-[var(--color-accent-cyan)] [&_[cmdk-group-heading]]:uppercase"
               >
                 {projects.map((project) => (
                   <Command.Item
@@ -189,24 +192,24 @@ export function CommandPalette() {
                     value={`${project.title} ${project.category}`}
                     keywords={[project.category, ...project.technologies]}
                     onSelect={() => navigate(`/projects/${project.slug}`)}
-                    className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/75 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+                    className="flex cursor-pointer items-center justify-between border border-transparent px-3 py-2 font-mono text-sm text-white/75 transition-colors data-[selected=true]:border-[var(--color-accent-lime)]/60 data-[selected=true]:bg-[var(--color-accent-lime)]/12 data-[selected=true]:text-[var(--color-accent-lime)]"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span>{project.title}</span>
-                      <span className="font-mono text-[10px] text-white/40 uppercase">
-                        {project.category}
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="truncate">{project.title}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-white/40 uppercase">
+                        [{project.category}]
                       </span>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-white/40" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
                   </Command.Item>
                 ))}
               </Command.Group>
 
-              <Command.Separator className="my-2 h-px bg-white/10" />
+              <Command.Separator className="my-2 h-[2px] bg-white/10" />
 
               <Command.Group
                 heading="Connect"
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-white/40 [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-[var(--color-accent-cyan)] [&_[cmdk-group-heading]]:uppercase"
               >
                 {siteConfig.socials.map((social) => (
                   <Command.Item
@@ -214,10 +217,10 @@ export function CommandPalette() {
                     value={social.label}
                     keywords={[social.handle, "social", "connect"]}
                     onSelect={() => navigate(social.href, true)}
-                    className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/75 transition-colors data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+                    className="flex cursor-pointer items-center justify-between border border-transparent px-3 py-2 font-mono text-sm text-white/75 transition-colors data-[selected=true]:border-[var(--color-accent-lime)]/60 data-[selected=true]:bg-[var(--color-accent-lime)]/12 data-[selected=true]:text-[var(--color-accent-lime)]"
                   >
                     <span>{social.label}</span>
-                    <span className="flex items-center gap-1 font-mono text-[11px] text-white/40">
+                    <span className="flex items-center gap-1 font-mono text-[11px] text-white/45">
                       {social.handle}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>

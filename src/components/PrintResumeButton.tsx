@@ -7,10 +7,10 @@ export function PrintResumeButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="print:hidden inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-xs font-semibold text-black transition-transform hover:scale-[1.02]"
+      className="print:hidden pixel-btn cursor-pointer gap-2 px-4 py-2.5 font-pixel text-[11px] uppercase"
     >
-      <Printer className="h-4 w-4" />
-      <span>Print / Save PDF</span>
+      <Printer className="h-3.5 w-3.5 text-[var(--color-accent-cyan)]" />
+      <span>Print / PDF</span>
     </button>
   );
 }

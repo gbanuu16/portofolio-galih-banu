@@ -23,7 +23,7 @@ export function ProjectsShowcase() {
 
   return (
     <div>
-      {/* Category filter pills */}
+      {/* Dark Pixel category filter tabs */}
       <div className="mb-10 flex flex-wrap items-center gap-2.5">
         {PROJECT_CATEGORIES.map((category) => {
           const isActive = activeCategory === category;
@@ -37,15 +37,15 @@ export function ProjectsShowcase() {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-all duration-300 ${
+              className={`cursor-pointer border-2 px-4 py-2 font-pixel text-[11px] tracking-wider uppercase transition-all duration-100 ${
                 isActive
-                  ? "border-white bg-white text-black"
-                  : "border-white/12 bg-white/[0.03] text-white/60 hover:border-white/30 hover:text-white"
+                  ? "border-[var(--color-accent-lime)] bg-[var(--color-accent-lime)] font-bold text-black shadow-[4px_4px_0_#ff2e4c]"
+                  : "border-white/15 bg-[#0d0f18] text-white/70 shadow-[3px_3px_0_#000] hover:border-[var(--color-accent-lime)] hover:text-white"
               }`}
             >
               {category}{" "}
-              <span className={isActive ? "opacity-60" : "opacity-45"}>
-                ({count})
+              <span className={isActive ? "opacity-75" : "opacity-50"}>
+                [{count}]
               </span>
             </button>
           );

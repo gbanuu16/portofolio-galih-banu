@@ -3,6 +3,7 @@
 import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { PixelCornerBrackets, PixelSparkle } from "@/components/pixel/PixelSprites";
 
 interface TiltedCardProps {
   name: string;
@@ -14,7 +15,7 @@ interface TiltedCardProps {
 export function TiltedCard({
   name,
   role,
-  caption = "Yup! That's Me",
+  caption = "YUP! THAT'S ME",
   imageSrc,
 }: TiltedCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -83,11 +84,11 @@ export function TiltedCard({
         }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         style={{ transformStyle: "preserve-3d" }}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-black/15 bg-[#0d0d0d] shadow-2xl"
+        className="relative aspect-[4/5] w-full overflow-hidden border-2 border-[var(--color-accent-lime)]/65 bg-[#0d0f18] shadow-[8px_8px_0_#000000]"
       >
         {imageSrc ? (
           <>
-            {/* Base portrait with subtle editorial color-grade */}
+            {/* Base portrait */}
             <Image
               src={imageSrc}
               alt={`Portrait of ${name}`}
@@ -97,259 +98,138 @@ export function TiltedCard({
               className="object-cover object-top contrast-[1.06] saturate-[1.04] transition-transform duration-500"
             />
 
-            {/* Subtle editorial color wash, rim lighting & framing vignette */}
+            {/* Dark pixel phosphor rim & framing vignette */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(circle at 88% 12%, rgba(232, 255, 0, 0.22), transparent 42%), radial-gradient(circle at 10% 90%, rgba(255, 46, 46, 0.24), transparent 46%), linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 22%, transparent 66%, rgba(0,0,0,0.72) 100%)",
+                  "radial-gradient(circle at 88% 12%, rgba(232, 255, 0, 0.2), transparent 42%), radial-gradient(circle at 10% 90%, rgba(255, 46, 76, 0.22), transparent 46%), linear-gradient(180deg, rgba(7,7,11,0.42) 0%, transparent 22%, transparent 66%, rgba(7,7,11,0.82) 100%)",
               }}
             />
 
-            {/* Fine cinema film-grain overlay */}
+            {/* Subtle CRT pixel scanline sheen */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.09] mix-blend-overlay"
-              style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")`,
-                backgroundSize: "140px 140px",
-              }}
+              className="pixel-scanlines pointer-events-none absolute inset-0 opacity-30"
             />
 
-            {/* Interactive holographic / glossy print light sheen */}
+            {/* Interactive holographic pixel spotlight */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-200"
               style={{
-                opacity: hovered ? 0.5 : 0.16,
-                background: `radial-gradient(260px circle at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.28), rgba(232, 255, 0, 0.08) 42%, transparent 72%)`,
+                opacity: hovered ? 0.52 : 0.14,
+                background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, rgba(232, 255, 0, 0.28), rgba(56, 255, 214, 0.12) 45%, transparent 72%)`,
                 mixBlendMode: "screen",
               }}
             />
 
-            {/* Hand-drawn editorial doodles / scribbles ("coretan") with subtle parallax */}
+            {/* Crisp Pixel Art HUD Overlay (sparkles, stepped brackets & crosshairs) */}
             <motion.svg
               aria-hidden="true"
               viewBox="0 0 360 450"
               fill="none"
+              shapeRendering="crispEdges"
               animate={{
-                x: -tilt.rotateY * 0.45,
-                y: tilt.rotateX * 0.45,
-                scale: hovered ? 1.02 : 1,
+                x: -tilt.rotateY * 0.4,
+                y: tilt.rotateX * 0.4,
               }}
               transition={{ type: "spring", stiffness: 220, damping: 22 }}
               className="pointer-events-none absolute inset-0 h-full w-full"
-              style={{
-                filter: hovered
-                  ? "drop-shadow(0 0 8px rgba(232, 255, 0, 0.45))"
-                  : "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45))",
-              }}
             >
-              {/* Camera viewfinder corner brackets */}
-              <path
-                d="M18 36 V18 H36 M324 18 H342 V36 M18 414 V432 H36 M324 432 H342 V414"
-                stroke="rgba(255,255,255,0.5)"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              {/* Pixel corner brackets */}
+              <rect x="16" y="16" width="20" height="3" fill="#e8ff00" />
+              <rect x="16" y="16" width="3" height="20" fill="#e8ff00" />
+              <rect x="324" y="16" width="20" height="3" fill="#38ffd6" />
+              <rect x="341" y="16" width="3" height="20" fill="#38ffd6" />
+              <rect x="16" y="431" width="20" height="3" fill="#ff2e4c" />
+              <rect x="16" y="414" width="3" height="20" fill="#ff2e4c" />
+              <rect x="324" y="431" width="20" height="3" fill="#e8ff00" />
+              <rect x="341" y="414" width="3" height="20" fill="#e8ff00" />
 
-              {/* Top-left sketchy 4-point neon-lime sparkle star */}
-              <motion.path
-                d="M52 72 Q55 92 74 96 Q55 100 52 120 Q49 100 30 96 Q49 92 52 72 Z"
-                stroke="#e8ff00"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="rgba(232, 255, 0, 0.16)"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
-              />
+              {/* Top-left pixel sparkle cluster */}
+              <rect x="44" y="72" width="4" height="20" fill="#e8ff00" />
+              <rect x="36" y="80" width="20" height="4" fill="#e8ff00" />
+              <rect x="44" y="80" width="4" height="4" fill="#ffffff" />
+              <rect x="64" y="64" width="6" height="6" fill="#38ffd6" />
 
-              {/* Top-left mini sketchy lightning zig-zag */}
-              <motion.path
-                d="M78 60 L92 50 L87 64 L103 54"
-                stroke="#ffffff"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.9 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.65, delay: 0.35 }}
-              />
+              {/* Right-edge stepped pixel signal bars */}
+              <rect x="318" y="84" width="16" height="4" fill="#e8ff00" />
+              <rect x="324" y="94" width="10" height="4" fill="#ff2e4c" />
+              <rect x="312" y="104" width="22" height="4" fill="#38ffd6" />
 
-              {/* Top-right curved kinetic motion halo strokes */}
-              <motion.path
-                d="M254 44 C284 42, 314 64, 326 98"
-                stroke="#e8ff00"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeDasharray="10 7"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.95 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.2 }}
-              />
-              <motion.path
-                d="M276 62 C294 66, 308 80, 314 100"
-                stroke="#ff2e2e"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.95 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              />
+              {/* Left-edge pixel dither ticks */}
+              <rect x="20" y="210" width="6" height="6" fill="#e8ff00" />
+              <rect x="20" y="224" width="6" height="6" fill="#ffffff" opacity="0.65" />
+              <rect x="20" y="238" width="6" height="6" fill="#ff2e4c" />
 
-              {/* Top-right hand-drawn cross + dots */}
-              <motion.path
-                d="M312 126 L324 138 M324 126 L312 138"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.85 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-              />
-              <circle cx="294" cy="116" r="3" fill="#e8ff00" />
-              <circle cx="332" cy="112" r="2.2" fill="#ff2e2e" />
-
-              {/* Left-margin organic scribble loop & playful pointer */}
-              <motion.path
-                d="M28 192 C16 206, 46 218, 26 234 C14 244, 42 256, 34 274"
-                stroke="rgba(255,255,255,0.78)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.85 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.95, delay: 0.45 }}
-              />
-              <motion.path
-                d="M44 268 C58 264, 68 256, 76 246 M68 245 L77 245 L75 254"
-                stroke="#e8ff00"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.95 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.65 }}
-              />
-
-              {/* Bottom-left sketchy double swoosh underline */}
-              <motion.path
-                d="M26 392 C64 382, 108 398, 152 386"
-                stroke="#e8ff00"
-                strokeWidth="3"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.95 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.85, delay: 0.35 }}
-              />
-              <motion.path
-                d="M36 401 C72 394, 104 405, 134 396"
-                stroke="#ff2e2e"
-                strokeWidth="2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.9 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.55 }}
-              />
-
-              {/* Bottom-right sketchy loop star & chalk marks */}
-              <motion.path
-                d="M294 374 C308 358, 332 368, 322 386 C312 402, 288 396, 298 378 C306 364, 330 374, 336 394"
-                stroke="rgba(255,255,255,0.82)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.85 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.0, delay: 0.5 }}
-              />
-              <circle cx="276" cy="396" r="3" fill="#e8ff00" />
+              {/* Bottom pixel accent rule */}
+              <rect x="26" y="408" width="96" height="4" fill="#e8ff00" />
+              <rect x="128" y="408" width="22" height="4" fill="#ff2e4c" />
+              <rect x="156" y="408" width="8" height="4" fill="#38ffd6" />
             </motion.svg>
 
-            {/* Minimal top editorial HUD pills */}
+            {/* Top Dark Pixel Cartridge HUD */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-white/90 uppercase backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-accent)] shadow-[0_0_8px_#ff2e2e]" />
+              <span className="font-pixel inline-flex items-center gap-1.5 border border-white/25 bg-[#07070b]/85 px-2.5 py-1 text-[9px] tracking-[0.16em] text-white uppercase">
+                <span className="animate-pixel-blink h-2 w-2 bg-[var(--color-accent)]" />
                 REC · 2026
               </span>
-              <span className="rounded-full border border-white/20 bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-[var(--color-accent-lime)] uppercase backdrop-blur-md">
-                GB // 01
+              <span className="font-pixel border border-[var(--color-accent-lime)]/60 bg-[#07070b]/85 px-2.5 py-1 text-[9px] tracking-[0.14em] text-[var(--color-accent-lime)] uppercase">
+                P1 // GB
               </span>
             </div>
 
-            {/* Handwritten doodle note bottom-left (fades subtly when hover pill rises) */}
+            {/* Bottom-left pixel label */}
             <motion.span
               aria-hidden="true"
-              animate={{ opacity: hovered ? 0.25 : 0.95, y: hovered ? 4 : 0 }}
-              transition={{ duration: 0.25 }}
-              className="pointer-events-none absolute bottom-12 left-6 -rotate-3 font-[family-name:var(--font-cedarville)] text-2xl text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+              animate={{ opacity: hovered ? 0.15 : 0.95, y: hovered ? 4 : 0 }}
+              transition={{ duration: 0.2 }}
+              className="font-pixel pointer-events-none absolute bottom-14 left-6 flex items-center gap-1.5 border border-white/20 bg-[#07070b]/85 px-2.5 py-1 text-[10px] text-white"
             >
-              creative tech.
+              <PixelSparkle color="#e8ff00" size={11} />
+              <span>CREATIVE_TECH.EXE</span>
             </motion.span>
           </>
         ) : (
-          <div
-            className="relative flex h-full w-full flex-col justify-between p-7 text-white"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 75% 20%, rgba(232,255,0,0.22), rgba(20,20,20,0.92) 55%, #070707 100%)",
-            }}
-          >
-            <div
-              className="pointer-events-none absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-                backgroundSize: "36px 36px",
-              }}
-            />
+          <div className="bg-pixel-grid relative flex h-full w-full flex-col justify-between p-7 text-white">
+            <PixelCornerBrackets color="#e8ff00" size={12} />
             <div className="relative flex items-center justify-between">
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] tracking-widest text-white/70 uppercase">
-                Portrait
+              <span className="font-pixel border border-white/20 bg-[#07070b] px-3 py-1 text-[10px] text-white/75 uppercase">
+                AVATAR
               </span>
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-accent-lime)]" />
+              <span className="h-2.5 w-2.5 bg-[var(--color-accent-lime)]" />
             </div>
 
             <div className="relative my-auto flex flex-col items-center text-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-[family-name:var(--font-big-shoulders)] text-6xl font-extrabold tracking-tight text-[var(--color-accent-lime)]">
+              <div className="flex h-28 w-28 items-center justify-center border-2 border-[var(--color-accent-lime)] bg-[#141726] font-[family-name:var(--font-big-shoulders)] text-6xl font-bold text-[var(--color-accent-lime)] shadow-[4px_4px_0_#ff2e4c]">
                 GB
               </div>
-              <p className="mt-5 font-[family-name:var(--font-big-shoulders)] text-4xl font-extrabold tracking-tight text-white uppercase">
+              <p className="mt-5 font-[family-name:var(--font-big-shoulders)] text-4xl font-bold text-white uppercase">
                 {name}
               </p>
-              <p className="mt-1 font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
+              <p className="font-pixel mt-1 text-[10px] tracking-[0.18em] text-white/55 uppercase">
                 {role}
               </p>
             </div>
 
-            <div className="relative flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] text-white/40">
+            <div className="relative flex items-center justify-between border-t-2 border-white/15 pt-4 font-pixel text-[10px] text-white/45">
               <span>PORTRAIT · 2026</span>
               <span>3D TILT</span>
             </div>
           </div>
         )}
 
-        {/* Hover floating caption pill */}
+        {/* Hover floating pixel caption tag */}
         <motion.figcaption
           initial={false}
           animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 10 }}
-          transition={{ duration: 0.25 }}
-          className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-[#e8ff00] px-4 py-1.5 font-mono text-xs font-semibold whitespace-nowrap text-black shadow-lg"
+          transition={{ duration: 0.2 }}
+          className="font-pixel pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 border-2 border-black bg-[#e8ff00] px-4 py-1.5 text-[10px] font-bold whitespace-nowrap text-black uppercase shadow-[3px_3px_0_#ff2e4c]"
         >
           {caption}
         </motion.figcaption>
