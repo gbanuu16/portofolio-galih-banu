@@ -17,20 +17,20 @@ const highlightsRow1: HighlightItem[] = [
   {
     code: "AI",
     icon: "ai",
-    badge: "Production Pipeline",
-    title: "Script → 1080p Automation",
-    org: "Programmer Zaman Now · Full-time",
+    badge: "Full-AI Rust Pipeline",
+    title: "FFrames (Rust) + Custom Skills",
+    org: "@ai-zaman-now · 11 Published Videos",
     summary:
-      "Built custom Claude Code skills, Remotion, HyperFrames, Python, FFmpeg, Whisper & ElevenLabs pipelines automating talking-head edits from transcription to final render.",
+      "Built custom Claude Code skills and FFrames (Rust) video pipelines powering 100% Full-AI Vox-style explainers on @ai-zaman-now from script & raw clips to 1080p60 render.",
   },
   {
     code: "3D",
     icon: "3d",
-    badge: "Motion & WebGL",
-    title: "Algorithms & 3D Voxel Shorts",
-    org: "Programmer Zaman Now · YT / Reels / TikTok",
+    badge: "Manual & 3D Craft",
+    title: "@khannedy CapCut & 3D Motion",
+    org: "@khannedy (No AI) · @gbanu16 · PZN",
     summary:
-      "Edited Binary Search, B+Tree & Heap algorithm explainers alongside lip-synced 3D cartoon and 3D voxel short-form animations built in three.js.",
+      "Edited all long-form videos on @khannedy 100% manually in CapCut without AI, alongside Binary Search/B+Tree algorithm explainers and lip-synced 3D voxel shorts in three.js.",
   },
   {
     code: "FS",

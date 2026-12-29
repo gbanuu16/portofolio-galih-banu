@@ -58,6 +58,9 @@ const stackRowA = [
 ];
 
 const stackRowB = [
+  "RUST",
+  "FFRAMES",
+  "CUSTOM AI SKILLS",
   "REMOTION",
   "THREE.JS",
   "HYPERFRAMES",

@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
-              {!project.link.includes("youtube.com") && (
+              {project.link && (
                 <a
                   href={project.link}
                   target="_blank"
@@ -130,9 +130,16 @@ export default async function ProjectDetailPage({
             <ProjectVideoGallery
               videos={project.videos}
               channelLabel={
-                project.link.includes("@gbanu16")
-                  ? "@gbanu16"
-                  : "@ai-zaman-now"
+                project.videoChannelLabel ??
+                (project.link.includes("@khannedy")
+                  ? "@khannedy"
+                  : project.link.includes("@gbanu16")
+                    ? "@gbanu16"
+                    : "@ai-zaman-now")
+              }
+              workflowBadge={project.videoWorkflowBadge}
+              channelUrl={
+                project.link.includes("youtube.com") ? project.link : undefined
               }
             />
           ) : project.gallery && project.gallery.length > 0 ? (

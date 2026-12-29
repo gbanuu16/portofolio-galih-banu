@@ -60,6 +60,8 @@ function renderScene(slug: string, isBanner: boolean) {
       return <SahabatAnakScene isBanner={isBanner} />;
     case "ai-video-production-pipeline":
       return <AiPipelineScene isBanner={isBanner} />;
+    case "khannedy-capcut-editorial":
+      return <KhannedyCapCutScene isBanner={isBanner} />;
     case "pzn-algorithm-motion-reels":
       return <AlgorithmVoxelScene isBanner={isBanner} />;
     case "web-portal-admin-cms-uiux":
@@ -156,7 +158,7 @@ function SahabatAnakScene({ isBanner }: { isBanner: boolean }) {
   );
 }
 
-/* 2. AI Video Production Pipeline — Multi-Track Timeline NLE */
+/* 2. AI Video Production Pipeline — Full AI FFrames (Rust) + Custom Skills */
 function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
   const waveHeights = [28, 56, 40, 82, 65, 92, 48, 70, 35, 86, 62, 44, 76, 52, 90, 38, 66, 46];
 
@@ -164,15 +166,15 @@ function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
     <div
       className={`relative w-full ${isBanner ? "max-w-2xl" : "max-w-[440px]"}`}
     >
-      <div className="overflow-hidden rounded-xl border border-rose-400/20 bg-[#0d090d]/95 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+      <div className="overflow-hidden rounded-xl border border-rose-400/25 bg-[#0d090d]/95 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
         {/* Top NLE bar */}
         <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-[9px]">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[var(--color-accent)] shadow-[0_0_8px_#ff2e2e]" />
-            <span className="text-white/80">CLAUDE_CODE // PIPELINE</span>
+            <span className="text-white/85">FFRAMES (RUST) // CUSTOM SKILLS</span>
           </div>
           <span className="rounded bg-[var(--color-accent-lime)]/15 px-2 py-0.5 font-semibold text-[var(--color-accent-lime)]">
-            1080p60 AUTO
+            100% FULL AI
           </span>
         </div>
 
@@ -186,43 +188,43 @@ function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
             <span className="absolute -top-1 -left-[4px] h-2.5 w-2.5 rotate-45 bg-[var(--color-accent-lime)]" />
           </div>
 
-          {/* Track 1: Footage / Claude Code Pipeline */}
+          {/* Track 1: Custom Claude Skill */}
           <div className="grid grid-cols-12 items-center gap-2">
             <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
-              V1 · Source
+              V1 · Skill
             </span>
             <div className="col-span-9 flex gap-1.5">
-              <div className="h-6 w-[38%] rounded border border-rose-400/40 bg-rose-500/25 px-2 leading-6 font-mono text-[8px] text-rose-200">
-                Claude Code
+              <div className="h-6 w-[44%] rounded border border-rose-400/40 bg-rose-500/25 px-2 leading-6 font-mono text-[8px] text-rose-200">
+                Custom Skill
               </div>
-              <div className="h-6 w-[62%] rounded border border-white/15 bg-white/10 px-2 leading-6 font-mono text-[8px] text-white/75">
-                Talking Head · Graded
+              <div className="h-6 w-[56%] rounded border border-white/15 bg-white/10 px-2 leading-6 font-mono text-[8px] text-white/75">
+                @ai-zaman-now · 11 Eps
               </div>
             </div>
           </div>
 
-          {/* Track 2: Motion / Remotion + three.js */}
+          {/* Track 2: Rust FFrames + Skia SVG Motion */}
           <div className="grid grid-cols-12 items-center gap-2">
             <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
-              FX · 3D
+              FX · Rust
             </span>
-            <div className="col-span-9 flex gap-1.5 pl-[14%]">
-              <div className="h-6 w-[48%] rounded border border-[var(--color-accent-lime)]/45 bg-[var(--color-accent-lime)]/20 px-2 leading-6 font-mono text-[8px] text-[var(--color-accent-lime)]">
-                Remotion + 3D
+            <div className="col-span-9 flex gap-1.5 pl-[10%]">
+              <div className="h-6 w-[52%] rounded border border-[var(--color-accent-lime)]/45 bg-[var(--color-accent-lime)]/20 px-2 leading-6 font-mono text-[8px] text-[var(--color-accent-lime)]">
+                fframes · svgr!
               </div>
-              <div className="h-6 w-[36%] rounded border border-sky-400/40 bg-sky-500/20 px-2 leading-6 font-mono text-[8px] text-sky-200">
-                HyperFrames
+              <div className="h-6 w-[38%] rounded border border-sky-400/40 bg-sky-500/20 px-2 leading-6 font-mono text-[8px] text-sky-200">
+                Vox Collage
               </div>
             </div>
           </div>
 
-          {/* Track 3: Whisper Captions */}
+          {/* Track 3: Pipeline Flow */}
           <div className="grid grid-cols-12 items-center gap-2">
             <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
-              CC · Sync
+              CLI · Flow
             </span>
             <div className="col-span-9 flex gap-1">
-              {["SCRIPT", "→", "WHISPER", "→", "FFMPEG", "→", "MP4"].map(
+              {["SKILL", "→", "RUST", "→", "FFRAMES", "→", "1080p"].map(
                 (word, idx) => (
                   <span
                     key={`${word}-${idx}`}
@@ -239,10 +241,10 @@ function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
             </div>
           </div>
 
-          {/* Track 4: ElevenLabs Waveform */}
+          {/* Track 4: Audio Ducking & SFX */}
           <div className="grid grid-cols-12 items-center gap-2 pt-0.5">
             <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
-              A1 · Voice
+              A1 · Mix
             </span>
             <div className="col-span-9 flex h-7 items-end gap-[3px] rounded border border-white/10 bg-black/50 px-2 py-1">
               {waveHeights.map((h, i) => (
@@ -252,6 +254,112 @@ function AiPipelineScene({ isBanner }: { isBanner: boolean }) {
                   className={`w-full rounded-full ${
                     i < 11
                       ? "bg-[var(--color-accent-lime)]/80"
+                      : "bg-white/25"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 2B. Khannedy Editorial — 100% Manual CapCut Timeline (Zero AI) */
+function KhannedyCapCutScene({ isBanner }: { isBanner: boolean }) {
+  const waveHeights = [34, 62, 48, 76, 88, 52, 64, 90, 44, 72, 58, 84, 46, 68, 54, 78, 40, 60];
+
+  return (
+    <div
+      className={`relative w-full ${isBanner ? "max-w-2xl" : "max-w-[440px]"}`}
+    >
+      <div className="overflow-hidden rounded-xl border border-cyan-400/25 bg-[#070d14]/95 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+        {/* Top CapCut editorial bar */}
+        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-[9px]">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[var(--color-accent-cyan)] shadow-[0_0_8px_#38ffd6]" />
+            <span className="text-white/85">@KHANNEDY // CAPCUT</span>
+          </div>
+          <span className="rounded bg-[var(--color-accent-cyan)]/15 px-2 py-0.5 font-semibold text-[var(--color-accent-cyan)]">
+            0% AI · MANUAL
+          </span>
+        </div>
+
+        {/* Manual NLE tracks */}
+        <div className="relative space-y-2.5 p-3.5 sm:p-4">
+          {/* Playhead */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-2 bottom-2 left-[42%] z-20 w-[1.5px] bg-[var(--color-accent-cyan)] shadow-[0_0_10px_#38ffd6]"
+          >
+            <span className="absolute -top-1 -left-[4px] h-2.5 w-2.5 rotate-45 bg-[var(--color-accent-cyan)]" />
+          </div>
+
+          {/* Track 1: Main Cut */}
+          <div className="grid grid-cols-12 items-center gap-2">
+            <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
+              V1 · Cut
+            </span>
+            <div className="col-span-9 flex gap-1.5">
+              <div className="h-6 w-[46%] rounded border border-cyan-400/40 bg-cyan-500/20 px-2 leading-6 font-mono text-[8px] text-cyan-200">
+                Manual Jump Cuts
+              </div>
+              <div className="h-6 w-[54%] rounded border border-white/15 bg-white/10 px-2 leading-6 font-mono text-[8px] text-white/75">
+                5 Long-Form Eps
+              </div>
+            </div>
+          </div>
+
+          {/* Track 2: Keyframe & Typography */}
+          <div className="grid grid-cols-12 items-center gap-2">
+            <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
+              T1 · Type
+            </span>
+            <div className="col-span-9 flex gap-1.5 pl-[8%]">
+              <div className="h-6 w-[48%] rounded border border-[var(--color-accent-lime)]/45 bg-[var(--color-accent-lime)]/18 px-2 leading-6 font-mono text-[8px] text-[var(--color-accent-lime)]">
+                Hand Keyframes
+              </div>
+              <div className="h-6 w-[42%] rounded border border-white/15 bg-white/[0.07] px-2 leading-6 font-mono text-[8px] text-white/80">
+                B-Roll + Callouts
+              </div>
+            </div>
+          </div>
+
+          {/* Track 3: Craft Badges */}
+          <div className="grid grid-cols-12 items-center gap-2">
+            <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
+              FX · Craft
+            </span>
+            <div className="col-span-9 flex flex-wrap gap-1">
+              {["CAPCUT", "NO AI", "PACING", "SFX", "GRADE"].map((word, idx) => (
+                <span
+                  key={word}
+                  className={`rounded px-1.5 py-0.5 font-mono text-[8px] ${
+                    idx === 1
+                      ? "bg-[var(--color-accent-cyan)] font-bold text-black"
+                      : "bg-white/[0.06] text-white/75"
+                  }`}
+                >
+                  {word}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Track 4: Manual Audio & SFX */}
+          <div className="grid grid-cols-12 items-center gap-2 pt-0.5">
+            <span className="col-span-3 text-left font-mono text-[8px] text-white/45 uppercase">
+              A1 · SFX
+            </span>
+            <div className="col-span-9 flex h-7 items-end gap-[3px] rounded border border-white/10 bg-black/50 px-2 py-1">
+              {waveHeights.map((h, i) => (
+                <span
+                  key={i}
+                  style={{ height: `${h}%` }}
+                  className={`w-full rounded-full ${
+                    i < 8
+                      ? "bg-[var(--color-accent-cyan)]/80"
                       : "bg-white/25"
                   }`}
                 />

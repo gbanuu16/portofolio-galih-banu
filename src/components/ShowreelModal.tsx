@@ -18,9 +18,49 @@ interface ShowreelVideo {
 
 const SHOWREEL_VIDEOS: ShowreelVideo[] = [
   {
+    id: "ai-vibe-coding",
+    youtubeId: "ypXowWK7yFo",
+    code: "01 · @AI-ZAMAN-NOW",
+    title: "Vibe Coding: Buat Aplikasi Tanpa Perlu Ngerti Coding",
+    tag: "Full AI · FFrames Rust",
+    summary:
+      "100% Full-AI explainer edited with FFrames (Rust) and custom Claude Code skills — automated cuts, Vox-style motion collages & audio mix.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
+  },
+  {
+    id: "ai-ngarang",
+    youtubeId: "dcd5DQVC4nk",
+    code: "02 · @AI-ZAMAN-NOW",
+    title: "Kenapa AI Bisa Ngarang Jawaban",
+    tag: "Full AI · Custom Skill",
+    summary:
+      "End-to-end Rust FFrames production driven by my custom Vox-style Claude Code skill with real web-source highlighting and SFX timing.",
+    caseStudyHref: "/projects/ai-video-production-pipeline",
+  },
+  {
+    id: "khannedy-blockchain",
+    youtubeId: "jH4EIQXpA1Q",
+    code: "03 · @KHANNEDY",
+    title: "Kenapa Bank Benci Blockchain",
+    tag: "CapCut · 100% No AI",
+    summary:
+      "Edited 100% manually in CapCut without AI — showcasing narrative pacing, kinetic callouts, B-roll compositing, and sound design.",
+    caseStudyHref: "/projects/khannedy-capcut-editorial",
+  },
+  {
+    id: "khannedy-ai-bahaya",
+    youtubeId: "zsGcaD6M9wk",
+    code: "04 · @KHANNEDY",
+    title: "AI Bisa Membahayakan Manusia",
+    tag: "CapCut · 100% No AI",
+    summary:
+      "Long-form tech commentary crafted entirely by hand in CapCut with zero AI automation — tight jump-cut rhythm and visual storytelling.",
+    caseStudyHref: "/projects/khannedy-capcut-editorial",
+  },
+  {
     id: "gbanu-kapal",
     youtubeId: "zaO3lwdpxZ8",
-    code: "01 · @GBANU16",
+    code: "05 · @GBANU16",
     title: "Kenapa Susi ledakkan 556 kapal pencuri ikan, bukan dilelang?",
     tag: "3D Animation Short",
     summary:
@@ -30,52 +70,12 @@ const SHOWREEL_VIDEOS: ShowreelVideo[] = [
   {
     id: "gbanu-bambu",
     youtubeId: "Bc0mC06v67o",
-    code: "02 · @GBANU16",
+    code: "06 · @GBANU16",
     title: "Tol di atas laut pakai 10 juta bambu, kok nggak lapuk?",
     tag: "3D Cartoon Short",
     summary:
       "Original animated explainer short on @gbanu16 demonstrating visual storytelling and expressive 3D motion staging.",
     caseStudyHref: "/projects/pzn-algorithm-motion-reels",
-  },
-  {
-    id: "openclaw",
-    youtubeId: "u2d7P0wLOyY",
-    code: "03 · AI EDIT",
-    title: "Berkenalan dengan OpenClaw untuk Pemula",
-    tag: "AI Editing · Motion",
-    summary:
-      "AI-assisted talking-head edit with automated pacing, kinetic visual callouts, and clean editorial motion graphics.",
-    caseStudyHref: "/projects/ai-video-production-pipeline",
-  },
-  {
-    id: "claude-pemula",
-    youtubeId: "L3e_wP_hAlE",
-    code: "04 · AI EDIT",
-    title: "Belajar AI Claude untuk Pemula",
-    tag: "AI Explainer · Pipeline",
-    summary:
-      "Script-to-render educational video produced with code-driven overlays, synchronized captions, and crisp chapter framing.",
-    caseStudyHref: "/projects/ai-video-production-pipeline",
-  },
-  {
-    id: "chatgpt-gemini-claude",
-    youtubeId: "eopuMbWn9mw",
-    code: "05 · AI EDIT",
-    title: "ChatGPT vs Gemini vs Claude. Bagusan Mana?",
-    tag: "Comparison · Motion",
-    summary:
-      "Side-by-side AI model breakdown edited with dynamic comparison graphics, tight retention pacing, and color grading.",
-    caseStudyHref: "/projects/ai-video-production-pipeline",
-  },
-  {
-    id: "ai-chatbot-agentic",
-    youtubeId: "099RY8yJkv8",
-    code: "06 · AI EDIT",
-    title: "Perbedaan AI, Chatbot dan Agentic AI",
-    tag: "Concept Visual · AI Video",
-    summary:
-      "Visual storytelling explaining AI vs Chatbot vs Agentic AI with modular motion diagrams built through the AI video pipeline.",
-    caseStudyHref: "/projects/ai-video-production-pipeline",
   },
 ];
 
@@ -127,7 +127,7 @@ export function ShowreelModal() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Galih Banu AI Video Editing Showreel — AI Zaman Now"
+          aria-label="Galih Banu Video Editing Showreel — AI Zaman Now, Khannedy & Gbanu16"
           className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
         >
           <motion.div
@@ -150,7 +150,7 @@ export function ShowreelModal() {
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="animate-pixel-blink h-2.5 w-2.5 shrink-0 bg-[var(--color-accent)]" />
                 <span className="font-pixel truncate text-[10px] tracking-[0.16em] text-white/85 uppercase sm:text-xs">
-                  SHOWREEL_PLAYER.EXE — @GBANU16 &amp; @AI-ZAMAN-NOW
+                  SHOWREEL_PLAYER.EXE — @AI-ZAMAN-NOW · @KHANNEDY · @GBANU16
                 </span>
               </div>
 

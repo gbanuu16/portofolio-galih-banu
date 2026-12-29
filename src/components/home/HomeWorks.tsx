@@ -13,8 +13,8 @@ import {
 const FEATURED_SLUGS = [
   "sahabat-anak-indonesia",
   "ai-video-production-pipeline",
+  "khannedy-capcut-editorial",
   "glamstitch-ai-catalog",
-  "web-portal-admin-cms-uiux",
   "poster-thanker-boys",
   "smartbuyglasses-summer-campaign",
 ];

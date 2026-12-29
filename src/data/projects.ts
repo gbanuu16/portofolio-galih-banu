@@ -13,6 +13,7 @@ export interface ProjectVideoItem {
   youtubeId: string;
   title: string;
   tag: string;
+  duration?: string;
 }
 
 export interface ProjectGalleryItem {
@@ -41,6 +42,8 @@ export interface ProjectItem {
   embedUrl?: string;
   prototypeEmbedUrl?: string;
   videos?: ProjectVideoItem[];
+  videoChannelLabel?: string;
+  videoWorkflowBadge?: string;
   gallery?: ProjectGalleryItem[];
   gallerySummary?: string;
   image?: string;
@@ -126,74 +129,202 @@ export const projects: ProjectItem[] = [
     slug: "ai-video-production-pipeline",
     title: "AI Video Production Pipeline",
     description:
-      "AI-assisted YouTube editing portfolio on @ai-zaman-now powered by custom Claude Code skills, Remotion, HyperFrames, three.js, Python, FFmpeg, Whisper & ElevenLabs.",
+      "100% Full-AI YouTube production on @ai-zaman-now powered by FFrames in Rust and custom Claude Code skills I engineered — automating script-to-1080p60 Vox-style explainer edits end-to-end.",
     category: "AI-Native Video",
     year: "2026",
     role: "AI Video Editor & Pipeline Developer · AI Zaman Now",
-    duration: "Ongoing Production",
+    duration: "11 Published Videos",
     technologies: [
+      "Rust",
+      "FFrames",
+      "Custom Claude Skills",
       "Claude Code",
-      "React (Remotion)",
-      "HyperFrames",
-      "three.js",
-      "Python",
+      "mlx-whisper",
       "FFmpeg",
-      "Whisper",
-      "ElevenLabs API",
+      "Python",
+      "three.js",
     ],
     link: "https://www.youtube.com/@ai-zaman-now/videos",
     linkLabel: "Open @ai-zaman-now",
+    videoChannelLabel: "@ai-zaman-now",
+    videoWorkflowBadge: "100% FULL AI · FFRAMES (RUST) + CUSTOM SKILLS",
     videos: [
+      {
+        youtubeId: "ypXowWK7yFo",
+        title: "Vibe Coding: Buat Aplikasi Tanpa Perlu Ngerti Coding",
+        tag: "Full AI · FFrames",
+        duration: "5:02",
+      },
+      {
+        youtubeId: "dcd5DQVC4nk",
+        title: "Kenapa AI Bisa Ngarang Jawaban",
+        tag: "Full AI · Vox Rust",
+        duration: "6:38",
+      },
+      {
+        youtubeId: "zNy1vbk9gyo",
+        title: "Apa itu MCP (Model Context Protocol) ?",
+        tag: "Full AI · FFrames",
+        duration: "5:58",
+      },
+      {
+        youtubeId: "5O_MRl5bW-Q",
+        title: "Belajar AI Claude Code untuk Pemula",
+        tag: "Full AI · Course",
+        duration: "2:25:34",
+      },
+      {
+        youtubeId: "VVK_O9ukrlU",
+        title: "Apa itu Skills di AI Agent",
+        tag: "Full AI · FFrames",
+        duration: "5:33",
+      },
+      {
+        youtubeId: "FcgR5gq376Y",
+        title: "Cara Nge prompt yang Benar dengan AI",
+        tag: "Full AI · Explainer",
+        duration: "6:40",
+      },
+      {
+        youtubeId: "8Vm76a6KEQ8",
+        title: "Bikin Karyawan AI dengan OpenBot",
+        tag: "Full AI · Motion",
+        duration: "7:15",
+      },
       {
         youtubeId: "u2d7P0wLOyY",
         title: "Berkenalan dengan OpenClaw untuk Pemula",
-        tag: "AI Editing",
+        tag: "Full AI · Editing",
+        duration: "6:14",
       },
       {
         youtubeId: "L3e_wP_hAlE",
         title: "Belajar AI Claude untuk Pemula",
-        tag: "AI Explainer",
+        tag: "Full AI · Course",
+        duration: "2:46:39",
       },
       {
         youtubeId: "eopuMbWn9mw",
         title: "ChatGPT vs Gemini vs Claude. Bagusan Mana?",
-        tag: "Comparison",
+        tag: "Full AI · Comparison",
+        duration: "6:11",
       },
       {
         youtubeId: "099RY8yJkv8",
         title: "Perbedaan AI, Chatbot dan Agentic AI",
-        tag: "Motion Visual",
+        tag: "Full AI · Motion",
+        duration: "7:08",
       },
     ],
     visual: {
       from: "#2a0808",
       via: "#120a14",
       to: "#060606",
-      label: "YOUTUBE // @AI-ZAMAN-NOW PIPELINE",
+      label: "YOUTUBE // @AI-ZAMAN-NOW · FULL AI RUST FFRAMES",
     },
     caseStudy: {
       overview:
-        "Showcased live on the AI Zaman Now YouTube channel (@ai-zaman-now), this project combines custom Claude Code skills and automation scripts to turn raw talking-head footage and scripts into polished 1080p videos — covering Whisper transcription, silence trimming, color grading, programmatic HTML/CSS & React motion graphics via Remotion and HyperFrames, three.js scenes, ElevenLabs voiceovers, QA, and final render.",
+        "Showcased live across all 11 videos on the AI Zaman Now YouTube channel (@ai-zaman-now), this project is a 100% Full-AI video production pipeline built on FFrames (Rust) and custom Claude Code skills I authored (including my Vox-style talking-head collage explainer skills). From raw talking-head footage and script, the AI pipeline handles transcription, silence/retake cutting, LUT color grading, scene planning, programmatic Rust SVG/Skia motion graphics, real web-source highlighting, SFX timing, audio ducking, layout QA, and final 1080p60 MP4 rendering.",
       challenge:
-        "Repetitive manual editing — cutting pauses, syncing word-level subtitles, building consistent technical explainer visuals, and grading clips — consumes hours per episode.",
+        "Producing high-retention Vox-style technical explainers manually — trimming retakes, designing per-sentence collages, building UI simulations, syncing sound effects frame-by-frame, and checking speaker occlusion — normally takes days per episode.",
       solution:
-        "Combined web rendering engines (Remotion, HyperFrames, three.js) with Python, FFmpeg, Whisper, ElevenLabs API, and custom Claude Code workflows so full-length YouTube episodes on @ai-zaman-now run through one reproducible AI-native pipeline.",
+        "Engineered reusable custom Claude Code skills backed by FFrames in Rust (`svgr!`, timeline springs, Skia rendering), mlx-whisper transcription, Python helper scripts, FFmpeg encoding, and automated frame/layout inspection so full YouTube episodes on @ai-zaman-now are generated and rendered completely through code and AI.",
       deliverables: [
-        "Published AI-edited YouTube episodes on @ai-zaman-now",
-        "Custom Claude Code skills & MCP tool integrations",
-        "Automated Whisper transcription & word-synced caption engine",
-        "Programmatic HTML/CSS, Remotion & three.js motion renderer",
-        "FFmpeg silence-cut, color grading & 1080p render pipeline",
+        "11 published Full-AI YouTube episodes & courses on @ai-zaman-now",
+        "Custom Claude Code video editing skills (Vox-style collage & talking-head automation)",
+        "FFrames (Rust) programmatic motion graphics, split-screen simulations & torn-paper transitions",
+        "Automated mlx-whisper transcription, retake cutting & LUT color grading pipeline",
+        "Frame-accurate SFX placement, music ducking (-16 LUFS) & layout QA checks",
       ],
       metrics: [
         { label: "Channel", value: "@ai-zaman-now" },
-        { label: "Workflow", value: "Script → 1080p" },
-        { label: "AI Motion", value: "Claude + Remotion" },
+        { label: "Engine", value: "FFrames · Rust" },
+        { label: "Production", value: "100% Full AI" },
       ],
     },
   },
   {
     id: 3,
+    slug: "khannedy-capcut-editorial",
+    title: "Khannedy Editorial — Pure CapCut",
+    description:
+      "Long-form YouTube commentary & tech essay editing for @khannedy — every single video crafted 100% manually in CapCut without AI, showcasing pure editorial pacing, typography, B-roll & sound design.",
+    category: "Motion Graphics",
+    year: "2025 — 2026",
+    role: "Video Editor · @khannedy (Eko Kurniawan Khannedy)",
+    duration: "5 Published Episodes",
+    technologies: [
+      "CapCut",
+      "100% Manual (No AI)",
+      "Narrative Pacing",
+      "Kinetic Typography",
+      "B-Roll Compositing",
+      "Sound Design & Grading",
+    ],
+    link: "https://www.youtube.com/@khannedy",
+    linkLabel: "Open @khannedy",
+    videoChannelLabel: "@khannedy",
+    videoWorkflowBadge: "100% MANUAL · CAPCUT (WITHOUT AI)",
+    videos: [
+      {
+        youtubeId: "jH4EIQXpA1Q",
+        title: "Kenapa Bank Benci Blockchain",
+        tag: "CapCut · No AI",
+        duration: "9:54",
+      },
+      {
+        youtubeId: "6d2KuiZDFrg",
+        title: "Kenapa Sekarang Susah Cari Kerja?",
+        tag: "CapCut · No AI",
+        duration: "9:26",
+      },
+      {
+        youtubeId: "-FmOfTq_n18",
+        title: "Kok bisa akun bank dihack?",
+        tag: "CapCut · No AI",
+        duration: "8:42",
+      },
+      {
+        youtubeId: "zsGcaD6M9wk",
+        title: "AI Bisa Membahayakan Manusia",
+        tag: "CapCut · No AI",
+        duration: "11:57",
+      },
+      {
+        youtubeId: "0YaGVg-nJdw",
+        title: "AI Bikin Penggunanya Bodoh",
+        tag: "CapCut · No AI",
+        duration: "9:14",
+      },
+    ],
+    visual: {
+      from: "#072230",
+      via: "#09101a",
+      to: "#050505",
+      label: "YOUTUBE // @KHANNEDY · CAPCUT NO-AI",
+    },
+    caseStudy: {
+      overview:
+        "Complete YouTube editing portfolio for Eko Kurniawan Khannedy's personal channel (@khannedy). Every single episode published on this channel was edited 100% manually in CapCut with zero AI editing automation or AI-generated motion pipelines — demonstrating hands-on editorial judgment, rhythmic cutting, bespoke visual callouts, and retention-focused storytelling.",
+      challenge:
+        "Keeping 8-to-12-minute talking-head tech & career essays engaging from start to finish without relying on AI automation requires tight manual pacing, intentional visual hierarchy, and crisp audio transitions.",
+      solution:
+        "Crafted each episode completely by hand inside CapCut — layering clean jump-cut rhythms, manual keyframed animations, contextual B-roll & news/reference cutouts, kinetic text emphasis, subtle SFX accents, and consistent color grading.",
+      deliverables: [
+        "All 5 published long-form YouTube episodes on @khannedy (8–12 min each)",
+        "100% manual CapCut timeline editing with zero AI tools or automation",
+        "Hand-keyframed visual callouts, kinetic typography & B-roll compositing",
+        "Retention-oriented narrative pacing, sound design & color finishing",
+      ],
+      metrics: [
+        { label: "Channel", value: "@khannedy" },
+        { label: "Software", value: "Pure CapCut" },
+        { label: "AI Usage", value: "0% · Manual" },
+      ],
+    },
+  },
+  {
+    id: 4,
     slug: "pzn-algorithm-motion-reels",
     title: "Algorithm & 3D Voxel Motion",
     description:
@@ -213,6 +344,8 @@ export const projects: ProjectItem[] = [
     ],
     link: "https://www.youtube.com/@gbanu16",
     linkLabel: "Open @gbanu16",
+    videoChannelLabel: "@gbanu16",
+    videoWorkflowBadge: "3D MOTION & VOXEL SHORTS",
     videos: [
       {
         youtubeId: "zaO3lwdpxZ8",
@@ -272,7 +405,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 4,
+    id: 5,
     slug: "glamstitch-ai-catalog",
     title: "Glamstitch AI Apparel Catalog",
     description:
@@ -414,7 +547,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 5,
+    id: 6,
     slug: "web-portal-admin-cms-uiux",
     title: "Web Portal & Admin CMS UI/UX",
     description:
@@ -466,7 +599,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 6,
+    id: 7,
     slug: "poster-thanker-boys",
     title: "Poster THANKER BOYS",
     description:
@@ -618,7 +751,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 7,
+    id: 8,
     slug: "smartbuyglasses-summer-campaign",
     title: "SmartBuyGlasses Summer Campaign",
     description:
@@ -720,7 +853,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 8,
+    id: 9,
     slug: "sneakers-area-ecommerce",
     title: "Sneakers Area & Brand Visuals",
     description:
@@ -767,7 +900,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 9,
+    id: 10,
     slug: "web-streaming-platform",
     title: "Web Streaming Platform",
     description:
@@ -804,7 +937,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 10,
+    id: 11,
     slug: "web-unsub-redesign",
     title: "Web UNSUB Redesign",
     description:
@@ -846,7 +979,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    id: 11,
+    id: 12,
     slug: "web-smk-bina-taruna",
     title: "Web SMK Bina Taruna",
     description:

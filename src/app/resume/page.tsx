@@ -15,10 +15,11 @@ const experienceItems = [
     role: "Video Editor, Motion Designer & Graphic Designer",
     company: "Programmer Zaman Now · Full-time",
     bullets: [
-      "Built code-driven video automation tools (JavaScript, React/Remotion, HTML/CSS, Python) with Claude Code, turning talking-head edits from transcription to 1080p render into a single pipeline.",
+      "Engineered Full-AI video production pipelines for @ai-zaman-now using FFrames in Rust and custom Claude Code skills (Vox-style collage automation), automating talking-head edits from script & mlx-whisper transcription to 1080p60 render.",
+      "Edited all long-form YouTube commentary & essay episodes on @khannedy 100% manually in CapCut without AI — handling pacing, kinetic typography, B-roll compositing, sound design, and color grading.",
       "Edited educational programming YouTube videos (Binary Search, B+Tree, Heap & Priority Queue) with custom motion graphics demonstrating step-by-step algorithm execution.",
       "Produced short-form content (YouTube Shorts, Reels, TikTok), including 3D cartoon & lip-synced 3D voxel character animations powered by three.js.",
-      "Integrated AI services into production workflows: Claude Code with Remotion & HyperFrames for code-driven motion graphics, ElevenLabs API for voiceover, and Whisper for word-synced captions.",
+      "Integrated AI services and creative-code engines into production workflows: Rust (FFrames), Claude Code custom skills, Remotion & HyperFrames, ElevenLabs API, and Whisper.",
       "Designed channel visual assets, operated cameras, and ran live streaming production via OBS Studio.",
     ],
   },
@@ -104,6 +105,7 @@ const skillMatrix = [
   {
     group: "Creative Coding & Automation",
     skills: [
+      "Rust (FFrames)",
       "React (Remotion)",
       "three.js (WebGL)",
       "HyperFrames",
@@ -115,11 +117,12 @@ const skillMatrix = [
   {
     group: "AI-Assisted Development",
     skills: [
-      "Claude Code (Custom Skills & MCP)",
+      "Custom Claude Code Skills (Vox FFrames Pipeline)",
+      "Claude Code & MCP",
       "Remotion & HyperFrames (AI Motion)",
       "Prompt Engineering",
       "ElevenLabs API",
-      "Whisper",
+      "Whisper / mlx-whisper",
       "AI Flow (Apparel Catalog)",
     ],
   },
@@ -229,10 +232,11 @@ export default function ResumePage() {
               Designer, and Graphic Designer. Builds full-stack web applications
               using SvelteKit, TypeScript, Bun/Elysia, MySQL, and
               PHP/CodeIgniter 4 while designing UI/UX in Figma prior to
-              implementation. Experienced in AI-assisted development with Claude
-              Code — engineering automated video &amp; 3D motion production
-              pipelines using HTML/CSS, React (Remotion), three.js, and Python
-              at Programmer Zaman Now.
+              implementation. Experienced in both 100% manual CapCut editorial
+              storytelling (@khannedy, without AI) and Full-AI video automation
+              — engineering custom Claude Code skills and FFrames (Rust)
+              production pipelines (@ai-zaman-now) alongside React (Remotion),
+              three.js, and Python at Programmer Zaman Now.
             </p>
           </section>
         </MotionReveal>

@@ -95,9 +95,9 @@ const TOOL_GROUPS: ToolGroup[] = [
         tag: "3D Motion",
       },
       {
-        name: "CapCut & Color Grading",
-        note: "Editorial pacing, short-form finishing & consistent visual looks",
-        tag: "Editorial",
+        name: "CapCut (100% Manual · No AI)",
+        note: "Full manual long-form YouTube editing on @khannedy — narrative cuts, keyframes, B-roll, typography & color grading",
+        tag: "Manual Craft",
       },
       {
         name: "OBS Studio & Camera Operation",
@@ -110,23 +110,23 @@ const TOOL_GROUPS: ToolGroup[] = [
     category: "AI-Native Video",
     items: [
       {
-        name: "Claude Code (Custom Skills & MCP)",
-        note: "AI-assisted coding & automated script-to-render video pipelines",
-        tag: "AI Dev",
+        name: "FFrames (Rust)",
+        note: "Programmatic SVG/Skia video rendering in Rust powering 100% Full-AI episodes on @ai-zaman-now",
+        tag: "Rust Engine",
       },
       {
-        name: "Python, FFmpeg & zsh/bash",
-        note: "Silence trimming, batch compositing & automated 1080p render CLI",
+        name: "Custom Claude Code Skills (Vox Pipeline)",
+        note: "Self-authored Claude Code skills automating script-to-1080p60 Vox-style collage explainers, cuts & layout QA",
+        tag: "Custom AI Skill",
+      },
+      {
+        name: "Python, FFmpeg & mlx-whisper",
+        note: "Local transcription, retake/silence trimming, LUT color grading & automated 1080p60 render CLI",
         tag: "Automation",
       },
       {
-        name: "Whisper & ElevenLabs API",
-        note: "Word-synced subtitle alignment & studio-grade AI voiceovers",
-        tag: "Audio AI",
-      },
-      {
-        name: "Remotion & HyperFrames (via Claude Code)",
-        note: "AI-authored programmatic React & HTML-to-video motion graphics",
+        name: "Remotion, HyperFrames & ElevenLabs API",
+        note: "Optional 3D scenes, HTML/React motion blocks & studio-grade AI voiceovers",
         tag: "AI Motion",
       },
     ],

@@ -16,7 +16,7 @@ const timeline = [
     role: "Video Editor, Motion Designer & Graphic Designer",
     org: "Programmer Zaman Now · Full-time",
     summary:
-      "Developing code-driven video & 3D motion production pipelines (Claude Code, Remotion, HyperFrames, three.js, Python, ElevenLabs, Whisper), editing algorithm education videos, and producing short-form 3D animated reels.",
+      "Editing all long-form videos on @khannedy 100% manually in CapCut (without AI), while engineering 100% Full-AI video pipelines on @ai-zaman-now powered by FFrames (Rust), custom Claude Code skills, mlx-whisper, three.js, Remotion, and Python.",
   },
   {
     period: "May 2026 — Present",

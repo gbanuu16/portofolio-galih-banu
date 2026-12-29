@@ -70,11 +70,18 @@ export function HomeAbout() {
                     <strong className="font-semibold text-white">
                       Programmer Zaman Now
                     </strong>
-                    , I combine web technologies (HTML/CSS, React/Remotion,
-                    three.js, HyperFrames) and Python with AI-assisted
-                    development (Claude Code, Whisper, ElevenLabs) to build
-                    automated video &amp; 3D motion pipelines from script to
-                    final render.
+                    , I bridge both worlds of video production: editing full
+                    long-form episodes on{" "}
+                    <strong className="font-semibold text-white">
+                      @khannedy
+                    </strong>{" "}
+                    100% manually in CapCut without AI, and engineering Full-AI
+                    video pipelines on{" "}
+                    <strong className="font-semibold text-white">
+                      @ai-zaman-now
+                    </strong>{" "}
+                    powered by FFrames (Rust), custom Claude Code skills,
+                    three.js, Remotion, and Python.
                   </p>
                 </div>
 
